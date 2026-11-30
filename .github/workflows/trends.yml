@@ -32,7 +32,7 @@ jobs:
           skip=false
           if [ "${{ github.event_name }}" = "schedule" ]; then
             since=$(date -u -d '-90 min' +%FT%TZ)
-            n=$(gh run list -R "${{ github.repository }}" -w "${{ github.workflow_ref }}" --created ">=$since" \
+            n=$(gh run list -R "${{ github.repository }}" -w "trends.yml" --created ">=$since" \
                 --json databaseId --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
             [ "${n:-0}" -gt 0 ] && skip=true
           fi
