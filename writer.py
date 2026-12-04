@@ -90,8 +90,9 @@ def own_media(msg):
     return None
 
 
-def handle(msg, text, prev_draft):
-    """관리자 DM 메시지 하나를 처리한다. text: 숨은 링크까지 펼친 메시지 글, prev_draft: 답장 대상 초안."""
+def handle(msg, text, prev_draft, label="✍️ 공지 초안을 쓰는 중입니다..."):
+    """관리자 DM 메시지 하나를 처리한다. text: 숨은 링크까지 펼친 메시지 글, prev_draft: 답장 대상 초안.
+    label: 작성 중에 잠깐 띄우는 안내 (계정 추적이 부를 때는 어느 계정의 새 글인지 표시)."""
     urls = list(dict.fromkeys(URL_RE.findall(text)))
     x_ids = [m.group(1) for u in urls if (m := X_STATUS_RE.match(u))][:5]
     web = [u for u in urls if not X_STATUS_RE.match(u)][:3]
@@ -102,7 +103,7 @@ def handle(msg, text, prev_draft):
                        "받은 초안을 고치려면 그 초안에 답장으로 수정 요청을 보내 주세요.")
         return
 
-    status = trends.tg("sendMessage", chat_id=trends.TG_ADMIN_ID, text="✍️ 공지 초안을 쓰는 중입니다...")
+    status = trends.tg("sendMessage", chat_id=trends.TG_ADMIN_ID, text=label)
     try:
         tweets = trends.parse_tweets(trends.x_get("tweets", {"ids": ",".join(x_ids), **trends.TWEET_PARAMS})) \
             if x_ids else []

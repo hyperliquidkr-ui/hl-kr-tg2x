@@ -11,6 +11,8 @@ long polling 하면서 바로바로 반응한다.
 (텔레그램은 확인되지 않은 업데이트를 24시간 보관한다.)
 """
 
+import base64
+import json
 import os
 import re
 import sys
@@ -580,6 +582,92 @@ def run_due_workflows(now=None):
             print(f"  ! 예약 실행 확인 실패 ({wf}): {e}")
 
 
+# ---------------------------------------------------------------- 계정 추적
+
+# 이 계정들의 새 원글(답글·리포스트 제외)을 10분마다 확인해, 공지방 스타일 초안을 버튼과 함께 DM으로 보낸다.
+WATCH_ACCOUNTS = [a.strip().lstrip("@") for a in os.environ.get("WATCH_ACCOUNTS", "").split(",") if a.strip()]
+WATCH_EVERY = 600
+WATCH_BRANCH, WATCH_FILE = "watch-state", "watch.json"  # 마지막으로 본 글 번호 (봇 실행이 바뀌어도 이어지게)
+_watch_next = [0.0]
+
+
+def gh_raw(method, path, **kw):
+    return requests.request(method, f"https://api.github.com/repos/{GH_REPO}/{path}", timeout=30,
+                            headers={"Authorization": f"Bearer {GH_TOKEN}",
+                                     "Accept": "application/vnd.github+json"}, **kw)
+
+
+def load_watch_state():
+    """(상태 dict, 파일 sha). 저장용 브랜치가 없으면 main에서 만든다."""
+    r = gh_raw("GET", f"contents/{WATCH_FILE}", params={"ref": WATCH_BRANCH})
+    if r.status_code == 200:
+        body = r.json()
+        return json.loads(base64.b64decode(body["content"]).decode()), body["sha"]
+    if gh_raw("GET", f"git/ref/heads/{WATCH_BRANCH}").status_code == 404:
+        main_sha = gh_api("GET", "git/ref/heads/main")["object"]["sha"]
+        gh_api("POST", "git/refs", json={"ref": f"refs/heads/{WATCH_BRANCH}", "sha": main_sha})
+    return {}, None
+
+
+def save_watch_state(state, sha):
+    body = {"message": "watch state", "branch": WATCH_BRANCH,
+            "content": base64.b64encode(json.dumps(state, indent=1).encode()).decode()}
+    if sha:
+        body["sha"] = sha
+    gh_api("PUT", f"contents/{WATCH_FILE}", json=body)
+
+
+def watch_accounts():
+    if DRY_RUN or not WATCH_ACCOUNTS or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
+        return
+    if time.time() < _watch_next[0]:
+        return
+    _watch_next[0] = time.time() + WATCH_EVERY
+    import trends
+    import writer
+
+    try:
+        state, sha = load_watch_state()
+    except Exception as e:
+        print(f"  ! 계정 추적 상태 읽기 실패: {e}")
+        return
+    changed = False
+    for name in WATCH_ACCOUNTS:
+        try:
+            uid = state.get(f"{name}:uid")
+            if not uid:
+                uid = trends.x_get(f"users/by/username/{name}", {})["data"]["id"]
+                state[f"{name}:uid"] = uid
+                changed = True
+            last = state.get(name)
+            params = {"max_results": 10 if last else 5, "exclude": "replies,retweets"}
+            if last:
+                params["since_id"] = last
+            tweets = trends.x_get(f"users/{uid}/tweets", params).get("data", [])  # 최신 글이 먼저
+        except Exception as e:
+            print(f"  ! @{name} 확인 실패: {e}")
+            continue
+        if not tweets:
+            continue
+        if last:  # 처음 추적을 시작할 때는 지난 글을 보내지 않고 기준점만 잡는다
+            for t in reversed(tweets):
+                print(f"[계정 추적] @{name} 새 글 {t['id']}")
+                try:
+                    writer.handle({}, f"https://x.com/{name}/status/{t['id']}", "",
+                                  label=f"📡 @{name} 새 글 — 공지 초안을 쓰는 중입니다...")
+                except Exception as e:
+                    print(f"  ✗ 초안 작성 실패: {e}")
+                    tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
+                             text=f"⚠️ @{name} 새 글 초안 작성 실패\n\nhttps://x.com/{name}/status/{t['id']}\n\n{str(e)[:300]}")
+        state[name] = tweets[0]["id"]
+        changed = True
+    if changed:
+        try:
+            save_watch_state(state, sha)
+        except Exception as e:
+            print(f"  ! 계정 추적 상태 저장 실패: {e}")
+
+
 # ---------------------------------------------------------------- 메인 루프
 
 def group_items(updates):
@@ -664,6 +752,7 @@ def main():
             break
         first = False
         run_due_workflows()
+        watch_accounts()
         params = dict(timeout=wait, limit=100,
                       allowed_updates=["channel_post", "message", "callback_query"])
         if offset:
