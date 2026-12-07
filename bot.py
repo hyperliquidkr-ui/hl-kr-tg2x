@@ -585,7 +585,11 @@ def run_due_workflows(now=None):
 # ---------------------------------------------------------------- 계정 추적
 
 # 이 계정들의 새 원글(답글·리포스트 제외)을 10분마다 확인해, 공지방 스타일 초안을 버튼과 함께 DM으로 보낸다.
-WATCH_ACCOUNTS = [a.strip().lstrip("@") for a in os.environ.get("WATCH_ACCOUNTS", "").split(",") if a.strip()]
+# "계정" 또는 "계정:hype" (Hyperliquid 관련 글만 가져오기)
+_WATCH = [a.strip().lstrip("@").split(":") for a in os.environ.get("WATCH_ACCOUNTS", "").split(",") if a.strip()]
+WATCH_ACCOUNTS = [w[0] for w in _WATCH]
+WATCH_HYPE_ONLY = {w[0] for w in _WATCH if len(w) > 1 and w[1].lower() == "hype"}
+HYPE_RE = re.compile(r"\$HYPE\b|\bHYPE\b|(?i:hyperliquid|\bHIP-?\d|hyperevm|hypercore|하이퍼리퀴드)")
 # 텔레그램 공개 채널도 웹 미리보기(t.me/s/채널)로 새 글을 확인한다
 WATCH_TG_CHANNELS = [c.strip().lstrip("@") for c in os.environ.get("WATCH_TG_CHANNELS", "").split(",") if c.strip()]
 WATCH_EVERY = 600
@@ -661,7 +665,7 @@ def watch_accounts():
                 state[f"{name}:uid"] = uid
                 changed = True
             last = state.get(name)
-            params = {"max_results": 10 if last else 5, "exclude": "replies,retweets"}
+            params = {"max_results": 10 if last else 5, "exclude": "replies,retweets", "tweet.fields": "note_tweet"}
             if last:
                 params["since_id"] = last
             tweets = trends.x_get(f"users/{uid}/tweets", params).get("data", [])  # 최신 글이 먼저
@@ -672,6 +676,10 @@ def watch_accounts():
             continue
         if last:  # 처음 추적을 시작할 때는 지난 글을 보내지 않고 기준점만 잡는다
             for t in reversed(tweets):
+                full = (t.get("note_tweet") or {}).get("text") or t.get("text", "")
+                if name in WATCH_HYPE_ONLY and not HYPE_RE.search(full):
+                    print(f"[계정 추적] @{name} {t['id']} — Hyperliquid 무관, 건너뜀")
+                    continue
                 print(f"[계정 추적] @{name} 새 글 {t['id']}")
                 try:
                     writer.handle({}, f"https://x.com/{name}/status/{t['id']}", "",
