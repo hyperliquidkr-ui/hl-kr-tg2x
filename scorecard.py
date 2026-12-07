@@ -66,7 +66,7 @@ def capture():
 
 def send_preview(amount, image):
     draft = f"${amount / 1e6:.2f}M/24h\n\n오늘의 성적표\n\n{DASHBOARD}"
-    text, entities = trends.compose(draft, trends.load_footer())
+    text, entities = trends.compose(draft, trends.load_footer(), quote=False)  # 성적표는 인용 없이
     if trends.DRY_RUN:
         print(text)
         return

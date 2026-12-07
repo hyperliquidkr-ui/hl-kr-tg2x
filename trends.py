@@ -10,6 +10,7 @@ GitHub Actions에서 6시간마다 실행된다.
 
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -314,13 +315,32 @@ def title_entity(draft):
     return []
 
 
-def compose(draft, footer):
-    """초안 + 푸터를 하나의 (글자, 서식)으로 합친다. 제목은 굵게, 푸터 서식은 위치만 뒤로 민다."""
+URL_ONLY_RE = re.compile(r"(?:https?://\S+\s*)+")
+
+
+def body_quote_entity(draft):
+    """제목과 맨 아래 링크 사이의 본문을 텔레그램 인용(blockquote)으로 감싼다."""
+    paras = draft.split("\n\n")
+    start = 1 if title_entity(draft) else 0
+    end = len(paras)
+    while end > start and URL_ONLY_RE.fullmatch(paras[end - 1].strip()):
+        end -= 1  # 맨 아래 레퍼런스 링크는 인용 밖에 둔다
+    if end <= start:
+        return []
+    before = "\n\n".join(paras[:start]) + ("\n\n" if start else "")
+    body = "\n\n".join(paras[start:end])
+    return [{"type": "blockquote", "offset": u16(before), "length": u16(body)}]
+
+
+def compose(draft, footer, quote=True):
+    """초안 + 푸터를 하나의 (글자, 서식)으로 합친다.
+    제목은 굵게, 본문은 인용 블록으로 감싸고(quote), 푸터 서식은 위치만 뒤로 민다."""
     draft = draft.strip()
     head = draft + "\n\n"
     ftext, fents = footer
     shift = u16(head)
-    return head + ftext, title_entity(draft) + [dict(e, offset=e["offset"] + shift) for e in fents]
+    ents = title_entity(draft) + (body_quote_entity(draft) if quote else [])
+    return head + ftext, ents + [dict(e, offset=e["offset"] + shift) for e in fents]
 
 
 def send_media(p, caption=None):
