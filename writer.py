@@ -109,11 +109,14 @@ def handle(msg, text, prev_draft, label="✍️ 공지 초안을 쓰는 중입�
     label: 작성 중에 잠깐 띄우는 안내 (계정 추적이 부를 때는 어느 계정의 새 글인지 표시)."""
     urls = list(dict.fromkeys(URL_RE.findall(text)))
     x_ids = [m.group(1) for u in urls if (m := X_STATUS_RE.match(u))][:5]
-    web = [u for u in urls if not X_STATUS_RE.match(u)][:3]
+    # t.me 링크는 읽지 않고 레퍼런스 링크로만 쓴다 (복사 제한 채널은 페이지가 막혀 있음)
+    web = [u for u in urls if not X_STATUS_RE.match(u) and not re.match(r"https?://t\.me/", u)][:3]
     reply = msg.get("reply_to_message") or {}
-    if not (x_ids or web or prev_draft):
+    # 링크 없이 캡처만 보낸 경우(복사가 막힌 텔레그램 채널 공지 등): 이미지 속 글로 초안을 쓴다
+    screenshot = bool(msg.get("photo")) and not (x_ids or web)
+    if not (x_ids or web or prev_draft or screenshot):
         trends.tg("sendMessage", chat_id=trends.TG_ADMIN_ID,
-                  text="공지로 쓸 X 링크나 웹사이트 링크를 보내 주세요.\n"
+                  text="공지로 쓸 X 링크나 웹사이트 링크, 또는 공지 캡처를 보내 주세요.\n"
                        "받은 초안을 고치려면 그 초안에 답장으로 수정 요청을 보내 주세요.")
         return
 
@@ -136,12 +139,16 @@ def handle(msg, text, prev_draft, label="✍️ 공지 초안을 쓰는 중입�
         for u in web:
             content.append({"type": "text", "text": f"웹페이지 (web_fetch로 읽어 주세요): {u}"})
         if msg.get("photo"):
+            if screenshot:
+                content.append({"type": "text", "text": "아래 이미지는 공지 캡처입니다. 이미지 속 글을 읽어 초안을 쓰고, "
+                                "관리자 메시지의 링크를 레퍼런스 링크로 쓰고, 링크가 없으면 생략합니다."})
             content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                                         "data": tg_file_b64(msg["photo"][-1]["file_id"])}})
         draft = claude_write(content, use_web=bool(web))
 
         # 미리보기에 붙일 미디어: 직접 붙인 것 → 고치는 초안의 것 → X 원문 → 웹페이지 대표 이미지
-        media = own_media(msg) or own_media(reply)
+        # 캡처는 초안 재료일 뿐이라 미리보기에 붙이지 않는다
+        media = (None if screenshot else own_media(msg)) or own_media(reply)
         if not media:
             with_media = next((t for t in tweets if t["photos"] or t["video_urls"]), None)
             if with_media:
