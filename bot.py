@@ -586,6 +586,8 @@ def run_due_workflows(now=None):
 
 # 이 계정들의 새 원글(답글·리포스트 제외)을 10분마다 확인해, 공지방 스타일 초안을 버튼과 함께 DM으로 보낸다.
 WATCH_ACCOUNTS = [a.strip().lstrip("@") for a in os.environ.get("WATCH_ACCOUNTS", "").split(",") if a.strip()]
+# 텔레그램 공개 채널도 웹 미리보기(t.me/s/채널)로 새 글을 확인한다
+WATCH_TG_CHANNELS = [c.strip().lstrip("@") for c in os.environ.get("WATCH_TG_CHANNELS", "").split(",") if c.strip()]
 WATCH_EVERY = 600
 WATCH_BRANCH, WATCH_FILE = "watch-state", "watch.json"  # 마지막으로 본 글 번호 (봇 실행이 바뀌어도 이어지게)
 _watch_next = [0.0]
@@ -617,8 +619,27 @@ def save_watch_state(state, sha):
     gh_api("PUT", f"contents/{WATCH_FILE}", json=body)
 
 
+def tg_channel_posts(name):
+    """공개 채널 웹 미리보기에서 [(글 번호, 본문)]을 오래된 순으로 가져온다."""
+    import html as htmllib
+
+    page = requests.get(f"https://t.me/s/{name}", timeout=30).text
+    posts = []
+    for m in re.finditer(r'data-post="%s/(\d+)"(.*?)(?=data-post="|$)' % re.escape(name), page, re.S | re.I):
+        body = re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', m.group(2), re.S)
+        if not body:
+            continue
+        text = re.sub(r"<br\s*/?>", "\n", body.group(1))
+        text = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+                      lambda a: a.group(2) if a.group(2).startswith("http") else f"{a.group(2)} ({a.group(1)})", text)
+        text = htmllib.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+        if text:
+            posts.append((int(m.group(1)), text))
+    return sorted(set(posts))
+
+
 def watch_accounts():
-    if DRY_RUN or not WATCH_ACCOUNTS or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
+    if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
         return
     if time.time() < _watch_next[0]:
         return
@@ -661,6 +682,37 @@ def watch_accounts():
                              text=f"⚠️ @{name} 새 글 초안 작성 실패\n\nhttps://x.com/{name}/status/{t['id']}\n\n{str(e)[:300]}")
         state[name] = tweets[0]["id"]
         changed = True
+    for name in WATCH_TG_CHANNELS:
+        key = f"tg:{name}"
+        try:
+            posts = tg_channel_posts(name)
+        except Exception as e:
+            print(f"  ! 텔레그램 @{name} 확인 실패: {e}")
+            continue
+        if not posts:
+            if not state.get(f"{key}:warned"):  # 미리보기가 막힌 채널이면 한 번만 알린다
+                tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
+                         text=f"⚠️ 텔레그램 @{name} 채널은 웹 미리보기에서 글을 읽을 수 없어 추적하지 못합니다.")
+                state[f"{key}:warned"] = True
+                changed = True
+            continue
+        last = state.get(key)
+        if last:  # 처음에는 기준점만 잡는다
+            for pid, text in posts:
+                if pid <= last:
+                    continue
+                print(f"[채널 추적] @{name} 새 글 {pid}")
+                try:
+                    writer.handle_text(text, f"https://t.me/{name}/{pid}",
+                                       label=f"📡 텔레그램 @{name} 새 글 — 공지 초안을 쓰는 중입니다...")
+                except Exception as e:
+                    print(f"  ✗ 초안 작성 실패: {e}")
+                    tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
+                             text=f"⚠️ @{name} 새 글 초안 작성 실패\n\nhttps://t.me/{name}/{pid}\n\n{str(e)[:300]}")
+        if posts[-1][0] != last:
+            state[key] = posts[-1][0]
+            state.pop(f"{key}:warned", None)
+            changed = True
     if changed:
         try:
             save_watch_state(state, sha)

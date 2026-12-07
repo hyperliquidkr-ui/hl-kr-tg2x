@@ -81,6 +81,20 @@ def claude_write(content, use_web):
     return draft
 
 
+def handle_text(source, url, label):
+    """링크 없이 받은 글(예: 텔레그램 채널 공지)로 초안을 쓴다. url은 레퍼런스 링크로 쓴다."""
+    status = trends.tg("sendMessage", chat_id=trends.TG_ADMIN_ID, text=label)
+    try:
+        content = [{"type": "text", "text": f"공지 원문:\n{source}\n\n레퍼런스 링크: {url}"}]
+        draft = claude_write(content, use_web=False)
+        trends.send_draft(draft, {"photos": [], "video_urls": []}, trends.load_footer())
+    finally:
+        try:
+            trends.tg("deleteMessage", chat_id=trends.TG_ADMIN_ID, message_id=status["message_id"])
+        except RuntimeError:
+            pass
+
+
 def own_media(msg):
     """메시지에 직접 붙은 사진·영상 (텔레그램 file_id라 그대로 다시 보낼 수 있다)."""
     if msg.get("photo"):
