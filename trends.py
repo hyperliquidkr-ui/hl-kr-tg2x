@@ -327,8 +327,29 @@ def title_entity(draft):
 URL_ONLY_RE = re.compile(r"(?:https?://\S+\s*)+")
 
 
+def section_heading_entities(draft):
+    """주간 업데이트처럼 소제목이 있는 글은 소제목만 굵게 + 인용으로 표시한다.
+    소제목: 짧은 한 줄(+로 시작하지 않음)이고 바로 다음 줄이 '+ '로 시작하는 줄."""
+    lines = draft.split("\n")
+    ents, pos = [], 0
+    for i, line in enumerate(lines):
+        t = line.strip()
+        nxt = lines[i + 1].lstrip() if i + 1 < len(lines) else ""
+        if (t and len(t) <= 30 and not t.startswith(("+", "http")) and nxt.startswith("+ ")
+                and i > 0):  # 첫 줄은 글 제목
+            start = pos + u16(line[:len(line) - len(line.lstrip())])
+            ents += [{"type": "blockquote", "offset": start, "length": u16(t)},
+                     {"type": "bold", "offset": start, "length": u16(t)}]
+        pos += u16(line) + 1
+    return ents
+
+
 def body_quote_entity(draft):
-    """제목과 맨 아래 링크 사이의 본문을 텔레그램 인용(blockquote)으로 감싼다."""
+    """제목과 맨 아래 링크 사이의 본문을 텔레그램 인용(blockquote)으로 감싼다.
+    소제목이 있는 글은 본문 전체 대신 소제목만 인용한다."""
+    headings = section_heading_entities(draft)
+    if headings:
+        return headings
     paras = draft.split("\n\n")
     start = 1 if title_entity(draft) else 0
     end = len(paras)
