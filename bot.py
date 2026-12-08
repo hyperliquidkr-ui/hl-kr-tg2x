@@ -50,11 +50,21 @@ def tg(method, **params):
     return data["result"]
 
 
+SEND_ERRORS = []  # 텔레그램 전송 실패 기록 (watch-state에 저장해 로그 없이도 원인을 볼 수 있게)
+
+
+def note_error(where, e):
+    SEND_ERRORS.append(f"{time.strftime('%m-%d %H:%M', time.gmtime())} {where}: {str(e)[:300]}")
+    del SEND_ERRORS[:-10]
+
+
 def tg_quiet(method, **params):
     try:
         return tg(method, **params)
     except Exception as e:
         print(f"  (무시) {e}")
+        if method.startswith("send"):
+            note_error(method, e)
 
 
 def tg_download(file_id):
@@ -623,6 +633,43 @@ def save_watch_state(state, sha):
     gh_api("PUT", f"contents/{WATCH_FILE}", json=body)
 
 
+# 테스트넷에서 새로 생긴 기본 무기한 선물 마켓과 HIP-3 배포자(dex)를 알린다 (메인넷 상장 전 신호)
+WATCH_TESTNET = os.environ.get("WATCH_TESTNET", "").strip().lower() in ("1", "true", "yes")
+TESTNET_INFO = "https://api.hyperliquid-testnet.xyz/info"
+
+
+def testnet_snapshot():
+    """(기본 마켓 이름 목록, HIP-3 dex 이름 목록)"""
+    meta = requests.post(TESTNET_INFO, json={"type": "meta"}, timeout=30).json()
+    dexs = requests.post(TESTNET_INFO, json={"type": "perpDexs"}, timeout=30).json()
+    perps = sorted({u["name"] for u in meta.get("universe", []) if not u.get("isDelisted")})
+    dex_names = sorted({d["name"] for d in dexs if d and d.get("name")})
+    return perps, dex_names, {d["name"]: d for d in dexs if d and d.get("name")}
+
+
+def watch_testnet(state):
+    """새로 생긴 것이 있으면 DM으로 알리고, 상태가 바뀌었는지 돌려준다."""
+    try:
+        perps, dex_names, dex_info = testnet_snapshot()
+    except Exception as e:
+        print(f"  ! 테스트넷 확인 실패: {e}")
+        return False
+    old_perps, old_dexs = state.get("testnet:perps"), state.get("testnet:dexs")
+    if old_perps is not None:  # 처음에는 기준점만 잡는다
+        lines = [f"+ 무기한 선물 추가: {p}" for p in perps if p not in set(old_perps)]
+        for d in dex_names:
+            if d not in set(old_dexs or []):
+                full = dex_info[d].get("full_name") or ""
+                lines.append(f"+ HIP-3 배포자 추가: {d}" + (f" ({full})" if full and full != d else ""))
+        if lines:
+            print(f"[테스트넷] {len(lines)}건")
+            tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, text="🧪 Hyperliquid 테스트넷 새 소식\n\n" + "\n".join(lines[:30]))
+    if perps != old_perps or dex_names != old_dexs:
+        state["testnet:perps"], state["testnet:dexs"] = perps, dex_names
+        return True
+    return False
+
+
 def tg_channel_posts(name):
     """공개 채널 웹 미리보기에서 [(글 번호, 본문, 미디어)]를 오래된 순으로 가져온다.
     미디어: {"photos": [사진 주소], "video_urls": [영상 주소]}"""
@@ -649,7 +696,7 @@ def tg_channel_posts(name):
 
 
 def watch_accounts():
-    if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
+    if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS or WATCH_TESTNET) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
         return
     if time.time() < _watch_next[0]:
         return
@@ -692,6 +739,7 @@ def watch_accounts():
                                   label=f"📡 @{name} 새 글 — 공지 초안을 쓰는 중입니다...")
                 except Exception as e:
                     print(f"  ✗ 초안 작성 실패: {e}")
+                    note_error(f"@{name} 초안", e)
                     tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
                              text=f"⚠️ @{name} 새 글 초안 작성 실패\n\nhttps://x.com/{name}/status/{t['id']}\n\n{str(e)[:300]}")
         state[name] = tweets[0]["id"]
@@ -728,6 +776,11 @@ def watch_accounts():
             state[key] = posts[-1][0]
             state.pop(f"{key}:warned", None)
             changed = True
+    if WATCH_TESTNET and watch_testnet(state):
+        changed = True
+    if SEND_ERRORS and state.get("errors") != SEND_ERRORS:
+        state["errors"] = list(SEND_ERRORS)
+        changed = True
     if changed:
         try:
             save_watch_state(state, sha)

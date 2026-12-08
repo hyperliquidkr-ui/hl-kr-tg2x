@@ -52,4 +52,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}  # 트렌드·성적표를 시간 맞춰 실행시키기 위해
           WATCH_ACCOUNTS: "HyperliquidX,tradexyz,Crypto_McKenna:hype,HyperliquidPC,_stevenhl"  # 새 글을 추적할 X 계정 (쉼표로 여러 개, ":hype"는 Hyperliquid 관련 글만)
           WATCH_TG_CHANNELS: "hyperliquid_announcements"  # 새 글을 추적할 텔레그램 공개 채널 (복사 제한 채널은 미리보기가 막혀 불가)
+          WATCH_TESTNET: "true"  # 테스트넷 새 무기한 선물·HIP-3 배포자 알림
           RUN_SECS: "3300"  # 한 번 실행되면 55분간 대기하며 바로 반응. 끝나면 대기 중인 다음 실행이 이어받음
