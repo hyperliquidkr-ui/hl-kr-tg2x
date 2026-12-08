@@ -624,7 +624,8 @@ def save_watch_state(state, sha):
 
 
 def tg_channel_posts(name):
-    """공개 채널 웹 미리보기에서 [(글 번호, 본문)]을 오래된 순으로 가져온다."""
+    """공개 채널 웹 미리보기에서 [(글 번호, 본문, 미디어)]를 오래된 순으로 가져온다.
+    미디어: {"photos": [사진 주소], "video_urls": [영상 주소]}"""
     import html as htmllib
 
     page = requests.get(f"https://t.me/s/{name}", timeout=30).text
@@ -637,9 +638,14 @@ def tg_channel_posts(name):
         text = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>',
                       lambda a: a.group(2) if a.group(2).startswith("http") else f"{a.group(2)} ({a.group(1)})", text)
         text = htmllib.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+        block = m.group(2)
+        media = {
+            "photos": re.findall(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", block)[:4],
+            "video_urls": re.findall(r'<video[^>]*src="([^"]+)"', block)[:1],
+        }
         if text:
-            posts.append((int(m.group(1)), text))
-    return sorted(set(posts))
+            posts.append((int(m.group(1)), text, media))
+    return sorted(posts, key=lambda p: p[0])
 
 
 def watch_accounts():
@@ -706,13 +712,14 @@ def watch_accounts():
             continue
         last = state.get(key)
         if last:  # 처음에는 기준점만 잡는다
-            for pid, text in posts:
+            for pid, text, media in posts:
                 if pid <= last:
                     continue
                 print(f"[채널 추적] @{name} 새 글 {pid}")
                 try:
                     writer.handle_text(text, f"https://t.me/{name}/{pid}",
-                                       label=f"📡 텔레그램 @{name} 새 글 — 공지 초안을 쓰는 중입니다...")
+                                       label=f"📡 텔레그램 @{name} 새 글 — 공지 초안을 쓰는 중입니다...",
+                                       media=media)
                 except Exception as e:
                     print(f"  ✗ 초안 작성 실패: {e}")
                     tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
