@@ -1,6 +1,6 @@
 {
  "tradexyz:uid": "1764725210761031681",
- "tradexyz": "2130115732872798294",
+ "tradexyz": "2130676066675028404",
  "Crypto_McKenna:uid": "948974801737134080",
  "Crypto_McKenna": "2130436683745341550",
  "HyperliquidPC:uid": "2017426849677062144",
@@ -468,5 +468,9 @@
   "zigg",
   "zktx",
   "zzzz"
+ ],
+ "errors": [
+  "12-09 14:51 @tradexyz \ucd08\uc548: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+  "12-09 14:52 @tradexyz \ucd08\uc548: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  ]
 }
