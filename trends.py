@@ -26,7 +26,9 @@ FETCH_COUNT = int(os.environ.get("TRENDS_FETCH_COUNT") or 30)
 WINDOW_HOURS = int(os.environ.get("TRENDS_WINDOW_HOURS") or 6)
 QUERY = os.environ.get("TRENDS_QUERY") or (
     "(Hyperliquid OR HyperEVM OR HyperCore OR $HYPE OR \"HIP-3\" OR HIP3) -is:retweet -is:reply")
-TOP_N = 5
+# 관리자가 "지금 제일 나은 것 하나"를 요청할 때: 엄격한 기준 대신 후보 중 최선 1개를 반드시 고른다
+BEST_ONE = os.environ.get("TRENDS_BEST_ONE", "").strip().lower() in ("1", "true", "yes")
+TOP_N = 1 if BEST_ONE else 5
 CANDIDATES = 15  # Claude에게 넘길 후보 수 (스팸 걸러내고 Top 5 고르기용)
 # 이전에 제안한 소식 기록. 같은 소식이 다음 리포트에 또 나오지 않게 한다 (워크플로가 trends-state 브랜치에 보관).
 HISTORY_FILE = Path(os.environ.get("TRENDS_HISTORY") or "history.json")
@@ -259,7 +261,12 @@ def select(candidates, history=()):
         recent = "\n".join(f"- {h['summary']}" for h in history)
         content += ("\n\n최근 3일 동안 이미 제안한 소식 (같은 발표·사건·수치를 다룬 글은 "
                     f"눈에 띄는 새 진전이 없으면 고르지 마세요):\n{recent}")
-    items = ask_claude(SELECT_SYSTEM, content, ["summary_ko"])
+    system = SELECT_SYSTEM
+    if BEST_ONE:
+        system += ("\n\n이번에는 관리자가 '지금 그나마 제일 볼만한 글 하나'를 요청했습니다. "
+                   "위 기준에 딱 맞지 않더라도 후보 중 가장 가치 있는 글 1개를 반드시 고르세요 "
+                   "(스팸·사기·가격 자랑만은 제외).")
+    items = ask_claude(system, content, ["summary_ko"])
     return [(it["summary_ko"], candidates[it["index"]]) for it in items[:TOP_N]
             if 0 <= it["index"] < len(candidates)]
 
