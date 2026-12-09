@@ -231,10 +231,12 @@ def load_history():
     return [h for h in items if h.get("ts", 0) >= cutoff]
 
 
-def save_history(history, selected):
+def save_history(history, selected, results=None):
     now = datetime.now(timezone.utc).timestamp()
+    results = results or {}
     history = history + [{"id": p["id"], "quoted_id": p["quoted_id"], "url": p["url"],
-                           "summary": summary, "ts": now} for summary, p in selected]
+                           "summary": summary, "ts": now, "result": results.get(p["id"], "no draft")}
+                          for summary, p in selected]
     HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -449,14 +451,20 @@ def main():
     for summary, p in selected:
         print(f"  - {summary} ({p['url']})")
     footer = load_footer() if picked else None
+    results = {}  # 초안별 전송 결과 (history.json에 남겨 로그 없이도 확인할 수 있게)
     for draft, p in picked:
         try:
             send_draft(draft, p, footer)
+            results[p["id"]] = "sent"
         except Exception as e:
             print(f"  ✗ 초안 전송 실패: {e}")
-            tg_send(f"⚠️ 초안 전송 실패: {str(e)[:300]}\n\n{draft}")
+            results[p["id"]] = f"error: {str(e)[:200]}"
+            try:
+                tg_send(f"⚠️ 초안 전송 실패: {str(e)[:300]}\n\n{draft}")
+            except Exception as e2:
+                results[p["id"]] += f" / 알림도 실패: {str(e2)[:100]}"
     if not DRY_RUN:
-        save_history(history, selected)
+        save_history(history, selected, results)
 
 
 if __name__ == "__main__":

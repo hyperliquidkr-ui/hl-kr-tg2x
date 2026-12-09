@@ -31,7 +31,7 @@ jobs:
         run: |
           skip=false
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            since=$(date -u -d '-90 min' +%FT%TZ)
+            since=$(date -u -d '-300 min' +%FT%TZ)  # 지난 실행 주기 안에 이미 돌았으면 늦게 온 예약 실행은 건너뜀
             n=$(gh run list -R "${{ github.repository }}" -w "trends.yml" --created ">=$since" \
                 --json databaseId --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
             [ "${n:-0}" -gt 0 ] && skip=true
