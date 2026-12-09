@@ -435,7 +435,8 @@ def main():
         posts = fetch_posts()
         print(f"X에서 {len(posts)}개 가져옴")
         if not posts:
-            return  # 새 화제글이 없으면 아무것도 보내지 않는다
+            tg_send(f"📭 Hyperliquid 트렌드 ({now}): 새 소식 없음")
+            return
         history = load_history()
         fresh = drop_seen(posts, history)
         print(f"이전에 제안한 글 {len(posts) - len(fresh)}개 제외")
@@ -450,6 +451,8 @@ def main():
     picked = [(drafts[i], p) for i, (summary, p) in enumerate(selected) if drafts.get(i)]
     for summary, p in selected:
         print(f"  - {summary} ({p['url']})")
+    if not picked:  # 리포트가 돌았다는 것만 짧게 알린다
+        tg_send(f"📭 Hyperliquid 트렌드 ({now}): 새 소식 없음")
     footer = load_footer() if picked else None
     results = {}  # 초안별 전송 결과 (history.json에 남겨 로그 없이도 확인할 수 있게)
     for draft, p in picked:
