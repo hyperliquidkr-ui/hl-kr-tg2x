@@ -11,6 +11,7 @@ GitHub Actions에서 6시간마다 실행된다.
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -46,11 +47,22 @@ DEFAULT_FOOTER_LINKS = [("공지방", "https://t.me/Hyperliquid_KR_announce"),
 KST = timezone(timedelta(hours=9))
 
 
+def http(method, url, **kw):
+    """일시적인 네트워크 끊김(Connection reset 등)은 잠시 뒤 두 번까지 다시 시도한다."""
+    for attempt in range(3):
+        try:
+            return requests.request(method, url, **kw)
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
 def tg(method, **params):
     if DRY_RUN:
         print(f"[DRY_RUN] {method} {list(params)}")
         return {"message_id": 0} if method != "sendMediaGroup" else [{"message_id": 0}]
-    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{method}", json=params, timeout=120)
+    r = http("POST", f"https://api.telegram.org/bot{TG_TOKEN}/{method}", json=params, timeout=120)
     data = r.json()
     if not data.get("ok"):
         raise RuntimeError(f"Telegram {method} 실패: {data.get('description')}")
@@ -87,7 +99,7 @@ def x_auth():
 
 
 def x_get(path, params):
-    r = requests.get(f"https://api.x.com/2/{path}", auth=x_auth(), params=params, timeout=30)
+    r = http("GET", f"https://api.x.com/2/{path}", auth=x_auth(), params=params, timeout=30)
     if r.status_code >= 300:
         raise RuntimeError(f"X 조회 실패 ({r.status_code}): {r.text[:500]}")
     return r.json()

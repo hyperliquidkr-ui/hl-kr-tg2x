@@ -42,8 +42,19 @@ X_API = "https://api.x.com/2"
 
 # ---------------------------------------------------------------- Telegram
 
+def http(method, url, **kw):
+    """일시적인 네트워크 끊김(Connection reset 등)은 잠시 뒤 두 번까지 다시 시도한다."""
+    for attempt in range(3):
+        try:
+            return requests.request(method, url, **kw)
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
 def tg(method, **params):
-    r = requests.post(f"{TG_API}/{method}", json=params, timeout=params.get("timeout", 0) + 30)
+    r = http("POST", f"{TG_API}/{method}", json=params, timeout=params.get("timeout", 0) + 30)
     data = r.json()
     if not data.get("ok"):
         raise RuntimeError(f"Telegram {method} 실패: {data.get('description')}")

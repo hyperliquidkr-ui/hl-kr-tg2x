@@ -34,7 +34,7 @@ WRITE_SYSTEM = f"""당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지
 
 def tg_file_b64(file_id):
     path = trends.tg("getFile", file_id=file_id)["file_path"]
-    r = requests.get(f"https://api.telegram.org/file/bot{trends.TG_TOKEN}/{path}", timeout=60)
+    r = trends.http("GET", f"https://api.telegram.org/file/bot{trends.TG_TOKEN}/{path}", timeout=60)
     r.raise_for_status()
     return base64.standard_b64encode(r.content).decode()
 
