@@ -530,6 +530,7 @@ def handle_write(msg):
         writer.handle(msg, post_text(msg), prev)
     except Exception as e:
         print(f"  ✗ 초안 작성 실패: {e}")
+        note_error("DM 링크 초안", e)
         tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, text=f"⚠️ 초안 작성 실패\n\n{str(e)[:500]}")
 
 
@@ -862,6 +863,8 @@ def process(updates, auth):
                     failed = True
         elif kind == "dm":
             handle_dm(payload)
+            if SEND_ERRORS:  # DM 처리 중 생긴 오류도 바로 기록해 둔다
+                _watch_next[0] = 0
         elif kind == "other_channel":
             note = (f"설정({TG_CHAT_ID})과 다른 채널의 글이라 무시했습니다: "
                     f"@{payload.get('username')} / {payload['id']}")
