@@ -67,7 +67,7 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TRENDS_FETCH_COUNT: ${{ vars.TRENDS_FETCH_COUNT || '30' }}  # 한 번에 가져올 X 글 수 (비용 = 글 수 × 약 7원)
+          TRENDS_FETCH_COUNT: ${{ vars.TRENDS_FETCH_COUNT || '50' }}  # 한 번에 가져올 X 글 수 (비용 = 글 수 × 약 7원)
           TRENDS_WINDOW_HOURS: "6"  # cron 간격과 같게 (겹치거나 빠지는 시간 없이)
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           TRENDS_BEST_ONE: ${{ inputs.best_one && '1' || '' }}

@@ -23,7 +23,7 @@ TG_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TG_ADMIN_ID = os.environ["TELEGRAM_ADMIN_ID"].strip()
 DRY_RUN = os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes")
 # 한 번에 가져올 글 수 (10~100). 글 1개마다 X 읽기 요금이 붙는다.
-FETCH_COUNT = int(os.environ.get("TRENDS_FETCH_COUNT") or 30)
+FETCH_COUNT = int(os.environ.get("TRENDS_FETCH_COUNT") or 50)
 WINDOW_HOURS = int(os.environ.get("TRENDS_WINDOW_HOURS") or 6)
 QUERY = os.environ.get("TRENDS_QUERY") or (
     "(Hyperliquid OR HyperEVM OR HyperCore OR $HYPE OR \"HIP-3\" OR HIP3) -is:retweet -is:reply")
@@ -260,7 +260,7 @@ def drop_seen(posts, history):
     return [p for p in posts if p["id"] not in seen and p["quoted_id"] not in seen]
 
 
-def select(candidates, history=()):
+def select(candidates, history=(), best_one=BEST_ONE):
     """1단계: 글 텍스트만 보고 Top N을 고른다 (이미지를 안 넣어 저렴)."""
     listing = "\n\n".join(
         f"[{i}] @{p['author']} (팔로워 {p['followers']:,}) "
@@ -274,12 +274,12 @@ def select(candidates, history=()):
         content += ("\n\n최근 3일 동안 이미 제안한 소식 (같은 발표·사건·수치를 다룬 글은 "
                     f"눈에 띄는 새 진전이 없으면 고르지 마세요):\n{recent}")
     system = SELECT_SYSTEM
-    if BEST_ONE:
+    if best_one:
         system += ("\n\n이번에는 관리자가 '지금 그나마 제일 볼만한 글 하나'를 요청했습니다. "
                    "위 기준에 딱 맞지 않더라도 후보 중 가장 가치 있는 글 1개를 반드시 고르세요 "
                    "(스팸·사기·가격 자랑만은 제외).")
     items = ask_claude(system, content, ["summary_ko"])
-    return [(it["summary_ko"], candidates[it["index"]]) for it in items[:TOP_N]
+    return [(it["summary_ko"], candidates[it["index"]]) for it in items[:1 if best_one else TOP_N]
             if 0 <= it["index"] < len(candidates)]
 
 
@@ -461,6 +461,10 @@ def main():
         print(f"이전에 제안한 글 {len(posts) - len(fresh)}개 제외")
         candidates = sorted(fresh, key=score, reverse=True)[:CANDIDATES]
         selected = select(candidates, history) if candidates else []
+        if candidates and not selected and not BEST_ONE:
+            # 엄격한 기준에 맞는 1차 소식이 없으면, 그나마 제일 볼만한 1건을 대신 보낸다
+            print("기준에 맞는 소식 없음 → 제일 볼만한 1건으로 대체")
+            selected = select(candidates, history, best_one=True)
         drafts = write_drafts([p for _, p in selected]) if selected else {}
     except Exception as e:
         tg_send(f"⚠️ Hyperliquid 트렌드 리포트 실패 ({now})\n\n{str(e)[:800]}")
