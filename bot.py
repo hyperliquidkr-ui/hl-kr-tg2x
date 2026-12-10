@@ -61,7 +61,8 @@ def tg(method, **params):
     return data["result"]
 
 
-SEND_ERRORS = []  # 텔레그램 전송 실패 기록 (watch-state에 저장해 로그 없이도 원인을 볼 수 있게)
+SEND_ERRORS = []
+LOOP = {"offset": None, "updates": 0, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}  # 텔레그램 전송 실패 기록 (watch-state에 저장해 로그 없이도 원인을 볼 수 있게)
 
 
 def note_error(where, e):
@@ -790,6 +791,10 @@ def watch_accounts():
             changed = True
     if WATCH_TESTNET and watch_testnet(state):
         changed = True
+    # 봇이 살아 있는지, 메시지를 어디까지 처리했는지 (로그 없이 확인용)
+    state["heartbeat"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "offset": LOOP["offset"],
+                          "updates_seen": LOOP["updates"], "since": LOOP["started"]}
+    changed = True
     if SEND_ERRORS and state.get("errors") != SEND_ERRORS:
         state["errors"] = list(SEND_ERRORS)
         changed = True
@@ -897,6 +902,13 @@ def main():
             if "webhook" in str(e).lower():
                 sys.exit("이 봇에 webhook이 설정되어 있습니다. deleteWebhook을 먼저 호출하세요.")
             print(f"  ! 텔레그램 연결 오류, 5초 뒤 다시 시도: {e}")
+            if not any("getUpdates" in x and str(e)[:60] in x for x in SEND_ERRORS):
+                note_error("getUpdates", e)
+                _watch_next[0] = 0  # 상태 파일에 바로 기록
+                if "conflict" in str(e).lower():  # 같은 봇 토큰을 다른 프로그램이 쓰고 있음
+                    tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
+                             text="⚠️ 다른 프로그램이 같은 봇 토큰으로 메시지를 가져가고 있어 DM을 처리하지 못합니다.\n"
+                                  "이 봇 토큰을 다른 곳(예: Claude Code 텔레그램 연결 등)에 등록하셨다면 해제해 주세요.")
             time.sleep(5)
             continue
         try:
@@ -908,6 +920,7 @@ def main():
             done_id, err = updates[-1]["update_id"], True
         if done_id is not None:
             offset = done_id + 1
+        LOOP["offset"], LOOP["updates"] = offset, LOOP["updates"] + len(updates or [])
         if err:
             failed = True
             if done_id is None or done_id != updates[-1]["update_id"]:
