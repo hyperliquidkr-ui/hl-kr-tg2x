@@ -62,6 +62,7 @@ def tg(method, **params):
 
 
 SEND_ERRORS = []
+APPROVAL_FAILS = {}  # 공지방 글별 승인 요청 실패 횟수
 LOOP = {"offset": None, "updates": 0, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}  # 텔레그램 전송 실패 기록 (watch-state에 저장해 로그 없이도 원인을 볼 수 있게)
 
 
@@ -855,9 +856,16 @@ def process(updates, auth):
                 try:
                     ask_approval(payload)
                 except Exception as e:
-                    print(f"  ✗ 승인 요청 실패: {e}\n"
-                          "    관리자가 봇에게 /start를 보냈는지, TELEGRAM_ADMIN_ID가 맞는지 확인하세요.")
-                    return done_id, True
+                    print(f"  ✗ 승인 요청 실패: {e}")
+                    mid = payload[0]["message_id"]
+                    APPROVAL_FAILS[mid] = APPROVAL_FAILS.get(mid, 0) + 1
+                    # 같은 글에서 계속 막히면 뒤의 DM까지 처리하지 못하므로, 몇 번 시도 후 건너뛰고 알린다
+                    gone = any(k in str(e).lower() for k in ("not found", "no messages to forward"))  # 지워진 글
+                    if APPROVAL_FAILS[mid] < 3 and not gone:
+                        return done_id, True
+                    note_error(f"공지 #{mid} 승인 요청", e)
+                    tg_quiet("sendMessage", chat_id=TG_ADMIN_ID,
+                             text=f"⚠️ 공지방 글 #{mid}의 X 승인 요청을 만들지 못해 건너뜁니다.\n\n{str(e)[:300]}")
         elif kind == "callback":
             key = (payload.get("message") or {}).get("message_id")
             if key in answered:  # 같은 버튼을 연달아 누른 경우
