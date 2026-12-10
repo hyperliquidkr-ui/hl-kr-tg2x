@@ -107,6 +107,8 @@ def own_media(msg):
 def handle(msg, text, prev_draft, label="✍️ 공지 초안을 쓰는 중입니다..."):
     """관리자 DM 메시지 하나를 처리한다. text: 숨은 링크까지 펼친 메시지 글, prev_draft: 답장 대상 초안.
     label: 작성 중에 잠깐 띄우는 안내 (계정 추적이 부를 때는 어느 계정의 새 글인지 표시)."""
+    # https:// 없이 붙여넣은 x.com·twitter.com 링크도 알아보게 한다
+    text = re.sub(r"(?<![\w/.])((?:www\.)?(?:x|twitter)\.com/\w+/status/\d+)", r"https://\1", text)
     urls = list(dict.fromkeys(URL_RE.findall(text)))
     x_ids = [m.group(1) for u in urls if (m := X_STATUS_RE.match(u))][:5]
     # t.me 링크는 읽지 않고 레퍼런스 링크로만 쓴다 (복사 제한 채널은 페이지가 막혀 있음)
