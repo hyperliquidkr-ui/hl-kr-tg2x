@@ -474,9 +474,9 @@
   "12-09 14:52 @tradexyz \ucd08\uc548: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  ],
  "heartbeat": {
-  "at": "2026-12-10T02:06:22Z",
+  "at": "2026-12-10T02:08:20Z",
   "offset": null,
-  "updates_seen": 225,
-  "since": "2026-12-10T01:56:11Z"
+  "updates_seen": 0,
+  "since": "2026-12-10T02:08:17Z"
  }
 }
