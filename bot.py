@@ -159,6 +159,35 @@ def x_upload_image(content, auth):
     return r.json()["data"]["id"]
 
 
+def x_upload_video(content, auth, mime="video/mp4"):
+    """영상·GIF(텔레그램은 GIF를 mp4로 바꿔 둔다)를 X에 나눠 올리고 처리 완료까지 기다린다."""
+    def check(r, step):
+        if r.status_code >= 300:
+            raise RuntimeError(f"X 영상 업로드 {step} 실패 ({r.status_code}): {r.text[:300]}")
+        return r.json() if r.text else {}
+
+    init = check(requests.post(f"{X_API}/media/upload/initialize", auth=auth, timeout=60, json={
+        "media_type": mime, "total_bytes": len(content), "media_category": "tweet_video"}), "시작")
+    media_id = init["data"]["id"]
+    step = 4 * 1024 * 1024
+    for i, off in enumerate(range(0, len(content), step)):
+        check(requests.post(f"{X_API}/media/upload/{media_id}/append", auth=auth, timeout=120,
+                            files={"media": ("chunk", content[off:off + step], "application/octet-stream")},
+                            data={"segment_index": str(i)}), "전송")
+    info = check(requests.post(f"{X_API}/media/upload/{media_id}/finalize", auth=auth, timeout=60), "마무리")
+    info = (info.get("data") or {}).get("processing_info")
+    for _ in range(40):  # 영상 처리(인코딩)가 끝날 때까지 최대 몇 분 기다린다
+        if not info or info.get("state") == "succeeded":
+            return media_id
+        if info.get("state") == "failed":
+            raise RuntimeError(f"X 영상 처리 실패: {info.get('error')}")
+        time.sleep(max(1, int(info.get("check_after_secs", 3))))
+        status = check(requests.get(f"{X_API}/media/upload", auth=auth, timeout=30,
+                                    params={"command": "STATUS", "media_id": media_id}), "상태 확인")
+        info = (status.get("data") or {}).get("processing_info")
+    raise RuntimeError("X 영상 처리가 너무 오래 걸립니다")
+
+
 def x_tweet(text, auth, media_ids=None, reply_to=None, quote_id=None):
     body = {"text": text}
     if media_ids:
@@ -254,30 +283,41 @@ def mirror(msgs, auth):
     full = "\n".join(t for t in (strip_footer(post_text(m)) for m in msgs) if t)
     text, quote_id = split_quote(full)
     photos = [m["photo"][-1]["file_id"] for m in msgs if m.get("photo")][:4]
-    skipped = [k for m in msgs for k in ("video", "animation", "document", "poll") if k in m]
+    # X는 사진과 영상을 한 트윗에 섞을 수 없어서, 영상·GIF가 있으면 그 하나만 붙인다
+    video = next((m.get("video") or m.get("animation") for m in msgs if m.get("video") or m.get("animation")), None)
+    skipped = [k for m in msgs for k in ("document", "poll") if k in m]
     if skipped:
         print(f"  ! 지원하지 않는 첨부({', '.join(skipped)})는 빼고 올립니다")
     chunks = split_text(text if quote_id else full, MAX_WEIGHT) or [""]
 
-    print(f"  트윗 {len(chunks)}개, 사진 {len(photos)}장, 인용: {quote_id or '없음'}")
+    print(f"  트윗 {len(chunks)}개, 사진 {len(photos)}장, 영상 {'있음' if video else '없음'}, 인용: {quote_id or '없음'}")
     for i, c in enumerate(chunks):
         print(f"  --- [{i + 1}] (weight {weight(c)}/{MAX_WEIGHT})\n{c}")
     if DRY_RUN:
         return None, None
 
-    media_ids = [x_upload_image(tg_download(f), auth) for f in photos]
+    media_ids, media_note = [], ""
+    if video:
+        try:
+            media_ids = [x_upload_video(tg_download(video["file_id"]), auth, video.get("mime_type") or "video/mp4")]
+        except Exception as e:  # 영상이 실패하면 사진(있으면)이나 글만이라도 올린다
+            print(f"  ! 영상 첨부 실패: {e}")
+            note_error("X 영상 첨부", e)
+            media_note = ", 영상 첨부 실패"
+    if not media_ids:
+        media_ids = [x_upload_image(tg_download(f), auth) for f in photos]
     if quote_id:
         try:
             first = post_thread(chunks, auth, media_ids, quote_id)
-            mode = "원문 인용"
+            mode = "원문 인용" + media_note
         except QuoteFailed as e:
             # 인용 게시가 막혀 있으면 원래대로 원문 링크를 넣어 올린다
             print(f"  ! 인용 게시 실패, 링크 포함으로 다시 올립니다: {e}")
             first = post_thread(split_text(full, MAX_WEIGHT) or [""], auth, media_ids)
-            mode = "링크 포함 — 인용 게시가 거부됨"
+            mode = "링크 포함 — 인용 게시가 거부됨" + media_note
     else:
         first = post_thread(chunks, auth, media_ids)
-        mode = "일반"
+        mode = "일반" + media_note
     return (f"https://x.com/i/status/{first}", mode) if first else (None, None)
 
 
