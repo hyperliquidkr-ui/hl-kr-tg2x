@@ -1,0 +1,186 @@
+[
+ {
+  "id": "2130547812660121950",
+  "quoted_id": null,
+  "url": "https://x.com/THRIGGAR/status/2130547812660121950",
+  "summary": "하이퍼리퀴드의 USDC 총량(Circle CCTP로 발행된 네이티브 USDC와 레거시 Arbitrum Bridge2 잔액 합산)은 약 56.6억 달러입니다. 네이티브 USDC 가운데 HyperCore 현물 지갑에 24.8억 달러, HyperEVM에 31억 달러가 있고, Arbitrum Bridge2 레거시 담보에는 아직 7,940만 달러가 남아 있습니다(소규모 계정).",
+  "ts": 1796815043.528469,
+  "result": "sent"
+ },
+ {
+  "id": "2130613579850104946",
+  "quoted_id": null,
+  "url": "https://x.com/Blyndcrypto/status/2130613579850104946",
+  "summary": "프라이버시 트레이딩 서비스 Blynd가 하이퍼리퀴드 HIP-3 마켓을 통해 TSLA·NVDA·SP500·XYZ100 등 주식 퍼프 거래를 시작했습니다. 기존과 같이 모든 포지션은 볼트가 자금을 넣은 새 지갑에서 열려 사용자 지갑과 연결되지 않습니다(팔로워 약 35명인 소규모 계정).",
+  "ts": 1796817661.989387,
+  "result": "sent"
+ },
+ {
+  "id": "2130678847343600076",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2130678847343600076",
+  "summary": "trade[XYZ]가 HIP-3로 하이퍼리퀴드에 AppLovin(NASDAQ: APP) 주식 퍼프를 상장했습니다. AI 기반 광고 기술 기업 주가를 따라가며, 최대 10배 레버리지로 연중무휴 24시간 거래할 수 있습니다.",
+  "ts": 1796839300.108979,
+  "result": "sent"
+ },
+ {
+  "id": "2130691974227538331",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2130691974227538331",
+  "summary": "trade[XYZ]가 HIP-3로 하이퍼리퀴드에 씨게이트 테크놀로지(NASDAQ: STX) 주식 퍼프를 상장했습니다. 최대 10배 레버리지로 연중무휴 24시간 거래할 수 있습니다.",
+  "ts": 1796839300.108979,
+  "result": "sent"
+ },
+ {
+  "id": "2130697083854409853",
+  "quoted_id": "2130696308780347400",
+  "url": "https://x.com/Hyperliquid_Hub/status/2130697083854409853",
+  "summary": "trade[XYZ]가 HIP-3로 하이퍼리퀴드에 액센츄어(NYSE: ACN) 클래스 A 주식 퍼프를 상장했습니다. 최대 10배 레버리지로 연중무휴 24시간 거래할 수 있습니다.",
+  "ts": 1796839300.108979,
+  "result": "sent"
+ },
+ {
+  "id": "2130786945550950473",
+  "quoted_id": null,
+  "url": "https://x.com/0xcarlisle/status/2130786945550950473",
+  "summary": "하이퍼리퀴드에서 비(非)크립토 마켓이 가장 큰 거래 시장이 됐습니다. HIP-3 미결제약정(OI)이 40.4억 달러로 BTC와 ETH 합계(33.7억 달러)를 처음 넘었고, HYPE를 뺀 나머지 알트코인 전체의 3.1배입니다. BTC·ETH를 제외한 개별 계약 상위 15개 중 12개가 크립토가 아닌 자산입니다.",
+  "ts": 1796860884.098022,
+  "result": "sent"
+ },
+ {
+  "id": "2130894758809649522",
+  "quoted_id": null,
+  "url": "https://x.com/HeronMarkets/status/2130894758809649522",
+  "summary": "Heron이 업계 최초로 하이퍼리퀴드 HIP-3·HIP-4 기반 스왑 마켓을 출시했습니다. 첫 마켓은 SP500 펀딩비 스왑(HIP-3)과 SOL 일일 변동폭 스왑(HIP-4)이며, 펀딩비를 고정하거나 방향과 관계없이 변동성에 베팅할 수 있고 풀 예치자는 반대 포지션을 받아 스프레드와 수수료를 얻습니다.",
+  "ts": 1796891958.542061,
+  "result": "sent"
+ },
+ {
+  "id": "2130970681701814408",
+  "quoted_id": null,
+  "url": "https://x.com/andrewtalksdefi/status/2130970681701814408",
+  "summary": "Fidelity가 HYPE를 보유하고 스테이킹하는 투자 펀드를 신청했다는 소식을 중심으로, HIP-3·HIP-4 확장, 양자내성 보안 개발, 주간 수익 3,280만 달러, 누적 바이백 13.1억 달러 등 최근 하이퍼리퀴드 동향을 정리한 글입니다. 원 발표가 아닌 요약글이므로 Fidelity 신청은 원문 확인이 필요합니다.",
+  "ts": 1796904130.200177,
+  "result": "sent"
+ },
+ {
+  "id": "2131068404815818852",
+  "quoted_id": null,
+  "url": "https://x.com/ResolveCash/status/2131068404815818852",
+  "summary": "Resolve가 Elysium에서 하이퍼리퀴드 HIP-4 아웃컴(결과 예측) 마켓을 거래할 수 있는 기능을 처음으로 내놓았습니다. 주문은 HyperCore에서 체결되고, 키 없이 운영되는 HyperEVM 볼트가 지분을 보관하며, 포지션은 Elysium에서 ERC-1155 토큰으로 보유합니다(팔로워 약 270명인 소규모 계정).",
+  "ts": 1796925669.941314,
+  "result": "sent"
+ },
+ {
+  "id": "2131101073717006720",
+  "quoted_id": "2131100525005545883",
+  "url": "https://x.com/shivam0x_/status/2131101073717006720",
+  "summary": "DZap이 HyperEVM 기반 거래·LP 플랫폼 Project X(@prjx_hl)와 연동했습니다. 이제 사용자는 두 풀 토큰으로 직접 스왑하지 않고도 아무 토큰으로나 바로 유동성을 공급할 수 있습니다.",
+  "ts": 1796947303.929634,
+  "result": "sent"
+ },
+ {
+  "id": "2131124267748134933",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2131124267748134933",
+  "summary": "예측시장 인터페이스 Palantis가 Market Desk 기능을 업데이트했습니다. HyperCore 메인넷 오더북을 20단계·소수점 5자리까지 보여 주고, 단일 대형 주문(고래 벽) 탐지와 주문 전 VWAP 슬리피지 곡선을 실시간으로 제공합니다(팔로워 약 145명인 소규모 계정).",
+  "ts": 1796947303.929634,
+  "result": "sent"
+ },
+ {
+  "id": "2131102204471693375",
+  "quoted_id": null,
+  "url": "https://x.com/profitdollarxyz/status/2131102204471693375",
+  "summary": "Profit Dollar가 출시됐습니다. 하이퍼리퀴드에서 수익 중인 포지션을 닫지 않고 미실현 이익 일부를 담보로 달러 스테이블코인 PUSD를 발행할 수 있으며, HyperEVM과 Elysium에서 서비스됩니다. 토큰 홍보 성격이 섞인 소규모 계정(팔로워 약 100명)의 글입니다.",
+  "ts": 1796947303.929634,
+  "result": "sent"
+ },
+ {
+  "id": "2131261949065433580",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2131261949065433580",
+  "summary": "OpenSea가 하이퍼리퀴드 기반 퍼프 거래용 'Signals' 기능을 출시했습니다. 모바일과 웹에서 다른 사용자의 롱·숏 포지션과 매매 근거를 보고 자신의 시그널도 공유할 수 있으며, 모든 퍼프 거래는 HyperCore 오더북에서 체결됩니다. 이 글은 OpenSea 원문이 아니라 Hyperliquid_Hub의 전달 글입니다.",
+  "ts": 1796968870.924025,
+  "result": "sent"
+ },
+ {
+  "id": "2131197021591675301",
+  "quoted_id": "2131154102612615621",
+  "url": "https://x.com/hermesliquid/status/2131197021591675301",
+  "summary": "Elysium의 퍼프 거래소 HERMES가 자체 가격 피드 'HermesCore'를 소개했습니다. HyperCore 마크 가격을 온체인에서 직접 읽어 외부 오라클 없이 여러 마켓 가격을 한 번에 Elysium으로 전달하며, 현재 HERMES에 17개 마켓이 열려 있고 64개 마켓 가격이 공급됩니다. 다른 Elysium 프로토콜도 이 가격을 쓸 수 있습니다(팔로워 약 550명인 소규모 계정).",
+  "ts": 1796968870.924025,
+  "result": "sent"
+ },
+ {
+  "id": "2131212411931676964",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2131212411931676964",
+  "summary": "예측시장 인터페이스 Palantis가 새 기능 두 가지를 공개했습니다. HyperCore 오더북을 스캔해 차익거래 경로를 찾고 단일 L1 배치로 실행하는 'Partition Arbitrage Desk'와, TWAP·아이스버그·고래 추종 같은 비수탁 주문 알고리즘입니다. 이전에 공지한 Market Desk와는 다른 기능입니다(팔로워 약 150명인 소규모 계정).",
+  "ts": 1796968870.924025,
+  "result": "sent"
+ },
+ {
+  "id": "2131329518967148914",
+  "quoted_id": null,
+  "url": "https://x.com/DegenerateNews/status/2131329518967148914",
+  "summary": "Arkham이 Kraken으로 표시한 주소에서 새 HyperEVM 지갑으로 HYPE 54.1만 개(약 3,190만 달러)가 이동했습니다. HIP-3 배포에 필요한 스테이킹 최소치 50만 HYPE를 넘는 규모이지만, 아직 스테이킹이나 브리지 활동은 없습니다. Payward(Kraken 모회사)의 HIP-3 마켓 배포 준비라는 해석은 추측입니다.",
+  "ts": 1796990466.087877,
+  "result": "sent"
+ },
+ {
+  "id": "2131333047819624890",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2131333047819624890",
+  "summary": "trade[XYZ]가 HIP-3 티커 $DEEPSEEK을 532.21 HYPE(약 3.1만 달러)에 구매했습니다. DeepSeek 관련 마켓이 상장될 것으로 보입니다.",
+  "ts": 1796990466.087877,
+  "result": "sent"
+ },
+ {
+  "id": "2131416230301176107",
+  "quoted_id": null,
+  "url": "https://x.com/ValantisLabs/status/2131416230301176107",
+  "summary": "Valantis가 서비스 약관을 개정해, stHYPE 보유자가 동의하면 풀에 모인 HYPE를 기관 HIP-3·HIP-3* 배포자에게 빌려줄 수 있게 됐습니다(12월 10일 발효). 아직 정해진 배포자는 없으며, 자금을 대기 전에 조건을 공개하고 이탈할 기간을 주겠다고 밝혔습니다. 손실이 나면 stHYPE와 리스테이킹 참여자가 함께 부담합니다.",
+  "ts": 1797012067.482082,
+  "result": "sent"
+ },
+ {
+  "id": "2131410954747265150",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2131410954747265150",
+  "summary": "HIP-3 배포자 trade[XYZ]의 누적 고유 트레이더 수가 60만 명을 넘었습니다(HyperliquidNews 전달 글).",
+  "ts": 1797012067.482082,
+  "result": "sent"
+ },
+ {
+  "id": "2131534621711978762",
+  "quoted_id": "2131521690353979509",
+  "url": "https://x.com/KatoshiAI/status/2131534621711978762",
+  "summary": "하이퍼리퀴드 트레이딩 도구 Katoshi가 v4를 출시했습니다. 오더북 속도 개선, 체이스 지정가 주문 개선, 성능 업그레이드, HIP-3 관련 버그 수정이 포함됐습니다(팔로워 약 1,400명인 소규모 계정).",
+  "ts": 1797033671.669227,
+  "result": "sent"
+ },
+ {
+  "id": "2131456555232940479",
+  "quoted_id": null,
+  "url": "https://x.com/pfwafun/status/2131456555232940479",
+  "summary": "Elysium 기반 런치패드 Montra에서 'Credence'가 출시됐습니다. 밈코인을 발행할 때 하이퍼리퀴드 아웃컴 마켓의 한쪽을 고르면, 거래 수수료의 60%가 매일 해당 결과 지분을 사들이고 승리 시 수익 전액이 토큰 바이백·소각에 쓰입니다(팔로워 약 1,900명인 소규모 계정).",
+  "ts": 1797033671.669227,
+  "result": "sent"
+ },
+ {
+  "id": "2131592521054925061",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2131592521054925061",
+  "summary": "예측시장 인터페이스 Palantis가 unseen의 프라이버시 표준을 HyperCore HIP-4 아웃컴 마켓에 연동했습니다. 173개 이상의 HIP-4 마켓, 팔레이, 차익거래 파티션에서 USDC를 숨겨 두고 브라우저에서 영지식 증명을 만든 뒤, 메인 지갑과 연결되지 않는 별도 계정으로 거래할 수 있습니다(팔로워 약 150명인 소규모 계정).",
+  "ts": 1797053563.303858,
+  "result": "sent"
+ },
+ {
+  "id": "2131603449162707211",
+  "quoted_id": null,
+  "url": "https://x.com/ZeltoApp/status/2131603449162707211",
+  "summary": "Zelto가 앱 자금 입금 방법을 안내했습니다. Relay를 통해 Arbitrum·Base·Ethereum·HyperEVM에서 USDC를 보내거나, HyperEVM 공식 브리지로 Elysium에 입금하거나, Elysium에서 HYPE·kHYPE를 바로 스왑할 수 있습니다. 스왑할 때는 두 풀의 가격 차이가 1% 이내여야 서명이 진행됩니다(팔로워 약 270명인 소규모 계정).",
+  "ts": 1797055268.408884,
+  "result": "sent"
+ }
+]
