@@ -749,6 +749,31 @@ def tg_channel_posts(name):
     return sorted(posts, key=lambda p: p[0])
 
 
+WORTH_SYSTEM = """당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지방 에디터입니다.
+추적 중인 X 계정의 새 글이 공지방에 올릴 만한 소식인지 판단합니다.
+
+올릴 것: 제품·기능 업데이트, 출시, 상장, 파트너십·연동, 주요 지표나 기록, 해킹·장애·중요한 보안 사고, 규제 관련 소식
+거를 것: 사칭·스캠 주의나 지역 제한 같은 반복적인 안내 문구, 밈·잡담·인사, 단순 리트윗 독려나 이벤트 참여 독려,
+채용 공고, 다른 글에 덧붙인 짧은 맞장구, 내용 없는 티저
+
+판단이 애매하면 올리는 쪽(keep=yes)으로 합니다. items에 하나만 넣습니다."""
+
+
+def worth_announcing(name, text):
+    """추적 계정의 새 글이 공지할 가치가 있는지 AI가 판단한다. 판단에 실패하면 그냥 올린다."""
+    import trends
+
+    try:
+        items = trends.ask_claude(WORTH_SYSTEM, f"@{name}의 새 글:\n\n{text}", ["keep", "reason"])
+        verdict = (items[0]["keep"] if items else "yes").strip().lower()
+        if not verdict.startswith("y"):
+            print(f"    이유: {items[0].get('reason', '')[:100]}")
+            return False
+    except Exception as e:
+        print(f"  ! 공지 가치 판단 실패 (그냥 진행): {e}")
+    return True
+
+
 def watch_accounts():
     if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS or WATCH_TESTNET) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
         return
@@ -786,6 +811,9 @@ def watch_accounts():
                 full = (t.get("note_tweet") or {}).get("text") or t.get("text", "")
                 if name in WATCH_HYPE_ONLY and not HYPE_RE.search(full):
                     print(f"[계정 추적] @{name} {t['id']} — Hyperliquid 무관, 건너뜀")
+                    continue
+                if not worth_announcing(name, full):
+                    print(f"[계정 추적] @{name} {t['id']} — 공지할 내용 아님, 건너뜀")
                     continue
                 print(f"[계정 추적] @{name} 새 글 {t['id']}")
                 try:
