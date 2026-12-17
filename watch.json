@@ -465,6 +465,7 @@
   "ysh",
   "z",
   "zdex",
+  "zeph",
   "zigg",
   "zktx",
   "zzzz"
@@ -473,9 +474,9 @@
   "12-17 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-17T13:46:34Z",
-  "offset": null,
-  "updates_seen": 0,
+  "at": "2026-12-17T13:56:52Z",
+  "offset": 638467715,
+  "updates_seen": 1,
   "since": "2026-12-17T13:46:29Z"
  },
  "unitxyz:uid": "1863957527529955328",
