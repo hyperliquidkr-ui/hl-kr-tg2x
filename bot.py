@@ -753,18 +753,22 @@ WORTH_SYSTEM = """당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지�
 추적 중인 X 계정의 새 글이 공지방에 올릴 만한 소식인지 판단합니다.
 
 올릴 것: 제품·기능 업데이트, 출시, 상장, 파트너십·연동, 주요 지표나 기록, 해킹·장애·중요한 보안 사고, 규제 관련 소식
-거를 것: 사칭·스캠 주의나 지역 제한 같은 반복적인 안내 문구, 밈·잡담·인사, 단순 리트윗 독려나 이벤트 참여 독려,
-채용 공고, 다른 글에 덧붙인 짧은 맞장구, 내용 없는 티저
+거를 것: 사칭·스캠 주의나 지역 제한 같은 반복적인 안내 문구 (본문이든 첨부 이미지 속 글자든),
+"이 스레드의 마지막 글입니다(This is the final post in this thread)" 같은 스레드 마무리 글,
+밈·잡담·인사, 단순 리트윗 독려나 이벤트 참여 독려, 채용 공고, 다른 글에 덧붙인 짧은 맞장구, 내용 없는 티저
 
 판단이 애매하면 올리는 쪽(keep=yes)으로 합니다. items에 하나만 넣습니다."""
 
 
-def worth_announcing(name, text):
+def worth_announcing(name, text, images=()):
     """추적 계정의 새 글이 공지할 가치가 있는지 AI가 판단한다. 판단에 실패하면 그냥 올린다."""
     import trends
 
     try:
-        items = trends.ask_claude(WORTH_SYSTEM, f"@{name}의 새 글:\n\n{text}", ["keep", "reason"])
+        # 안내 문구가 이미지 안에만 있는 경우가 있어 첨부 이미지도 같이 보여준다
+        content = [{"type": "text", "text": f"@{name}의 새 글:\n\n{text}"}] + [
+            {"type": "image", "source": {"type": "url", "url": u}} for u in images]
+        items = trends.ask_claude(WORTH_SYSTEM, content, ["keep", "reason"])
         verdict = (items[0]["keep"] if items else "yes").strip().lower()
         if not verdict.startswith("y"):
             print(f"    이유: {items[0].get('reason', '')[:100]}")
@@ -797,10 +801,15 @@ def watch_accounts():
                 state[f"{name}:uid"] = uid
                 changed = True
             last = state.get(name)
-            params = {"max_results": 10 if last else 5, "exclude": "replies,retweets", "tweet.fields": "note_tweet"}
+            params = {"max_results": 10 if last else 5, "exclude": "replies,retweets",
+                      "tweet.fields": "note_tweet,attachments", "expansions": "attachments.media_keys",
+                      "media.fields": "type,url,preview_image_url"}
             if last:
                 params["since_id"] = last
-            tweets = trends.x_get(f"users/{uid}/tweets", params).get("data", [])  # 최신 글이 먼저
+            resp = trends.x_get(f"users/{uid}/tweets", params)
+            tweets = resp.get("data", [])  # 최신 글이 먼저
+            media = {m["media_key"]: m.get("url") or m.get("preview_image_url")
+                     for m in resp.get("includes", {}).get("media", [])}
         except Exception as e:
             print(f"  ! @{name} 확인 실패: {e}")
             continue
@@ -812,7 +821,8 @@ def watch_accounts():
                 if name in WATCH_HYPE_ONLY and not HYPE_RE.search(full):
                     print(f"[계정 추적] @{name} {t['id']} — Hyperliquid 무관, 건너뜀")
                     continue
-                if not worth_announcing(name, full):
+                images = [media[k] for k in t.get("attachments", {}).get("media_keys", []) if media.get(k)]
+                if not worth_announcing(name, full, images[:2]):
                     print(f"[계정 추적] @{name} {t['id']} — 공지할 내용 아님, 건너뜀")
                     continue
                 print(f"[계정 추적] @{name} 새 글 {t['id']}")
