@@ -10,7 +10,7 @@
  "HyperliquidX:uid": "1527020295059648513",
  "HyperliquidX": "2128757622732197970",
  "tg:hyperliquid_api:warned": true,
- "tg:hyperliquid_announcements": 610,
+ "tg:hyperliquid_announcements": 611,
  "testnet:perps": [
   "0G",
   "2Z",
@@ -475,7 +475,7 @@
   "12-18 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-18T15:46:43Z",
+  "at": "2026-12-18T15:57:02Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-18T15:36:27Z"
