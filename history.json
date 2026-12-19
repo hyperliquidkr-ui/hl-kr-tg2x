@@ -1,0 +1,234 @@
+[
+ {
+  "id": "2133206183762862283",
+  "quoted_id": null,
+  "url": "https://x.com/wublockchain12/status/2133206183762862283",
+  "summary": "Jeff Yan이 Discord에서 메이커 거래량 비중 0.5% 이상인 자동화 트레이더에게 API 응답 헤더 remaining-rate-limit(0~1 값)를 새로 제공한다고 밝혔습니다. 이 값을 보면 네트워크 혼잡 시 남은 거래량 기반 요청 한도를 확인할 수 있고, 0보다 크게 유지하면 요청 제한을 피할 수 있습니다. 또 최근 몇 주간의 최적화로 네트워크 혼잡이 크게 줄었다고 전했습니다. HIP-3 펀딩 프리미엄 공식 선택 기능은 이미 공지한 내용입니다.",
+  "ts": 1797444110.150443,
+  "result": "sent"
+ },
+ {
+  "id": "2133183875513790917",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2133183875513790917",
+  "summary": "HIP-3 배포자 Entropy(@entropyIO)가 HIP-3 티커 $RBLX를 537.48 HYPE(약 3.4만 달러)에 구매했습니다. 로블록스 주식 퍼프가 상장될 것으로 보입니다(HyperliquidNews 전달).",
+  "ts": 1797444110.150443,
+  "result": "sent"
+ },
+ {
+  "id": "2133336380960854166",
+  "quoted_id": null,
+  "url": "https://x.com/ElysiumDaily/status/2133336380960854166",
+  "summary": "Kinetiq의 하이퍼리퀴드 L2 Elysium이 첫 'Precompiles 해커톤'을 열고 상금 10만 달러 이상, 빌더 지원 혜택 50만 달러 이상을 내걸었습니다. Troy Protocol 등이 참가 등록했으며, Moby 앱(iOS·안드로이드)의 하이퍼리퀴드 기반 퍼프 거래 지원 등 다른 생태계 소식도 함께 담겼습니다. 제3자 계정의 일일 정리글이라 해커톤 세부 내용은 @Enter_Elysium 원문 확인이 필요합니다.",
+  "ts": 1797465204.31867,
+  "result": "sent"
+ },
+ {
+  "id": "2133320324775055605",
+  "quoted_id": "2132879735617446115",
+  "url": "https://x.com/Resolvedotcash/status/2133320324775055605",
+  "summary": "Resolve가 Elysium Precompiles 해커톤 참가를 발표하고, EL1Read로 HIP-4 호가·오더북 깊이를 온체인에서 읽어 슬리피지를 확인한 뒤 Resolve 오더북과 HyperCore 중 유리한 쪽으로 주문을 보내는 기능을 만들겠다고 밝혔습니다. 또 EL1Write로 브리지와 HyperEVM을 거치지 않고 Elysium에서 HyperCore로 직접 주문을 보내, 현재 약 1분 걸리는 볼트 매수를 더 빠르게 할 계획입니다(팔로워 약 60명인 소규모 계정).",
+  "ts": 1797465643.328499,
+  "result": "sent"
+ },
+ {
+  "id": "2133381969530548688",
+  "quoted_id": null,
+  "url": "https://x.com/Hopsinxbt/status/2133381969530548688",
+  "summary": "HERMES 팀이 HyperEVM에서 온체인으로 읽은 하이퍼리퀴드 마크 가격(크립토·미국 주식·지수·원자재·FX·한중일 주식 등 64개 마켓)을 Elysium 자체 브리지로 전달하는 무료 공개 가격 피드 'HermesCore'를 MIT 라이선스로 공개했습니다. 1~2분마다 갱신되며 Elysium 해커톤에도 출품할 예정입니다(팔로워 약 20명인 소규모 계정).",
+  "ts": 1797484590.357917,
+  "result": "sent"
+ },
+ {
+  "id": "2133401511149666444",
+  "quoted_id": "2132668468478816609",
+  "url": "https://x.com/kylewmi/status/2133401511149666444",
+  "summary": "하이퍼리퀴드 검증자들이 12월 17일 09:00 UTC쯤 PNUT 상장폐지 여부를 투표한다는 공식 공지가 나왔습니다. 이 밖에 Entropy의 Unity($U) 10배 레버리지 상장, Paragon para:ANSEM의 12월 19일 거래 종료·정산, Elysium 해커톤의 Alchemy·Quicknode 후원 소식도 담겼습니다. 중국어 일일 정리글이므로 원문 확인이 필요합니다.",
+  "ts": 1797484590.357917,
+  "result": "sent"
+ },
+ {
+  "id": "2133425611049988111",
+  "quoted_id": null,
+  "url": "https://x.com/Karamata2_2/status/2133425611049988111",
+  "summary": "2026년에 문을 닫은 퍼프 DEX 최소 14곳(HIP-3 마켓 Kinetiq Markets·Ventuals·Felix·HyENA·Dreamcash 포함)을 정리하고, 하이퍼리퀴드가 퍼프 DEX 수수료의 약 64%와 OI의 56%를 차지하는 '승자 독식' 구도라고 분석한 제3자 스레드입니다. 공식 발표는 아니므로 수치는 원문 확인이 필요합니다.",
+  "ts": 1797487289.867747,
+  "result": "sent"
+ },
+ {
+  "id": "2133473540879921456",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2133473540879921456",
+  "summary": "예측시장 인터페이스 Palantis가 원금 손실 없는 'Zero-Loss HyperCore Parlays'를 출시했습니다. HyperCore HIP-4 마켓 2~5개를 묶어 최대 25배 팔레이를 걸 수 있고, 예치한 USDC 원금은 볼트에 그대로 보관되며 볼트 수익으로 모은 상금 풀을 승자가 나눠 갖습니다. 이전에 공지한 AI 코파일럿과는 별개 기능이며, 팔로워 약 200명인 소규모 계정의 글입니다.",
+  "ts": 1797508921.085336,
+  "result": "sent"
+ },
+ {
+  "id": "2133484418564022599",
+  "quoted_id": "2132895927237026089",
+  "url": "https://x.com/getleash_app/status/2133484418564022599",
+  "summary": "Leash가 Elysium Precompiles 해커톤 참가를 발표했습니다. 출품작은 AI 에이전트에게 한 문장만 입력하면 Elysium과 하이퍼리퀴드에 걸친 헤지 거래를 열고, 시장 유동성이 부족하면 온체인 리스크 가드가 거래 규모를 줄이거나 거래를 거부하는 기능입니다. 팔로워 약 800명인 소규모 계정의 글이며, 이전에 공지한 HyperCore 기능 추가와는 별개 소식입니다.",
+  "ts": 1797509535.320385,
+  "result": "sent"
+ },
+ {
+  "id": "2133619442374365200",
+  "quoted_id": null,
+  "url": "https://x.com/DominicJamesFx/status/2133619442374365200",
+  "summary": "Equator 팀이 Kinetiq의 하이퍼리퀴드 L2 Elysium에서 Equator를 개발 중이라고 밝혔습니다. 하이퍼리퀴드 퍼프 포지션을 닫지 않고 담보로 USDC를 빌리는 신용 상품(필요한 Elysium HyperCore 프리컴파일이 나오면 제공 예정)과 변동·고정 금리 대출 마켓, 퍼프·스왑·OTC를 한곳에서 쓰는 트레이딩 터미널을 준비하고 있습니다.",
+  "ts": 1797530454.522928,
+  "result": "sent"
+ },
+ {
+  "id": "2133623774113120289",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2133623774113120289",
+  "summary": "trade.xyz(@tradexyz)가 HIP-3 티커 $OPENAI를 555.18 HYPE(약 3.7만 달러)에 구매했습니다. OpenAI 관련 퍼프 마켓이 상장될 것으로 보입니다(HyperliquidNews 전달 글).",
+  "ts": 1797552081.446658,
+  "result": "sent"
+ },
+ {
+  "id": "2133638947712475224",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2133638947712475224",
+  "summary": "Bitwise ETF 지갑이 오늘 HyperCore에서 31,504 HYPE(약 206만 달러)를 받았습니다. 10월 30일 이후 최대 규모 입금이며, 8월 이후 처음으로 HyperCore 기준 주간 순유입을 기록했습니다(HyperliquidNews의 온체인 관측 글).",
+  "ts": 1797552081.446658,
+  "result": "sent"
+ },
+ {
+  "id": "2133646933373653454",
+  "quoted_id": null,
+  "url": "https://x.com/DegenerateNews/status/2133646933373653454",
+  "summary": "Circle이 HyperEVM을 포함한 27개 EVM 체인에 PQ Registry를 출시했습니다. 자금을 옮기지 않고 지갑을 양자내성(post-quantum) 키와 연결할 수 있으며, Circle은 2027년 3월 31일까지 핵심 키 보안 강화를 목표로 하고 있습니다(DegenerateNews 전달 글).",
+  "ts": 1797552081.446658,
+  "result": "sent"
+ },
+ {
+  "id": "2133687114093203659",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2133687114093203659",
+  "summary": "예측시장 인터페이스 Palantis가 v2를 출시했습니다. Elysium 프리컴파일로 HyperCore 오더북·퍼프 마진을 실시간으로 읽어 팔레이, 레인지 베팅, 1:1 USDC 대결, HIP-4 무손실 수익 상품 등을 한 화면에서 이용할 수 있게 통합했습니다. 이전에 공지한 개별 기능들을 묶은 대규모 업데이트이며, 팔로워 약 200명인 소규모 계정의 글입니다.",
+  "ts": 1797552081.446658,
+  "result": "sent"
+ },
+ {
+  "id": "2133764187532951990",
+  "quoted_id": "2133604232611738021",
+  "url": "https://x.com/Hyperliquid_Hub/status/2133764187532951990",
+  "summary": "Paradigm 주도 시리즈 A 1,500만 달러를 포함해 총 2,500만 달러를 유치했던 GTE가 MegaETH를 떠난 뒤 방향을 바꿨습니다. 이제 AI 에이전트를 갖춘 비수탁형 트레이딩 앱으로, 퍼프 주문을 하이퍼리퀴드로 라우팅합니다. Hyperliquid_Hub가 전한 글이므로 GTE 원문 확인이 필요합니다.",
+  "ts": 1797573686.372203,
+  "result": "sent"
+ },
+ {
+  "id": "2133778575304384755",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2133778575304384755",
+  "summary": "Fasanara Capital의 하이퍼리퀴드 누적 PnL이 2억 920만 달러로 사상 최고를 기록했습니다. 30일 PnL 1위(+3,560만 달러), 누적 3위이며 HIP-3 퍼프 포지션이 1억 4,140만 달러에 이릅니다. 델타 뉴트럴 전략으로 보여 다른 곳의 헤지 손익과 상쇄될 수 있다는 점도 함께 언급됐습니다(Hyperliquid_Hub 관측 글).",
+  "ts": 1797573686.372203,
+  "result": "sent"
+ },
+ {
+  "id": "2133777414279053787",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2133777414279053787",
+  "summary": "Nest Exchange가 2027년 1분기에 AVR 훅과 ve(3,3) 인센티브를 적용한 Uniswap v4 풀을 HyperEVM에 도입할 계획입니다. 무허가 풀 생성, 통합 유동성 풀, 멀티체인 공동 투표 시스템이 함께 들어옵니다. Nest 2.0은 Elysium에서 첫 달에 거래량 5,500만 달러 이상을 기록했습니다(Hyperliquid_Hub 전달 글).",
+  "ts": 1797573686.372203,
+  "result": "sent"
+ },
+ {
+  "id": "2133858836104581373",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2133858836104581373",
+  "summary": "다음 네트워크 업그레이드부터 HIP-3 배포자가 주문 검증에 적용되는 가격 범위(price bounds)를 직접 설정할 수 있게 됩니다. 배포자 피드백을 반영한 변경으로, HyperliquidNews가 공식 공지를 전한 글입니다.",
+  "ts": 1797595265.497003,
+  "result": "sent"
+ },
+ {
+  "id": "2133940619122975110",
+  "quoted_id": null,
+  "url": "https://x.com/pactolus_fi/status/2133940619122975110",
+  "summary": "Pactolus가 다음 기능으로 '자동 헤지 LP 볼트'를 예고했습니다. 예치금으로 LP를 공급하면서 HyperCore 프리컴파일로 하이퍼리퀴드 퍼프 숏의 크기를 자동으로 조절해 HYPE 가격 노출을 0에 가깝게 유지하고, 스왑 수수료와 펀딩비를 함께 받는 구조입니다(팔로워 약 200명인 소규모 계정).",
+  "ts": 1797616906.314424,
+  "result": "sent"
+ },
+ {
+  "id": "2133905236502995286",
+  "quoted_id": null,
+  "url": "https://x.com/troy_protocol/status/2133905236502995286",
+  "summary": "Troy Protocol이 하이퍼리퀴드 가격을 스왑마다 확인해 가격 괴리를 메우는 거래에 추가 수수료를 받는 AMM 훅 'Poseidon'의 실적을 공개했습니다. wNVDAx/USDC 풀에서 11월 30일 이후 108건의 스왑 중 56건이 추가 수수료를 냈으며, 앞으로는 HyperCore로 같은 블록 안에서 하이퍼리퀴드 가격을 읽을 계획입니다(팔로워 약 800명인 소규모 계정).",
+  "ts": 1797616906.314424,
+  "result": "sent"
+ },
+ {
+  "id": "2134048132036215147",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2134048132036215147",
+  "summary": "trade.xyz의 HIP-3 마켓 $ANT(Anthropic 퍼프)가 미결제약정(OI) 8억 달러를 넘겨 OI 상한에 도달했습니다. OI 기준 HIP-3 최대 마켓이며 하이퍼리퀴드 전체에서도 최상위권(3~4위)에 올랐습니다(HyperliquidNews 전달 글).",
+  "ts": 1797638496.194423,
+  "result": "sent"
+ },
+ {
+  "id": "2134034812042461562",
+  "quoted_id": null,
+  "url": "https://x.com/Markets_xyz/status/2134034812042461562",
+  "summary": "Markets_xyz가 하이퍼리퀴드의 최소 6개월 스테이킹 요건을 채운 mkts HIP-3 DEX를 2026년 12월 28일에 종료한다고 공식 발표했습니다. 해당 배포자의 BVIV(변동성 퍼프) 마켓도 이날 종료되며 미청산 포지션은 마크 가격으로 정리됩니다. kmHYPE 스테이킹 물량은 언스테이킹 후 7일 뒤 청구할 수 있고, 앱과 웹 프런트엔드는 계속 운영됩니다.",
+  "ts": 1797638496.194423,
+  "result": "sent"
+ },
+ {
+  "id": "2134030951688917128",
+  "quoted_id": null,
+  "url": "https://x.com/alphapadxyz/status/2134030951688917128",
+  "summary": "토큰 발행 플랫폼 ALPHA(@alphapadxyz)가 15번째 지원 체인으로 HyperEVM을 추가했습니다. 이제 HyperEVM에서 HYPE로 수수료를 내고 토큰을 발행해 HYPE 또는 USDC와 페어를 만들 수 있습니다. 팔로워 약 250명인 소규모 계정의 공식 발표입니다.",
+  "ts": 1797640134.70028,
+  "result": "sent"
+ },
+ {
+  "id": "2134105680017588458",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2134105680017588458",
+  "summary": "trade.xyz(@tradexyz)가 HIP-3 티커 $U를 540.73 HYPE(약 3.6만 달러)에 구매했습니다. Entropy가 이미 상장한 Unity($U)와 같은 이름의 티커를 trade.xyz도 확보한 것으로, 새 마켓 상장이 예상됩니다(HyperliquidNews 전달 글).",
+  "ts": 1797660089.340908,
+  "result": "sent"
+ },
+ {
+  "id": "2134093432532385903",
+  "quoted_id": null,
+  "url": "https://x.com/DennisFurrer/status/2134093432532385903",
+  "summary": "Elysium 테스트넷 블록 36723025에서 HyperCore 읽기 프리컴파일 EL1Read가 별도 공지 없이 활성화됐다고 합니다. 작성자는 블록별 HyperCore 스탬프와 0xe15 상태 프리컴파일을 해독해 해커톤 빌더용 라이브러리 df-elysium-core 1.2.0에 담았습니다(팔로워 약 370명인 소규모 계정, 공식 확인 필요).",
+  "ts": 1797660089.340908,
+  "result": "sent"
+ },
+ {
+  "id": "2134231509246808067",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2134231509246808067",
+  "summary": "XPL·FARTCOIN 최대 레버리지가 5배로 낮아졌고, PNUT 퍼프는 상장폐지됐습니다. APEX 상장폐지 투표는 12월 22일 09:30 UTC에 진행되며, Unit은 MON 입금을 12월 22일, 출금을 1월 29일(모두 02:30 UTC)에 종료합니다. Hyperliquid_Hub의 주간 정리글이므로 공식 원문 확인이 필요합니다.",
+  "ts": 1797680611.198429,
+  "result": "sent"
+ },
+ {
+  "id": "2134198009374056678",
+  "quoted_id": "2134072073295450293",
+  "url": "https://x.com/0xlunasterling/status/2134198009374056678",
+  "summary": "trade.xyz가 $ANT(Anthropic 퍼프) 마켓의 OI 상한을 9억 달러에서 12.5억 달러로 올렸습니다. 미국 증시가 닫힌 동안 ANT 가격이 1시간 만에 5.7% 오르고 OI가 상한에 닿은 데 따른 조치입니다. 같은 시점 HIP-3 24시간 거래량은 34.2억 달러였습니다(제3자 계정 글이라 원문 확인 필요).",
+  "ts": 1797680611.198429,
+  "result": "sent"
+ },
+ {
+  "id": "2134195982371831975",
+  "quoted_id": "2134195307428946198",
+  "url": "https://x.com/HypedLaunches/status/2134195982371831975",
+  "summary": "Onchain Lens에 따르면 지갑 6개가 동시에 HYPE 1,932,509개(약 1억 2,760만 달러)를 스테이킹하고 Bitwise 검증자에게 위임했습니다. Bitwise 또는 그 고객의 지갑으로 추정되지만 공식 확인은 되지 않았습니다. 제3자 계정이 전한 글이므로 원문 확인이 필요합니다.",
+  "ts": 1797681664.253771,
+  "result": "sent"
+ },
+ {
+  "id": "2134288912562491763",
+  "quoted_id": "2134287485522055596",
+  "url": "https://x.com/zinnresearch/status/2134288912562491763",
+  "summary": "RWA 마켓 대시보드 RWA Markets가 이번 주 업데이트를 정리했습니다. Jupiter Lend 볼트 추가, 자산 페이지에 HIP-3 배포자 이름 표시, Arbitrum의 Pacifica 지원, grok 봇 템플릿이 들어갔고, 로그인하면 홈 화면 구성이 데스크톱과 모바일에서 똑같이 유지됩니다. 기준에 딱 맞는 1차 소식이 없어 고른 차선책이며, 팔로워 약 2,300명인 계정의 글입니다.",
+  "ts": 1797703303.966675,
+  "result": "sent"
+ }
+]
