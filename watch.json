@@ -476,7 +476,7 @@
   "12-19 00:14 DM \ub9c1\ud06c \ucd08\uc548: X \uc870\ud68c \uc2e4\ud328 (402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}"
  ],
  "heartbeat": {
-  "at": "2026-12-19T00:14:57Z",
+  "at": "2026-12-19T00:25:05Z",
   "offset": 638467780,
   "updates_seen": 9,
   "since": "2026-12-19T00:03:39Z"
