@@ -476,10 +476,10 @@
   "12-19 00:14 DM \ub9c1\ud06c \ucd08\uc548: X \uc870\ud68c \uc2e4\ud328 (402): {\"billing_url\":\"https://console.x.com\",\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}"
  ],
  "heartbeat": {
-  "at": "2026-12-19T00:33:12Z",
+  "at": "2026-12-19T00:34:36Z",
   "offset": null,
   "updates_seen": 0,
-  "since": "2026-12-19T00:33:09Z"
+  "since": "2026-12-19T00:34:32Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900"
