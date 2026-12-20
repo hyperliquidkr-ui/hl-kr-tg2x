@@ -26,7 +26,7 @@ DRY_RUN = os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes")
 FETCH_COUNT = int(os.environ.get("TRENDS_FETCH_COUNT") or 50)
 WINDOW_HOURS = int(os.environ.get("TRENDS_WINDOW_HOURS") or 6)
 QUERY = os.environ.get("TRENDS_QUERY") or (
-    "(Hyperliquid OR HyperEVM OR HyperCore OR $HYPE OR \"HIP-3\" OR HIP3) -is:retweet -is:reply")
+    "(Hyperliquid OR HyperEVM OR HyperCore OR $HYPE OR \"HIP-3\" OR HIP3) -is:retweet -is:reply -from:Hyperliquid_KR")
 # 관리자가 "지금 제일 나은 것 하나"를 요청할 때: 엄격한 기준 대신 후보 중 최선 1개를 반드시 고른다
 BEST_ONE = os.environ.get("TRENDS_BEST_ONE", "").strip().lower() in ("1", "true", "yes")
 TOP_N = 1 if BEST_ONE else 3
