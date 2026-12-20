@@ -609,7 +609,7 @@ def handle_dm(msg):
 # (워크플로, UTC 시, 분) — 한국 시간 = UTC + 9
 SCHEDULES = [
     ("trends.yml", 0, 0), ("trends.yml", 6, 0), ("trends.yml", 12, 0), ("trends.yml", 18, 0),
-    ("scorecard.yml", 13, 30),
+    # ("scorecard.yml", 13, 30),  # 오늘의 성적표: 관리자 요청으로 중단 (다시 켜려면 주석 해제 + 워크플로 활성화)
 ]
 SCHEDULE_WINDOW = timedelta(minutes=50)  # 이 시간 안에 이미 실행된 게 없으면 실행시킨다
 GH_REPO = os.environ.get("GITHUB_REPOSITORY", "")
