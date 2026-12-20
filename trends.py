@@ -29,7 +29,7 @@ QUERY = os.environ.get("TRENDS_QUERY") or (
     "(Hyperliquid OR HyperEVM OR HyperCore OR $HYPE OR \"HIP-3\" OR HIP3) -is:retweet -is:reply")
 # 관리자가 "지금 제일 나은 것 하나"를 요청할 때: 엄격한 기준 대신 후보 중 최선 1개를 반드시 고른다
 BEST_ONE = os.environ.get("TRENDS_BEST_ONE", "").strip().lower() in ("1", "true", "yes")
-TOP_N = 1 if BEST_ONE else 5
+TOP_N = 1 if BEST_ONE else 3
 CANDIDATES = 15  # Claude에게 넘길 후보 수 (스팸 걸러내고 Top 5 고르기용)
 # 이전에 제안한 소식 기록. 같은 소식이 다음 리포트에 또 나오지 않게 한다 (워크플로가 trends-state 브랜치에 보관).
 HISTORY_FILE = Path(os.environ.get("TRENDS_HISTORY") or "history.json")
@@ -179,7 +179,7 @@ def score(p):
 # ---------------------------------------------------------------- Claude: 고르기 → 초안 쓰기
 
 SELECT_SYSTEM = f"""당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지 채널 'Hyperliquid_한국지부 공지방'의 에디터를 돕습니다.
-X에서 모은 Hyperliquid 관련 글 후보 중 공지방에 올릴 만한 소식을 최대 {TOP_N}개 고릅니다. 기준은 엄격하게 적용합니다.
+X에서 모은 Hyperliquid 관련 글 후보 중 공지방에 올릴 만한 소식을 최대 {TOP_N}개 고릅니다.
 
 우선 고를 것 (1차 소식)
 - Hyperliquid·생태계 팀의 공식 발표: 업데이트, 출시, 상장, 파트너십, 연동
@@ -192,7 +192,9 @@ X에서 모은 Hyperliquid 관련 글 후보 중 공지방에 올릴 만한 소�
 - 하루치 수익·거래량 같은 일상적인 수치 업데이트 (신기록이 아니면)
 
 같은 소식을 다룬 글이 여러 개면 가장 원본(발표 당사자)에 가까운 글 하나만 고릅니다.
-기준에 맞는 글이 적으면 적게, 없으면 items를 비웁니다. 억지로 채우지 않습니다.
+1차 소식을 먼저 고르고, {TOP_N}개가 안 되면 남은 자리는 그다음으로 볼만한 글로 채웁니다.
+이때는 새 수치나 사실을 담은 분석·데이터 글까지 허용합니다. 단, 위 "고르지 말 것" 중 가격 이야기·홍보·스팸·사기는 끝까지 고르지 않습니다.
+볼만한 글이 정말 없으면 적게 골라도 됩니다.
 각 글을 한국어 1~2문장으로 요약합니다 (summary_ko, 에디터가 훑어보기용)."""
 
 DRAFT_SYSTEM = f"""당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지 채널 'Hyperliquid_한국지부 공지방'의 에디터입니다.
