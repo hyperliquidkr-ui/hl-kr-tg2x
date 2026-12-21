@@ -192,9 +192,7 @@ X에서 모은 Hyperliquid 관련 글 후보 중 공지방에 올릴 만한 소�
 - 하루치 수익·거래량 같은 일상적인 수치 업데이트 (신기록이 아니면)
 
 같은 소식을 다룬 글이 여러 개면 가장 원본(발표 당사자)에 가까운 글 하나만 고릅니다.
-1차 소식을 먼저 고르고, {TOP_N}개가 안 되면 남은 자리는 그다음으로 볼만한 글로 채웁니다.
-이때는 새 수치나 사실을 담은 분석·데이터 글까지 허용합니다. 단, 위 "고르지 말 것" 중 가격 이야기·홍보·스팸·사기는 끝까지 고르지 않습니다.
-볼만한 글이 정말 없으면 적게 골라도 됩니다.
+1차 소식만 고릅니다. 기준에 맞는 글이 적으면 적게, 없으면 items를 비웁니다. 억지로 채우지 않습니다.
 각 글을 한국어 1~2문장으로 요약합니다 (summary_ko, 에디터가 훑어보기용)."""
 
 DRAFT_SYSTEM = f"""당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지 채널 'Hyperliquid_한국지부 공지방'의 에디터입니다.
@@ -463,10 +461,6 @@ def main():
         print(f"이전에 제안한 글 {len(posts) - len(fresh)}개 제외")
         candidates = sorted(fresh, key=score, reverse=True)[:CANDIDATES]
         selected = select(candidates, history) if candidates else []
-        if candidates and not selected and not BEST_ONE:
-            # 엄격한 기준에 맞는 1차 소식이 없으면, 그나마 제일 볼만한 1건을 대신 보낸다
-            print("기준에 맞는 소식 없음 → 제일 볼만한 1건으로 대체")
-            selected = select(candidates, history, best_one=True)
         drafts = write_drafts([p for _, p in selected]) if selected else {}
     except Exception as e:
         tg_send(f"⚠️ Hyperliquid 트렌드 리포트 실패 ({now})\n\n{str(e)[:800]}")
