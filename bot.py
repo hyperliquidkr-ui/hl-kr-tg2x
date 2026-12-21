@@ -12,6 +12,7 @@ long polling 하면서 바로바로 반응한다.
 """
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -200,7 +201,12 @@ def x_tweet(text, auth, media_ids=None, reply_to=None, quote_id=None):
     if r.status_code == 403 and "duplicate" in r.text.lower():
         raise DuplicateTweet(r.text)
     if r.status_code >= 300:
-        raise RuntimeError(f"X 게시 실패 ({r.status_code}): {r.text}")
+        detail = r.text.lower()
+        if quote_id and r.status_code == 403 and "only reply to or quote" in detail:
+            raise QuoteFailed("QUOTE_DENIED")
+        if "maximum of one cashtag" in detail:
+            raise RuntimeError("CASHTAG_LIMIT")
+        raise RuntimeError(f"HTTP {r.status_code}")
     return r.json()["data"]["id"]
 
 
@@ -278,9 +284,59 @@ def split_quote(text):
     return re.sub(r"\n{3,}", "\n\n", rest), m.group(1)
 
 
-def mirror(msgs, auth):
-    """공지를 X에 올리고 (첫 트윗 주소, 방식)을 돌려준다. 이미 올라간 내용이면 (None, None)."""
-    full = "\n".join(t for t in (strip_footer(post_text(m)) for m in msgs) if t)
+# 달러 금액과 링크는 그대로 둔다. 두 번째 티커부터 기호만 제거하고 관리자에게 다시 확인한다.
+SYMBOL = re.compile(r"https?://\S+|www\.\S+|(?<![A-Za-z0-9_])\$[A-Za-z][A-Za-z0-9_]*", re.I | re.ASCII)
+
+
+def x_copy(msgs):
+    original = "\n".join(t for t in (strip_footer(post_text(m)) for m in msgs) if t)
+    count = 0
+
+    def replace(match):
+        nonlocal count
+        token = match.group()
+        if not token.startswith("$"):
+            return token
+        count += 1
+        return token if count == 1 else token[1:]
+
+    final = SYMBOL.sub(replace, original)
+    if final == original:
+        return final, ""
+    media = []
+    for msg in msgs:
+        item = msg.get("video") or msg.get("animation") or (msg.get("photo") or [{}])[-1]
+        media.append(item.get("file_unique_id") or item.get("file_id"))
+    data = json.dumps([original, final, media, MAX_WEIGHT], ensure_ascii=False).encode()
+    return final, hashlib.sha256(data).hexdigest()[:20]
+
+
+def confirm_copy(btn, ids, dm, final, fingerprint):
+    data = encode_ids(ids)
+    if len(f"fix{fingerprint}:{data}") > 64:
+        if ids != list(range(ids[0], ids[-1] + 1)):
+            raise ValueError("앨범 번호 확인 필요")
+        data = f"{ids[0]}-{ids[-1]}"
+    if dm and len(f"fix{fingerprint}:{data};{dm}") <= 64:
+        data += ";" + dm
+    preview = ("X용 수정안입니다. 첫 종목 기호만 유지했습니다. 공지방 원문은 유지됩니다. "
+               "마지막 X 링크는 인용으로 올리고, 인용 권한이 거절된 경우에만 링크로 올립니다.\n\n" + final)
+    # Stay under Telegram's message limit even for pairs of UTF-16 units.
+    while len(preview) > 1900:
+        tg("sendMessage", chat_id=TG_ADMIN_ID, text=preview[:1900], disable_web_page_preview=True)
+        preview = preview[1900:]
+    tg("editMessageText", chat_id=TG_ADMIN_ID, message_id=btn["message_id"],
+       text=preview, disable_web_page_preview=True, reply_markup={"inline_keyboard": [[
+           {"text": "수정안으로 X에 게시", "callback_data": f"fix{fingerprint}:{data}"},
+           {"text": "건너뛰기", "callback_data": f"no:{data}"},
+       ]]})
+
+
+def mirror(msgs, auth, approved=""):
+    """수정한 X 문구는 별도의 승인을 받아야 전송할 수 있다."""
+    full, fingerprint = x_copy(msgs)
+    if fingerprint != approved:
+        raise ValueError("수정안 승인 필요")
     text, quote_id = split_quote(full)
     photos = [m["photo"][-1]["file_id"] for m in msgs if m.get("photo")][:4]
     # X는 사진과 영상을 한 트윗에 섞을 수 없어서, 영상·GIF가 있으면 그 하나만 붙인다
@@ -292,7 +348,7 @@ def mirror(msgs, auth):
 
     print(f"  트윗 {len(chunks)}개, 사진 {len(photos)}장, 영상 {'있음' if video else '없음'}, 인용: {quote_id or '없음'}")
     for i, c in enumerate(chunks):
-        print(f"  --- [{i + 1}] (weight {weight(c)}/{MAX_WEIGHT})\n{c}")
+        print(f"  --- [{i + 1}] (weight {weight(c)}/{MAX_WEIGHT})")
     if DRY_RUN:
         return None, None
 
@@ -331,20 +387,20 @@ def post_thread(chunks, auth, media_ids, quote_id=None):
     for i, chunk in enumerate(chunks):
         try:
             if i == 0 and quote_id:
-                try:
-                    reply_to = x_tweet(chunk, auth, media_ids, quote_id=quote_id)
-                except DuplicateTweet:
-                    raise
-                except RuntimeError as e:
-                    raise QuoteFailed(e)
+                reply_to = x_tweet(chunk, auth, media_ids, quote_id=quote_id)
             else:
                 reply_to = x_tweet(chunk, auth, media_ids if i == 0 else None, reply_to)
             first = first or reply_to
             print(f"  ✓ 게시됨: https://x.com/i/status/{reply_to}")
         except DuplicateTweet:
             print("  - 이미 올라간 내용이라 건너뜁니다")
-            if i == 0:
+            if i == 0 and len(chunks) == 1:
                 return None
+            raise RuntimeError("PARTIAL_THREAD")
+        except Exception as exc:
+            if first:
+                raise RuntimeError("PARTIAL_THREAD") from exc
+            raise
     return first
 
 
@@ -463,7 +519,11 @@ def handle_callback(cq, auth):
     if action in ("pub", "skip"):
         print(f"[공지방 게시 응답: {action}]")
         return True if DRY_RUN else handle_publish(cq, action, ids)
-    print(f"[승인 응답: {action} #{ids[0]}]")
+    if action not in ("ok", "no") and not re.fullmatch("fix[0-9a-f]{20}", action):
+        toast(cq, "지원하지 않는 요청입니다")
+        return True
+    label = "수정안 확인" if action.startswith("fix") else action
+    print(f"[승인 응답: {label} #{ids[0]}]")
     if DRY_RUN:
         return True
 
@@ -483,14 +543,30 @@ def handle_callback(cq, auth):
             toast(cq, "채널에서 원본 공지를 찾을 수 없어 건너뛰었습니다")
             delete_dm(request)
             return True
-        url, mode = mirror(msgs, auth)
+        final, fingerprint = x_copy(msgs)
+        if fingerprint and action != "fix" + fingerprint:
+            confirm_copy(btn, ids, dm, final, fingerprint)
+            toast(cq, "수정안을 확인해 주세요")
+            return True
+        if not fingerprint and action != "ok":
+            toast(cq, "원문이 변경되어 게시하지 않았습니다")
+            tg_quiet("editMessageText", chat_id=TG_ADMIN_ID, message_id=btn["message_id"],
+                     text="원문이 변경되어 이 수정안의 승인을 중단했습니다.")
+            return True
+        # Remove this approval before any upload. A repeated callback cannot
+        # successfully remove the same keyboard again.
+        tg("editMessageReplyMarkup", chat_id=TG_ADMIN_ID, message_id=btn["message_id"],
+           reply_markup={"inline_keyboard": []})
+        url, mode = mirror(msgs, auth, fingerprint)
     except Exception as e:
-        # 메시지와 버튼을 남겨 두어 관리자가 다시 누르면 재시도할 수 있게 한다
-        print(f"  ✗ {e}")
-        toast(cq, "⚠️ X 게시 실패")
+        # Do not expose transport details or invite a blind retry after an uncertain POST.
+        reason = str(e)
+        if not re.fullmatch(r"HTTP [0-9]{3}|PARTIAL_THREAD|CASHTAG_LIMIT", reason):
+            reason = "UNCONFIRMED"
+        print(f"  ✗ X 게시 실패 {reason}")
+        toast(cq, "⚠️ X 게시 결과 확인 필요")
         tg_quiet("editMessageText", chat_id=TG_ADMIN_ID, message_id=btn.get("message_id"),
-                 text=f"⚠️ X 게시 실패 — [게시]를 다시 누르면 재시도합니다\n\n{str(e)[:500]}",
-                 reply_markup=btn.get("reply_markup"))
+                 text=f"⚠️ 공지 #{ids[0]}의 X 게시 결과를 확인하세요. 중복 방지를 위해 재전송을 보류했습니다.\n{reason}")
         return False
     toast(cq, f"✅ X에 게시했습니다 ({mode})" if url else "이미 X에 올라간 내용입니다")
     delete_dm(request)
