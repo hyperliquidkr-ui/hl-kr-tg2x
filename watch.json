@@ -2,7 +2,7 @@
  "tradexyz:uid": "1764725210761031681",
  "tradexyz": "2134072074847027290",
  "Crypto_McKenna:uid": "948974801737134080",
- "Crypto_McKenna": "2134955050695078152",
+ "Crypto_McKenna": "2134973584359776752",
  "HyperliquidPC:uid": "2017426849677062144",
  "HyperliquidPC": "2132461697872884051",
  "_stevenhl:uid": "780884633252683780",
@@ -475,9 +475,9 @@
   "12-21 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-21T11:25:32Z",
-  "offset": 638467878,
-  "updates_seen": 5,
+  "at": "2026-12-21T11:35:27Z",
+  "offset": 638467879,
+  "updates_seen": 6,
   "since": "2026-12-21T10:44:33Z"
  },
  "unitxyz:uid": "1863957527529955328",
