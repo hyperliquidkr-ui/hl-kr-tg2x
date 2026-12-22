@@ -778,6 +778,50 @@ def testnet_snapshot():
     return perps, dex_names, {d["name"]: d for d in dexs if d and d.get("name")}
 
 
+# 메인넷 HIP-3 배포자의 마켓 변화 (티커 등록, 거래 시작, 상장폐지)를 직접 확인한다. 예: "xyz"
+WATCH_DEXS = [d.strip() for d in os.environ.get("WATCH_DEXS", "").split(",") if d.strip()]
+DEX_LABEL = {"xyz": "trade[XYZ]"}
+
+
+def watch_dexs(state):
+    """새 티커·상장·상장폐지가 있으면 DM으로 알리고, 상태가 바뀌었는지 돌려준다."""
+    changed = False
+    for dex in WATCH_DEXS:
+        try:
+            r = http("POST", "https://api.hyperliquid.xyz/info", json={"type": "meta", "dex": dex}, timeout=30)
+            r.raise_for_status()
+            now = {a["name"]: {"off": bool(a.get("isDelisted")), "lev": a.get("maxLeverage")}
+                   for a in r.json().get("universe", [])}
+        except Exception as e:
+            print(f"  ! {dex} 마켓 확인 실패: {e}")
+            continue
+        key = f"dex:{dex}"
+        old = state.get(key)
+        if old is not None:  # 처음에는 기준점만 잡는다
+            label = DEX_LABEL.get(dex, dex)
+            lines = []
+            for name, a in now.items():
+                tick = name.split(":", 1)[-1]
+                link = f"https://app.hyperliquid.xyz/trade/{name}"
+                if name not in old:
+                    if a["off"]:
+                        lines.append(f"🎟 새 티커 등록: ${tick} (아직 거래 전)")
+                    else:
+                        lines.append(f"🆕 새 마켓 상장: ${tick} (최대 {a['lev']}배)\n{link}")
+                elif old[name]["off"] and not a["off"]:
+                    lines.append(f"🆕 거래 시작: ${tick} (최대 {a['lev']}배)\n{link}")
+                elif not old[name]["off"] and a["off"]:
+                    lines.append(f"⛔ 상장폐지: ${tick}")
+            if lines:
+                print(f"[{dex}] {len(lines)}건")
+                tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, disable_web_page_preview=True,
+                         text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(lines[:20]))
+        if now != old:
+            state[key] = now
+            changed = True
+    return changed
+
+
 def watch_testnet(state):
     """새로 생긴 것이 있으면 DM으로 알리고, 상태가 바뀌었는지 돌려준다."""
     try:
@@ -868,7 +912,7 @@ def worth_announcing(name, text, images=()):
 
 
 def watch_accounts():
-    if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS or WATCH_TESTNET) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
+    if DRY_RUN or not (WATCH_ACCOUNTS or WATCH_TG_CHANNELS or WATCH_TESTNET or WATCH_DEXS) or not (GH_REPO and GH_TOKEN and TG_ADMIN_ID):
         return
     if time.time() < _watch_next[0]:
         return
@@ -958,6 +1002,8 @@ def watch_accounts():
             state.pop(f"{key}:warned", None)
             changed = True
     if WATCH_TESTNET and watch_testnet(state):
+        changed = True
+    if WATCH_DEXS and watch_dexs(state):
         changed = True
     # 봇이 살아 있는지, 메시지를 어디까지 처리했는지 (로그 없이 확인용)
     state["heartbeat"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "offset": LOOP["offset"],
