@@ -36,13 +36,15 @@ HISTORY_FILE = Path(os.environ.get("TRENDS_HISTORY") or "history.json")
 HISTORY_HOURS = 72
 
 STYLE = (Path(__file__).parent / "STYLE.md").read_text(encoding="utf-8")
-# 푸터는 관리자 DM에 고정된 메시지를 그대로 쓴다. 공지방 푸터의 로고는 커스텀 이모지라
+# 푸터 로고는 관리자 DM에 고정된 메시지를 따른다. 공지방 푸터의 로고는 커스텀 이모지라
 # 글자로는 재현이 안 되고, 고정 메시지의 서식 정보(entities)를 복사해야 그대로 나온다.
-# 고정 메시지가 없을 때만 아래 기본 푸터를 쓴다.
-DEFAULT_FOOTER = "🌧Hyperliquid_KR\n공지방 | 채팅방 | X"
+# 링크는 고정 메시지의 작성 시점이나 조회 성공 여부에 의존하지 않는다.
 DEFAULT_FOOTER_LINKS = [("공지방", "https://t.me/Hyperliquid_KR_announce"),
                         ("채팅방", "https://t.me/Hyperliquid_KR"),
-                        (" X", "https://x.com/Hyperliquid_KR")]
+                        ("X", "https://x.com/Hyperliquid_KR"),
+                        ("웹사이트", "https://hyperliquidkr.xyz/")]
+FOOTER_LINE = " | ".join(label for label, _ in DEFAULT_FOOTER_LINKS)
+DEFAULT_FOOTER = "🌧Hyperliquid_KR\n" + FOOTER_LINE
 
 KST = timezone(timedelta(hours=9))
 
@@ -302,10 +304,11 @@ def write_drafts(posts):
 
 # ---------------------------------------------------------------- 초안 미리보기
 
-def publish_buttons(ids):
+def publish_buttons(ids, *, album=False):
+    action = "album4" if album else "pub"
     data = ",".join(map(str, ids))
     return {"inline_keyboard": [[
-        {"text": "📤 공지방에 게시", "callback_data": f"pub:{data}"},
+        {"text": "📤 공지방에 게시", "callback_data": f"{action}:{data}"},
         {"text": "❌ 건너뛰기", "callback_data": f"skip:{data}"},
     ]]}
 
@@ -315,23 +318,49 @@ def u16(text):
     return len(text.encode("utf-16-le")) // 2
 
 
+def canonical_footer(pinned):
+    """Keep the brand and custom emoji, rebuild the four links in UTF-16 units."""
+    text = pinned.get("text") or pinned.get("caption") or ""
+    entities = pinned.get("entities") or pinned.get("caption_entities") or []
+    header = text.partition("\n")[0].rstrip()
+    if not header.endswith("Hyperliquid_KR"):
+        header, entities = DEFAULT_FOOTER.splitlines()[0], []
+    prefix = header + "\n"
+    result = prefix + FOOTER_LINE
+    ents = [dict(e) for e in entities if e["type"] == "custom_emoji"
+            and e["offset"] + e["length"] <= u16(header)]
+    if any(e["type"] == "bold" for e in entities):
+        ents.append({"type": "bold", "offset": 0, "length": u16(result)})
+    for label, url in DEFAULT_FOOTER_LINKS:
+        pos = result.index(label, len(prefix))
+        ents.append({"type": "text_link", "offset": u16(result[:pos]),
+                     "length": u16(label), "url": url})
+    return result, sorted(ents, key=lambda e: (e["offset"], -e["length"]))
+
+
+def has_footer_links(message):
+    text = message.get("text") or message.get("caption") or ""
+    if not text.rstrip().endswith("\n" + FOOTER_LINE):
+        return False
+    entities = message.get("entities") or message.get("caption_entities") or []
+    raw = text.encode("utf-16-le")
+    start = u16(text.rstrip()) - u16(FOOTER_LINE)
+    links = []
+    for ent in sorted(entities, key=lambda e: e["offset"]):
+        i = ent["offset"]
+        if ent["type"] == "text_link" and i >= start:
+            label = raw[2*i:2*(i+ent["length"])].decode("utf-16-le").strip()
+            links.append((label, ent["url"].rstrip("/")))
+    return links == [(label, url.rstrip("/")) for label, url in DEFAULT_FOOTER_LINKS]
+
+
 def load_footer():
-    """관리자 DM에 고정된 푸터 메시지의 (글자, 서식)을 가져온다."""
     try:
         pinned = tg("getChat", chat_id=TG_ADMIN_ID).get("pinned_message") or {}
-    except RuntimeError as e:
-        print(f"  고정 메시지 읽기 실패: {e}")
+    except (RuntimeError, requests.RequestException, ValueError):
+        print("  고정 메시지 조회 실패, 기본 4개 링크 사용")
         pinned = {}
-    text = pinned.get("text") or pinned.get("caption") or ""
-    if "Hyperliquid_KR" in text:
-        return text.strip(), pinned.get("entities") or pinned.get("caption_entities") or []
-    print("  ! DM에 고정된 푸터가 없어 기본 푸터를 씁니다")
-    ents = []
-    for word, url in DEFAULT_FOOTER_LINKS:
-        pos = DEFAULT_FOOTER.rindex(word.strip())
-        ents.append({"type": "text_link", "offset": u16(DEFAULT_FOOTER[:pos]),
-                     "length": u16(word.strip()), "url": url})
-    return DEFAULT_FOOTER, ents
+    return canonical_footer(pinned)
 
 
 TITLE_MAX = 60  # 이보다 긴 첫 줄은 제목이 아니라 본문으로 본다 (제목 없이 시작하는 1인칭 번역 등)
@@ -420,6 +449,8 @@ def send_media(p, caption=None):
 def send_draft(draft, p, footer):
     """초안 미리보기를 보낸다. 공지방에 올라갈 모습 그대로이고, 끝에 게시 버튼이 붙는다."""
     body = compose(draft, footer)
+    if not has_footer_links({"text": body[0], "entities": body[1]}):
+        raise ValueError("공지방 푸터 링크 검증 실패")
     has_media = bool(p["photos"] or p["video_urls"])
     # 텔레그램 사진·영상 설명은 1024자까지라, 짧으면 미디어+설명 한 개로 보낸다
     if has_media and u16(body[0]) <= 1024:
@@ -427,7 +458,7 @@ def send_draft(draft, p, footer):
             ids = send_media(p, caption=body)
             if ids:
                 tg("sendMessage", chat_id=TG_ADMIN_ID, text="⬆️ 위 초안을 공지방에 올릴까요?",
-                   reply_markup=publish_buttons(ids))
+                   reply_markup=publish_buttons(ids, album=True))
                 return
         else:
             sent = send_media(p, caption=body)

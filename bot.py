@@ -120,7 +120,7 @@ def post_text(msg):
 
 # 공지방 글 끝의 커뮤니티 링크 푸터. X에는 빼고 올린다.
 #   🌧Hyperliquid_KR
-#   공지방 | 채팅방 | X        (숨은 링크가 펼쳐지면 '공지방 (https://t.me/...) | ...')
+#   공지방 | 채팅방 | X | 웹사이트 (숨은 링크가 펼쳐지면 '공지방 (https://t.me/...) | ...')
 FOOTER_RE = re.compile(r"\s*(?:\n[^\n]*Hyperliquid_KR[^\n]*)?\n[^\n]*공지방[^\n]*채팅방[^\n]*\s*$")
 
 
@@ -482,6 +482,18 @@ def handle_publish(cq, action, ids):
         delete_dm(preview)
         return True
 
+    # An album has a separate confirmation message, so only accept albums
+    # created by the four-link composer. Never silently change approved text.
+    if action == "album4":
+        if not ids or btn.get("message_id") in ids:
+            toast(cq, "앨범 초안을 다시 확인해 주세요.")
+            return True
+    else:
+        from trends import has_footer_links
+        if btn.get("message_id") not in ids or not has_footer_links(btn):
+            toast(cq, "이전 푸터이거나 링크 확인 불가. 새 초안을 만들어 승인해 주세요.")
+            return True
+
     set_buttons(None)  # 버튼이 공지방 글에 같이 복사되지 않게 먼저 뗀다
     try:
         posted = tg("copyMessages", chat_id=TG_CHAT_ID, from_chat_id=TG_ADMIN_ID, message_ids=ids)
@@ -516,7 +528,7 @@ def handle_callback(cq, auth):
         return True
     data, _, dm = data.partition(";")
     ids = decode_ids(data)
-    if action in ("pub", "skip"):
+    if action in ("pub", "album4", "skip"):
         print(f"[공지방 게시 응답: {action}]")
         return True if DRY_RUN else handle_publish(cq, action, ids)
     if action not in ("ok", "no") and not re.fullmatch("fix[0-9a-f]{20}", action):
@@ -591,6 +603,7 @@ def status_report():
             lines.append(f"• 봇(@{me['username']})이 채널 관리자가 아닙니다 ❌ → 채널 관리자로 추가해 주세요")
     except Exception as e:
         lines.append(f"• 채널 확인 실패 ❌ ({e})\n  → 봇이 채널 관리자인지, TELEGRAM_CHAT_ID가 맞는지 확인해 주세요")
+    lines.append("• 공지 초안: 공지방 | 채팅방 | X | 웹사이트 (고정 메시지와 별도로 자동 적용)")
     lines.append(f"• 관리자 ID: {TG_ADMIN_ID or '(비어 있음) ❌'}")
     if TG_ADMIN_ID:
         try:
