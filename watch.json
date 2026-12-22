@@ -472,12 +472,12 @@
   "zzzz"
  ],
  "errors": [
-  "12-21 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
+  "12-22 00:43 X \uc601\uc0c1 \ucca8\ubd80: Telegram getFile \uc2e4\ud328: Bad Request: file is too big"
  ],
  "heartbeat": {
-  "at": "2026-12-22T00:35:13Z",
-  "offset": null,
-  "updates_seen": 0,
+  "at": "2026-12-22T00:45:41Z",
+  "offset": 638467915,
+  "updates_seen": 5,
   "since": "2026-12-22T00:35:09Z"
  },
  "unitxyz:uid": "1863957527529955328",
