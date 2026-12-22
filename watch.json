@@ -476,15 +476,653 @@
   "12-22 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-22T11:31:21Z",
+  "at": "2026-12-22T11:42:24Z",
   "offset": null,
   "updates_seen": 0,
-  "since": "2026-12-22T11:00:29Z"
+  "since": "2026-12-22T11:42:18Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2135250367088918626",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2135327017440551419"
+ "HyperliquidNews": "2135339504688910377",
+ "dex:xyz": {
+  "xyz:XYZ100": {
+   "off": false,
+   "lev": 30
+  },
+  "xyz:TSLA": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:NVDA": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:GOLD": {
+   "off": false,
+   "lev": 25
+  },
+  "xyz:HOOD": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:INTC": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:PLTR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:COIN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:META": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:AAPL": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:MSFT": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:ORCL": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:GOOGL": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:AMZN": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:AMD": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MU": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SNDK": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MSTR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CRCL": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NFLX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:COST": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:LLY": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SKHX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:TSM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:JPY": {
+   "off": false,
+   "lev": 50
+  },
+  "xyz:EUR": {
+   "off": false,
+   "lev": 50
+  },
+  "xyz:SILVER": {
+   "off": false,
+   "lev": 25
+  },
+  "xyz:RIVN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:BABA": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CL": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:COPPER": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:NATGAS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:URANIUM": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:ALUMINIUM": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:SMSN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:PLATINUM": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:USAR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CRWV": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:URNM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:PALLADIUM": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:DXY": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:GME": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:KR200": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:SOFTBANK": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:JP225": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:HYUNDAI": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:KIOXIA": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:EWY": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:EWJ": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:BRENTOIL": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:VIX": {
+   "off": true,
+   "lev": 3
+  },
+  "xyz:HIMS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SP500": {
+   "off": false,
+   "lev": 50
+  },
+  "xyz:DKNG": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:LITE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CORN": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:XLE": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:WHEAT": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:TTF": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:BX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:PURRDAT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MRVL": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:RKLB": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:BIRD": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:VOL": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:DRAM": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:CBRS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:EWZ": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:KRW": {
+   "off": true,
+   "lev": 50
+  },
+  "xyz:ZM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:EBAY": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:H100": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:NIFTY": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:ARM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:EWT": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:GBP": {
+   "off": false,
+   "lev": 50
+  },
+  "xyz:SPCX": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:IBOV": {
+   "off": true,
+   "lev": 20
+  },
+  "xyz:ASML": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MINIMAX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:BB": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:QNT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:DELL": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:IBM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:AVGO": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NOW": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NBIS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:WDC": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NOK": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SMH": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:BE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:ZHIPU": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:QCOM": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:STRC": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:BOT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:AMAT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:IBIDEN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:GIGADEV": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SHAZ": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SKHY": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:KSTR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CXMT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:GEV": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:KORU": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:UNITREE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:LYTE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NCLD": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SOXL": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MAGS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:IREN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NET": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CRWD": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:RDDT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:AAOI": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MRNA": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:XBI": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SHEIN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:YMTC": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:BMNR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SNXX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CVX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:TLT": {
+   "off": false,
+   "lev": 20
+  },
+  "xyz:HO": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:OURA": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:LRCX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:UMC": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CAMBRICON": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:TWST": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:GLW": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:ACN": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:INNOLIGHT": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:AMEC": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:CATL": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:RELIANCE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:JIO": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SNAP": {
+   "off": true,
+   "lev": 10
+  },
+  "xyz:TTWO": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MUU": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:ANT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:NU": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:ICE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:MELI": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:STX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:PANW": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:TENCENT": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SNOW": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SMCI": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:SOXS": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:TQQQ": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:RBLX": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:WULF": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:COHR": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:APP": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:ADVANTEST": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:DEEPSEEK": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:KRE": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:OPENAI": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:U": {
+   "off": false,
+   "lev": 10
+  },
+  "xyz:VXX": {
+   "off": true,
+   "lev": 10
+  }
+ }
 }
