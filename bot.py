@@ -725,10 +725,11 @@ def run_due_workflows(now=None):
 # ---------------------------------------------------------------- 계정 추적
 
 # 이 계정들의 새 원글(답글·리포스트 제외)을 10분마다 확인해, 공지방 스타일 초안을 버튼과 함께 DM으로 보낸다.
-# "계정" 또는 "계정:hype" (Hyperliquid 관련 글만 가져오기)
+# "계정" 또는 "계정:hype" (Hyperliquid 관련 글만), "계정:strict" (뉴스 계정: 큰 1차 소식만), 함께 쓰려면 "계정:hype:strict"
 _WATCH = [a.strip().lstrip("@").split(":") for a in os.environ.get("WATCH_ACCOUNTS", "").split(",") if a.strip()]
 WATCH_ACCOUNTS = [w[0] for w in _WATCH]
-WATCH_HYPE_ONLY = {w[0] for w in _WATCH if len(w) > 1 and w[1].lower() == "hype"}
+WATCH_HYPE_ONLY = {w[0] for w in _WATCH if "hype" in [f.lower() for f in w[1:]]}
+WATCH_STRICT = {w[0] for w in _WATCH if "strict" in [f.lower() for f in w[1:]]}
 HYPE_RE = re.compile(r"\$HYPE\b|\bHYPE\b|(?i:hyperliquid|\bHIP-?\d|hyperevm|hypercore|하이퍼리퀴드)")
 # 텔레그램 공개 채널도 웹 미리보기(t.me/s/채널)로 새 글을 확인한다
 WATCH_TG_CHANNELS = [c.strip().lstrip("@") for c in os.environ.get("WATCH_TG_CHANNELS", "").split(",") if c.strip()]
@@ -836,6 +837,17 @@ WORTH_SYSTEM = """당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지�
 판단이 애매하면 올리는 쪽(keep=yes)으로 합니다. items에 하나만 넣습니다."""
 
 
+STRICT_SYSTEM = """당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지방 에디터입니다.
+뉴스를 많이 올리는 X 계정의 새 글 중, 공지방에 바로 올릴 만한 큰 1차 소식만 고릅니다. 기준은 엄격합니다.
+
+올릴 것 (keep=yes): Hyperliquid 또는 생태계 주요 팀의 공식 발표·업그레이드·새 HIP, 상장·상장폐지,
+대형 기관·거래소·기업과의 파트너십·연동·투자, 규제·제재 관련 소식, 해킹·장애·보안 사고, 역대 최고 같은 신기록
+거를 것 (keep=no): 일상적인 수치 업데이트(하루 수익·거래량·OI·소각량·ETF 일간 유출입·고래 포지션 등, 신기록이 아니면),
+가격·차트 이야기, 다른 사람 발언을 옮긴 의견·전망, 밈, 이미 알려진 소식의 반복·요약, 홍보
+
+애매하면 거르는 쪽(keep=no)으로 합니다. items에 하나만 넣습니다."""
+
+
 def worth_announcing(name, text, images=()):
     """추적 계정의 새 글이 공지할 가치가 있는지 AI가 판단한다. 판단에 실패하면 그냥 올린다."""
     import trends
@@ -844,7 +856,8 @@ def worth_announcing(name, text, images=()):
         # 안내 문구가 이미지 안에만 있는 경우가 있어 첨부 이미지도 같이 보여준다
         content = [{"type": "text", "text": f"@{name}의 새 글:\n\n{text}"}] + [
             {"type": "image", "source": {"type": "url", "url": u}} for u in images]
-        items = trends.ask_claude(WORTH_SYSTEM, content, ["keep", "reason"])
+        system = STRICT_SYSTEM if name in WATCH_STRICT else WORTH_SYSTEM
+        items = trends.ask_claude(system, content, ["keep", "reason"])
         verdict = (items[0]["keep"] if items else "yes").strip().lower()
         if not verdict.startswith("y"):
             print(f"    이유: {items[0].get('reason', '')[:100]}")
