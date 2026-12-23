@@ -2,7 +2,7 @@
  "tradexyz:uid": "1764725210761031681",
  "tradexyz": "2135492908187091412",
  "Crypto_McKenna:uid": "948974801737134080",
- "Crypto_McKenna": "2135624607462048028",
+ "Crypto_McKenna": "2135742891423338706",
  "HyperliquidPC:uid": "2017426849677062144",
  "HyperliquidPC": "2132461697872884051",
  "_stevenhl:uid": "780884633252683780",
@@ -475,7 +475,7 @@
   "12-23 07:35 X \uc601\uc0c1 \ucca8\ubd80: Telegram getFile \uc2e4\ud328: Bad Request: file is too big"
  ],
  "heartbeat": {
-  "at": "2026-12-23T14:22:20Z",
+  "at": "2026-12-23T14:32:33Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-23T13:51:48Z"
