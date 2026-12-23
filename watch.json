@@ -475,7 +475,7 @@
   "12-23 07:35 X \uc601\uc0c1 \ucca8\ubd80: Telegram getFile \uc2e4\ud328: Bad Request: file is too big"
  ],
  "heartbeat": {
-  "at": "2026-12-23T16:24:11Z",
+  "at": "2026-12-23T16:34:53Z",
   "offset": 638467990,
   "updates_seen": 1,
   "since": "2026-12-23T15:42:41Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2135760116003885331",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2135761630239608944",
+ "HyperliquidNews": "2135775272599208113",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
