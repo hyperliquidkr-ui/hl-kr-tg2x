@@ -475,7 +475,7 @@
   "12-24 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-24T12:11:07Z",
+  "at": "2026-12-24T12:21:19Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-24T12:00:52Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2136022732085277128",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2136039085756080148",
+ "HyperliquidNews": "2136072593941680501",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
