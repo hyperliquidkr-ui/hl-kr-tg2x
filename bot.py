@@ -391,7 +391,7 @@ def post_thread(chunks, auth, media_ids, quote_id=None):
             else:
                 reply_to = x_tweet(chunk, auth, media_ids if i == 0 else None, reply_to)
             first = first or reply_to
-            print(f"  ✓ 게시됨: https://x.com/i/status/{reply_to}")
+            print(f"  ✓ 게시됨: https://x.com/i/status/{reply_to}", flush=True)
         except DuplicateTweet:
             print("  - 이미 올라간 내용이라 건너뜁니다")
             if i == 0 and len(chunks) == 1:
@@ -420,7 +420,7 @@ def decode_ids(s):
 
 def ask_approval(msgs):
     ids = [m["message_id"] for m in msgs]
-    print(f"[새 공지 #{ids[0]}] 관리자에게 승인 요청")
+    print(f"[새 공지 #{ids[0]}] 관리자에게 승인 요청", flush=True)
     if DRY_RUN:
         return
     fwd = tg("forwardMessages", chat_id=TG_ADMIN_ID, from_chat_id=msgs[0]["chat"]["id"], message_ids=ids)
@@ -435,6 +435,7 @@ def ask_approval(msgs):
            {"text": "✅ X에 게시", "callback_data": f"ok:{data}"},
            {"text": "❌ 건너뛰기", "callback_data": f"no:{data}"},
        ]]})
+    print(f"[승인 요청 전송 완료 #{ids[0]}]", flush=True)
 
 
 def fetch_posts(ids):
@@ -511,7 +512,7 @@ def handle_publish(cq, action, ids):
     first = posted[0]["message_id"]
     toast(cq, "✅ 공지방에 게시했습니다")
     delete_dm(preview)
-    print(f"  ✓ 공지방 게시: #{first}")
+    print(f"  ✓ 공지방 게시: #{first}", flush=True)
     # 이어서 X 게시 승인 요청
     ask_approval([{"message_id": p["message_id"], "chat": {"id": channel["id"]}} for p in posted])
     return True
@@ -535,7 +536,7 @@ def handle_callback(cq, auth):
         toast(cq, "지원하지 않는 요청입니다")
         return True
     label = "수정안 확인" if action.startswith("fix") else action
-    print(f"[승인 응답: {label} #{ids[0]}]")
+    print(f"[승인 응답: {label} #{ids[0]}]", flush=True)
     if DRY_RUN:
         return True
 
@@ -545,6 +546,7 @@ def handle_callback(cq, auth):
         list(range(int(first), int(first) + int(count))) if first.isdigit() and count.isdigit() else [])
 
     if action == "no":
+        print(f"[X 건너뜀 #{ids[0]}]", flush=True)
         toast(cq, "건너뛰었습니다")
         delete_dm(request)
         return True
@@ -552,12 +554,14 @@ def handle_callback(cq, auth):
     try:
         msgs = fetch_posts(ids)
         if not msgs:
+            print(f"[원문 미확인 #{ids[0]}]", flush=True)
             toast(cq, "채널에서 원본 공지를 찾을 수 없어 건너뛰었습니다")
             delete_dm(request)
             return True
         final, fingerprint = x_copy(msgs)
         if fingerprint and action != "fix" + fingerprint:
             confirm_copy(btn, ids, dm, final, fingerprint)
+            print(f"[수정안 승인 대기 #{ids[0]}]", flush=True)
             toast(cq, "수정안을 확인해 주세요")
             return True
         if not fingerprint and action != "ok":
@@ -570,12 +574,14 @@ def handle_callback(cq, auth):
         tg("editMessageReplyMarkup", chat_id=TG_ADMIN_ID, message_id=btn["message_id"],
            reply_markup={"inline_keyboard": []})
         url, mode = mirror(msgs, auth, fingerprint)
+        outcome = url if url else "duplicate"
+        print(f"[X 결과 #{ids[0]}] {outcome}", flush=True)
     except Exception as e:
         # Do not expose transport details or invite a blind retry after an uncertain POST.
         reason = str(e)
         if not re.fullmatch(r"HTTP [0-9]{3}|PARTIAL_THREAD|CASHTAG_LIMIT", reason):
             reason = "UNCONFIRMED"
-        print(f"  ✗ X 게시 실패 {reason}")
+        print(f"  ✗ X 게시 실패 {reason}", flush=True)
         toast(cq, "⚠️ X 게시 결과 확인 필요")
         tg_quiet("editMessageText", chat_id=TG_ADMIN_ID, message_id=btn.get("message_id"),
                  text=f"⚠️ 공지 #{ids[0]}의 X 게시 결과를 확인하세요. 중복 방지를 위해 재전송을 보류했습니다.\n{reason}")
@@ -1077,7 +1083,7 @@ def process(updates, auth):
             pass  # 봇이 방금 직접 올린 글 (승인 요청은 이미 보냄)
         elif kind == "post" and has_content(payload):
             if not TG_ADMIN_ID:
-                print(f"[새 공지 #{payload[0]['message_id']}] TELEGRAM_ADMIN_ID가 없어 건너뜀")
+                print(f"[새 공지 #{payload[0]['message_id']}] TELEGRAM_ADMIN_ID가 없어 건너뜀", flush=True)
             else:
                 try:
                     ask_approval(payload)
