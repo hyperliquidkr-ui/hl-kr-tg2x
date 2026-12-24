@@ -475,9 +475,9 @@
   "12-23 07:35 X \uc601\uc0c1 \ucca8\ubd80: Telegram getFile \uc2e4\ud328: Bad Request: file is too big"
  ],
  "heartbeat": {
-  "at": "2026-12-24T00:21:42Z",
-  "offset": 638467996,
-  "updates_seen": 6,
+  "at": "2026-12-24T00:32:07Z",
+  "offset": 638467999,
+  "updates_seen": 9,
   "since": "2026-12-24T00:00:43Z"
  },
  "unitxyz:uid": "1863957527529955328",
