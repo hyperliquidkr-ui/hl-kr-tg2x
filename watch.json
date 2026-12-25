@@ -1,6 +1,6 @@
 {
  "tradexyz:uid": "1764725210761031681",
- "tradexyz": "2136521228001439984",
+ "tradexyz": "2136524908482228636",
  "Crypto_McKenna:uid": "948974801737134080",
  "Crypto_McKenna": "2136490864679764463",
  "HyperliquidPC:uid": "2017426849677062144",
@@ -475,7 +475,7 @@
   "12-25 15:03 X \uc601\uc0c1 \ucca8\ubd80: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  ],
  "heartbeat": {
-  "at": "2026-12-25T18:05:18Z",
+  "at": "2026-12-25T18:15:49Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-25T17:34:12Z"
