@@ -2,7 +2,7 @@
  "tradexyz:uid": "1764725210761031681",
  "tradexyz": "2136148881381769661",
  "Crypto_McKenna:uid": "948974801737134080",
- "Crypto_McKenna": "2136330448624296394",
+ "Crypto_McKenna": "2136442423039668727",
  "HyperliquidPC:uid": "2017426849677062144",
  "HyperliquidPC": "2132461697872884051",
  "_stevenhl:uid": "780884633252683780",
@@ -475,7 +475,7 @@
   "12-25 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-25T12:32:27Z",
+  "at": "2026-12-25T12:42:41Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-25T12:01:48Z"
@@ -483,9 +483,9 @@
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
- "WuBlockchain": "2136437013008261187",
+ "WuBlockchain": "2136442422242799797",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2136438606705156601",
+ "HyperliquidNews": "2136439999037833232",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
