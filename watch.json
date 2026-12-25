@@ -475,7 +475,7 @@
   "12-25 15:03 X \uc601\uc0c1 \ucca8\ubd80: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  ],
  "heartbeat": {
-  "at": "2026-12-25T16:14:11Z",
+  "at": "2026-12-25T16:24:24Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-25T15:43:23Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2136472431992905815",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2136491256230420826",
+ "HyperliquidNews": "2136496060629401670",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
