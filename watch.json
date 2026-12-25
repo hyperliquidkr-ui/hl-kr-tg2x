@@ -475,7 +475,7 @@
   "12-25 15:03 X \uc601\uc0c1 \ucca8\ubd80: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  ],
  "heartbeat": {
-  "at": "2026-12-25T15:19:38Z",
+  "at": "2026-12-25T15:29:48Z",
   "offset": 638468081,
   "updates_seen": 3,
   "since": "2026-12-25T14:48:06Z"
