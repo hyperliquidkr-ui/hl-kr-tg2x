@@ -475,7 +475,7 @@
   "12-26 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-26T16:47:44Z",
+  "at": "2026-12-26T16:58:25Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-26T16:07:02Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2136784468719636926",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2136838104044417397",
+ "HyperliquidNews": "2136867744637190199",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1147,5 +1147,12 @@
    "off": false,
    "lev": 5
   }
- }
+ },
+ "sent": [
+  {
+   "id": "2136866974055428253",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $KRAK ticker has been purchased for 602.98 HYPE ($42,134) by @entropyIO https://t.co/C4XW954R9E",
+   "ts": 1798304276.646347
+  }
+ ]
 }
