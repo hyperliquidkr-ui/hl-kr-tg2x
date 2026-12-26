@@ -1,0 +1,162 @@
+[
+ {
+  "id": "2135758229107786074",
+  "quoted_id": null,
+  "url": "https://x.com/Borsa_HL/status/2135758229107786074",
+  "summary": "Borsa(@Borsa_HL)가 빌더 수수료를 일반 마켓 0.02%, HIP-3 마켓 0.008%로 내렸습니다. 거래량이 많을수록 수수료가 더 낮아지는 구조입니다.",
+  "ts": 1798048912.704482,
+  "result": "sent"
+ },
+ {
+  "id": "2135793230755312042",
+  "quoted_id": "2135782600140861906",
+  "url": "https://x.com/NineMay_ID/status/2135793230755312042",
+  "summary": "Entropy(@entropyIO)가 HIP-3로 록히드마틴·안두릴·보잉 관련 퍼프 마켓을 상장해 24시간 거래를 열었습니다. 앞서 공지한 $ANDURIL·$BA 티커 구매에 이어 실제 상장이 이뤄진 것입니다. 소규모 계정이 전한 글이라 Entropy 원문 확인이 필요합니다.",
+  "ts": 1798048912.704482,
+  "result": "sent"
+ },
+ {
+  "id": "2135793669668065385",
+  "quoted_id": "2133098395505975586",
+  "url": "https://x.com/basedjhay/status/2135793669668065385",
+  "summary": "프라이버시 레이어 Unseen이 trade.xyz를 연동해 HIP-3를 지원하기 시작했습니다. 우선 주요 주식·지수 퍼프 10개를 하나의 비공개 잔고로 최대 10배, 24시간 거래할 수 있습니다. 제3자 계정이 Unseen 발표를 인용한 글이라 원문 확인이 필요합니다.",
+  "ts": 1798048912.704482,
+  "result": "sent"
+ },
+ {
+  "id": "2135857233971888253",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2135857233971888253",
+  "summary": "HIP-3 배포자 trade.xyz의 누적 거래량이 8,500억 달러를 넘어 8,500.9억 달러에 이르렀습니다. HyperliquidNews가 전한 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798070497.988323,
+  "result": "sent"
+ },
+ {
+  "id": "2135836489971839110",
+  "quoted_id": "2135389958810853761",
+  "url": "https://x.com/MiReTu_Global/status/2135836489971839110",
+  "summary": "Optimum(@get_optimum)이 하이퍼리퀴드(기본 퍼프·HIP-3)와 Robinhood Chain용 저지연 시장 데이터 피드 'Signal'을 출시했습니다. RLNC 기술로 하이퍼리퀴드 기준 공개 피드보다 중간값 약 100ms 빠르며, 요금은 주당 168달러부터이고 노드를 직접 운영할 필요가 없습니다. 제3자 계정이 전한 홍보성 글이라 Optimum 원문 확인이 필요합니다.",
+  "ts": 1798070497.988323,
+  "result": "sent"
+ },
+ {
+  "id": "2135899096858665186",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2135899096858665186",
+  "summary": "하이퍼리퀴드가 GitHub의 양자내성(SLH-DSA) 키 예제에 HyperEVM 지원을 추가했습니다. 테스트넷에서 이 추가 키를 등록한 주소는 HyperCore 액션과 HyperEVM 트랜잭션 모두에 ECDSA·SLH-DSA 두 서명이 필요합니다. 공식 발표는 아직 없고 개발자 문서에는 여전히 HyperEVM 미지원으로 적혀 있어 원문 확인이 필요합니다.",
+  "ts": 1798090324.690927,
+  "result": "sent"
+ },
+ {
+  "id": "2135939946581995635",
+  "quoted_id": null,
+  "url": "https://x.com/DennisFurrer/status/2135939946581995635",
+  "summary": "Elysium 테스트넷에서 HyperCore 읽기 프리컴파일이 추가로 켜져 0x800~0x80f 주소가 가격·잔고·마진·최우선 호가를 반환하며, 21개 중 20개가 HyperEVM과 결과가 일치합니다. 단, 트랜잭션이 읽을 항목을 access list에 선언해야 하며 그렇지 않으면 revert됩니다. 앞서 블록 높이 읽기(0x809)만 열렸던 데서 진전된 소식이며, 소규모 개인 개발자 계정의 글입니다.",
+  "ts": 1798090324.690927,
+  "result": "sent"
+ },
+ {
+  "id": "2136060725177069992",
+  "quoted_id": null,
+  "url": "https://x.com/DennisFurrer/status/2136060725177069992",
+  "summary": "개발자 Dennis Furrer가 Elysium 프리컴파일을 활용한 두 번째 PoC로, 빌더 코드와 무허가 배포를 지원하는 풀스택 퍼프 프로토콜을 공개했습니다. EL1Read로 HyperCore 오라클 가격을 컨트랙트 안에서 읽어 온체인에 저장하며, 잘못되거나 누락된 가격은 사기 증명(fraud proof)으로 입증할 수 있습니다. 앞서 소개한 프롭 트레이딩 PoC와는 다른 새 프로젝트이며, 팔로워 약 400명인 소규모 개인 계정의 테스트넷 소식입니다.",
+  "ts": 1798113695.505246,
+  "result": "sent"
+ },
+ {
+  "id": "2136111043344814133",
+  "quoted_id": "2136110636677689711",
+  "url": "https://x.com/Hyperliquid_Hub/status/2136111043344814133",
+  "summary": "trade.xyz(@tradexyz)가 HIP-3로 OpenAI 퍼프 마켓을 하이퍼리퀴드에 상장했습니다. Hyperliquid_Hub가 전한 글이라 trade.xyz 원문 확인이 필요합니다.",
+  "ts": 1798135249.628137,
+  "result": "sent"
+ },
+ {
+  "id": "2136229695985250771",
+  "quoted_id": null,
+  "url": "https://x.com/CoinWireDaily/status/2136229695985250771",
+  "summary": "Kinetiq이 하이퍼리퀴드 생태계에서 Elysium Alpha를 테스트넷에 출시했습니다. 새 프리컴파일로 스마트 컨트랙트가 HyperCore의 오더북·가격·포지션을 읽을 수 있고, EL1Write로 주문도 넣을 수 있습니다. 앞서 개인 개발자들이 확인한 읽기 기능에 쓰기 기능이 더해진 진전입니다. 제3자 뉴스 계정의 글이라 Kinetiq 원문 확인이 필요합니다.",
+  "ts": 1798156858.026136,
+  "result": "sent"
+ },
+ {
+  "id": "2136241500795118045",
+  "quoted_id": null,
+  "url": "https://x.com/HeronMarkets/status/2136241500795118045",
+  "summary": "Heron이 Elysium 테스트넷 프리컴파일을 활용한 HeronFundingReporter를 배포했습니다. EL1Read로 하이퍼리퀴드 퍼프의 시간별 펀딩비를 직접 읽어 키퍼나 오프체인 데이터 없이 오라클에 보고하며, BTC·ETH·SOL·HYPE를 지원합니다. 온체인 데이터로만 정산되는 테스트 BTC 펀딩 마켓은 12월 25일 시작하며, 팔로워 약 70명인 소규모 팀 계정의 글입니다.",
+  "ts": 1798156858.026136,
+  "result": "sent"
+ },
+ {
+  "id": "2136262454594470374",
+  "quoted_id": "2136257570944028677",
+  "url": "https://x.com/ValantisLabs/status/2136262454594470374",
+  "summary": "Valantis Labs가 HIP-3 마켓을 활용해 HyperEVM에서 수익(yield)을 제공하는 기능을 내놨다고 짧게 알렸습니다. 링크 외 구체적인 내용이 없어 원문 확인이 필요합니다.",
+  "ts": 1798175899.574987,
+  "result": "sent"
+ },
+ {
+  "id": "2136290113445408897",
+  "quoted_id": null,
+  "url": "https://x.com/MarketFlowNews/status/2136290113445408897",
+  "summary": "EmberCN 온체인 모니터링에 따르면 한 기관이 5개 지갑에서 약 90.37만 HYPE(약 6,200만 달러)의 언스테이킹을 시작했습니다. 이 기관은 HYPE가 약 34달러일 때 266만 개를 스테이킹했으며, 다른 계정들은 이 기관을 Hyperliquid Strategies로 지목했습니다. 제3자 뉴스 계정의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798175899.574987,
+  "result": "sent"
+ },
+ {
+  "id": "2136310047517057344",
+  "quoted_id": null,
+  "url": "https://x.com/Hyperliquid_Hub/status/2136310047517057344",
+  "summary": "Valantis Labs와 StakedHYPE가 하이퍼리퀴드에서 리퀴드 리스테이킹 토큰 rstHYPE를 소개했습니다. HYPE 보유자는 유동성을 유지하면서 연 약 5% 수익을 받을 수 있고, 60일간 1.125% 수익을 냈으며 HyperEVM의 다른 DeFi 전략에도 쓸 수 있습니다. 앞서 짧게 전한 Valantis의 수익 기능과 같은 소식일 수 있고, Hyperliquid_Hub가 전한 글이라 Valantis 원문 확인이 필요합니다.",
+  "ts": 1798178494.017355,
+  "result": "sent"
+ },
+ {
+  "id": "2136416897503531179",
+  "quoted_id": "2136402889153323016",
+  "url": "https://x.com/unseendotmoney/status/2136416897503531179",
+  "summary": "프라이버시 레이어 Unseen이 HyperCore에서 정산되고 Elysium에서 ERC-1155 토큰으로 발행되는 Resolve 마켓을 비공개로 거래할 수 있게 했다고 밝혔습니다. 앞서 소개한 HIP-3(trade.xyz) 연동에 이어 예측 마켓까지 비공개 잔고로 지원하는 것입니다. 팔로워 약 1,900명인 Unseen 본 계정의 글입니다.",
+  "ts": 1798200090.8294,
+  "result": "sent"
+ },
+ {
+  "id": "2136440789018538371",
+  "quoted_id": null,
+  "url": "https://x.com/MavenHL/status/2136440789018538371",
+  "summary": "trade.xyz(@tradexyz)가 HIP-3 티커 $STRIPE·$POLY·$RAMP·$KRAKEN·$KALSHI 5개를 각각 557.22 HYPE에 구매했습니다. 총 약 19.5만 달러 규모이며, Stripe·Polymarket·Ramp·Kraken·Kalshi 관련 새 마켓 상장이 예상됩니다. HyperliquidNews가 티커별로 전한 구매 기록을 한데 모은 글입니다.",
+  "ts": 1798221664.472929,
+  "result": "sent"
+ },
+ {
+  "id": "2136533804047323496",
+  "quoted_id": "2136524903537082851",
+  "url": "https://x.com/HypedLaunches/status/2136533804047323496",
+  "summary": "trade.xyz와 Liquid가 HIP-3 티커 경매로 확보한 Stripe에 이어 KALSHI·RAMP·POLY(Polymarket) 기업가치 추종 프리IPO 퍼프를 크리스마스에 상장했습니다. 5개 티커 중 Kraken을 뺀 4개가 거래 중입니다. 앞서 전한 티커 구매가 실제 상장으로 이어진 소식이며, 제3자 계정의 글이라 trade.xyz 원문 확인이 필요합니다.",
+  "ts": 1798243301.893363,
+  "result": "sent"
+ },
+ {
+  "id": "2136522656958615812",
+  "quoted_id": "2136348956355629253",
+  "url": "https://x.com/tracefast_xyz/status/2136522656958615812",
+  "summary": "HyperEVM에서 HYPE 담보 스테이블코인을 운영하는 HypeZion의 볼트에서 약 3.7만 달러 상당의 HYPE가 탈취됐습니다. 팀은 프로토콜을 일시 중지하고 점검에 들어갔으며, 공격자 자금 일부는 Tornado Cash로 옮겨졌습니다. 온체인 추적 계정의 분석이라 HypeZion 공식 발표 확인이 필요합니다.",
+  "ts": 1798243301.893363,
+  "result": "sent"
+ },
+ {
+  "id": "2136591090958364970",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2136591090958364970",
+  "summary": "하이퍼리퀴드 우선순위 수수료(priority fee)로 소각된 HYPE가 누적 3,000만 달러 규모에 이르렀습니다. HyperliquidNews가 전한 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798243301.893363,
+  "result": "sent"
+ },
+ {
+  "id": "2136610467233890335",
+  "quoted_id": null,
+  "url": "https://x.com/usepalantis/status/2136610467233890335",
+  "summary": "Palantis가 'Cross-Oracle Triggers' 기능을 출시했습니다. Polymarket이나 현물 가격이 먼저 움직이면 HyperCore L1의 HIP-4 결과(outcome) 지분을 자동으로 사고팔며, 2틱 확인·지정가 상한·EIP-712 서명 기반의 비수탁 실행을 지원합니다. 팔로워 약 270명인 소규모 팀 계정의 발표입니다.",
+  "ts": 1798262167.684592,
+  "result": "sent"
+ }
+]
