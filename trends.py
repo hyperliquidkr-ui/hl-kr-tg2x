@@ -60,12 +60,38 @@ def http(method, url, **kw):
             time.sleep(2 * (attempt + 1))
 
 
-def tg(method, **params):
+class RejectedPhoto(RuntimeError):
+    """A definite Telegram 400, safe to switch transport."""
+
+
+def tg(method, *, files=None, **params):
     if DRY_RUN:
         print(f"[DRY_RUN] {method} {list(params)}")
         return {"message_id": 0} if method != "sendMediaGroup" else [{"message_id": 0}]
-    r = http("POST", f"https://api.telegram.org/bot{TG_TOKEN}/{method}", json=params, timeout=120)
-    data = r.json()
+    endpoint = f"https://api.telegram.org/bot{TG_TOKEN}/{method}"
+    if method in ("sendPhoto", "sendMediaGroup"):
+        # Do not replay a possibly accepted POST after timeout or invalid response.
+        payload = {"json": params}
+        if files:
+            form = {k: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
+                    for k, v in params.items()}
+            if method == "sendPhoto":
+                form.pop("photo")
+                files = {"photo": files["photo0"]}
+            payload = {"data": form, "files": files}
+        try:
+            r = requests.post(endpoint, **payload, timeout=(6, 60), allow_redirects=False)
+            data = r.json()
+        except (requests.RequestException, ValueError):
+            raise RuntimeError("사진 전송 결과 불확실 · DM 확인 전 재전송 금지") from None
+        if r.status_code == 400 and data.get("ok") is False and data.get("error_code") == 400:
+            reason = re.sub(r'https?://\S+', '[주소]', str(data.get("description", "")))
+            raise RejectedPhoto(reason.replace(TG_TOKEN, "***")[:150])
+        if not data.get("ok"):
+            raise RuntimeError(f"사진 전송 중단 · Telegram HTTP {r.status_code} · DM 확인 필요")
+    else:
+        r = http("POST", endpoint, json=params, timeout=120)
+        data = r.json()
     if not data.get("ok"):
         raise RuntimeError(f"Telegram {method} 실패: {data.get('description')}")
     return data["result"]
@@ -434,16 +460,40 @@ def send_media(p, caption=None):
             except RuntimeError as e:
                 print(f"  영상 전송 실패, 다음 화질 시도: {e}")
         return []
+    return preview_photo(p["photos"], cap) if p["photos"] else []
+
+
+def preview_photo(photos, cap):
+    from photo_recovery import prepare, PhotoError
+
+    def send(files=None):
+        refs = [f"attach://{key}" for key in files] if files else photos
+        if len(refs) == 1:
+            result = tg("sendPhoto", files=files, chat_id=TG_ADMIN_ID, photo=refs[0], **cap)
+            return [result["message_id"]]
+        group = [{"type": "photo", "media": u} for u in refs]
+        group[0].update(cap)
+        result = tg("sendMediaGroup", files=files, chat_id=TG_ADMIN_ID, media=group)
+        if len(result) != len(refs):
+            raise RuntimeError("사진 묶음 전송 결과 불확실 · 재전송 중단")
+        return [m["message_id"] for m in result]
+
     try:
-        if len(p["photos"]) == 1:
-            return [tg("sendPhoto", **base, photo=p["photos"][0], **cap)["message_id"]]
-        if p["photos"]:
-            group = [{"type": "photo", "media": u} for u in p["photos"]]
-            group[0].update(cap)
-            return [m["message_id"] for m in tg("sendMediaGroup", **base, media=group)]
-    except RuntimeError as e:
-        print(f"  사진 전송 실패: {e}")
-    return []
+        return send()
+    except RejectedPhoto as e:
+        why = str(e)
+        print("사진 주소 전송 거절:", why, flush=True)
+    if DRY_RUN:
+        raise PhotoError(why)
+    try:
+        files = {}
+        for i, url in enumerate(photos):
+            files[f"photo{i}"] = (f"photo{i}.jpg", prepare(url), "image/jpeg")
+        ids = send(files)
+        print(f"관리자 초안 사진 파일 복구 완료 {len(ids)}장", flush=True)
+        return ids
+    except (PhotoError, RejectedPhoto) as e:
+        raise PhotoError(f"{why} → {e}") from None
 
 
 def send_draft(draft, p, footer):
@@ -453,23 +503,32 @@ def send_draft(draft, p, footer):
         raise ValueError("공지방 푸터 링크 검증 실패")
     has_media = bool(p["photos"] or p["video_urls"])
     # 텔레그램 사진·영상 설명은 1024자까지라, 짧으면 미디어+설명 한 개로 보낸다
-    if has_media and u16(body[0]) <= 1024:
-        if len(p["photos"]) > 1 and not p["video_urls"]:  # 앨범에는 버튼을 못 붙여 따로 보낸다
-            ids = send_media(p, caption=body)
-            if ids:
+    if p["photos"] and not p["video_urls"]:
+        from photo_recovery import PhotoError
+        short = u16(body[0]) <= 1024
+        try:
+            ids = send_media(p, caption=body if short else None)
+        except PhotoError as e:
+            tg_send(f"⚠️ 사진 첨부 실패 · {e}\n아래 초안은 글만 포함합니다. 사진이 필요하면 게시 전에 원본 사진과 링크를 함께 보내 주세요.")
+            ids = []
+        if ids and short:
+            if len(ids) > 1:
                 tg("sendMessage", chat_id=TG_ADMIN_ID, text="⬆️ 위 초안을 공지방에 올릴까요?",
                    reply_markup=publish_buttons(ids, album=True))
-                return
-        else:
+            else:
+                tg("editMessageReplyMarkup", chat_id=TG_ADMIN_ID, message_id=ids[0],
+                   reply_markup=publish_buttons(ids))
+            return
+    else:
+        if has_media and u16(body[0]) <= 1024:
             sent = send_media(p, caption=body)
             if sent:
                 tg("editMessageReplyMarkup", chat_id=TG_ADMIN_ID, message_id=sent[0],
                    reply_markup=publish_buttons(sent))
                 return
-    # 설명이 길거나 미디어가 없으면: 미디어(있으면) → 본문 순서로 보낸다
-    ids = send_media(p) if has_media else []
-    if has_media and not ids:
-        tg_send("⚠️ 원문 사진·영상을 가져오지 못했습니다. 아래 초안을 게시한 뒤 직접 첨부해 주세요.")
+        ids = send_media(p) if has_media else []
+        if has_media and not ids:
+            tg_send("⚠️ 영상 전송 실패 · 아래 초안은 글만 포함합니다.")
     msg = tg("sendMessage", chat_id=TG_ADMIN_ID, text=body[0], entities=body[1],
              link_preview_options={"is_disabled": True})
     ids.append(msg["message_id"])
