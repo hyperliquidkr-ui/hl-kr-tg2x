@@ -58,6 +58,8 @@ jobs:
         run: |
           git fetch -q --depth=1 origin trends-state && git show origin/trends-state:history.json > history.json \
             || echo "[]" > history.json
+          git fetch -q --depth=1 origin watch-state && git show origin/watch-state:watch.json > watch.json \
+            || echo "{}" > watch.json
       - run: python trends.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

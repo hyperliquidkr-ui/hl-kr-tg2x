@@ -264,13 +264,27 @@ def ask_claude(system, content, fields):
     return json.loads(next(b.text for b in response.content if b.type == "text"))["items"]
 
 
+WATCH_STATE_FILE = Path(os.environ.get("TRENDS_WATCH_STATE") or "watch.json")
+
+
 def load_history():
     try:
         items = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return []
+        items = []
     cutoff = datetime.now(timezone.utc).timestamp() - HISTORY_HOURS * 3600
     return [h for h in items if h.get("ts", 0) >= cutoff]
+
+
+def watch_sent():
+    """봇의 계정·채널 추적이 최근 보낸 소식 (중복 판단에만 쓰고 history.json에는 저장하지 않는다)."""
+    try:
+        sent = json.loads(WATCH_STATE_FILE.read_text(encoding="utf-8")).get("sent", [])
+    except (OSError, ValueError):
+        return []
+    cutoff = datetime.now(timezone.utc).timestamp() - HISTORY_HOURS * 3600
+    return [{"id": x.get("id"), "quoted_id": None, "summary": x.get("summary", ""), "ts": x.get("ts", 0)}
+            for x in sent if x.get("ts", 0) >= cutoff]
 
 
 def save_history(history, selected, results=None):
@@ -547,10 +561,11 @@ def main():
             tg_send(f"📭 Hyperliquid 트렌드 ({now}): 새 소식 없음")
             return
         history = load_history()
-        fresh = drop_seen(posts, history)
+        known = history + watch_sent()  # 계정·채널 추적으로 이미 보낸 소식도 중복으로 본다
+        fresh = drop_seen(posts, known)
         print(f"이전에 제안한 글 {len(posts) - len(fresh)}개 제외")
         candidates = sorted(fresh, key=score, reverse=True)[:CANDIDATES]
-        selected = select(candidates, history) if candidates else []
+        selected = select(candidates, known) if candidates else []
         drafts = write_drafts([p for _, p in selected]) if selected else {}
     except Exception as e:
         tg_send(f"⚠️ Hyperliquid 트렌드 리포트 실패 ({now})\n\n{str(e)[:800]}")

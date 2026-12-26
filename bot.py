@@ -775,6 +775,32 @@ def load_watch_state():
     return {}, None
 
 
+SENT_HOURS = 72  # 이 기간 안에 보낸 소식은 다시 보내지 않는다
+
+
+def recent_proposals(state):
+    """최근 3일간 보낸 소식 [(id, quoted_id, 요약)]: 트렌드 리포트 기록 + 계정·채널 추적 기록."""
+    out = []
+    try:
+        r = gh_raw("GET", "contents/history.json", params={"ref": "trends-state"})
+        if r.status_code == 200:
+            cutoff = time.time() - SENT_HOURS * 3600
+            for h in json.loads(base64.b64decode(r.json()["content"]).decode()):
+                if h.get("ts", 0) >= cutoff:
+                    out.append((h.get("id"), h.get("quoted_id"), h.get("summary", "")))
+    except Exception as e:
+        print(f"  ! 트렌드 기록 읽기 실패: {e}")
+    out += [(x.get("id"), None, x.get("summary", "")) for x in state.get("sent", [])]
+    return out
+
+
+def remember_sent(state, pid, summary):
+    cutoff = time.time() - SENT_HOURS * 3600
+    sent = [x for x in state.get("sent", []) if x.get("ts", 0) >= cutoff]
+    sent.append({"id": pid, "summary": summary[:300], "ts": time.time()})
+    state["sent"] = sent[-200:]
+
+
 def save_watch_state(state, sha):
     body = {"message": "watch state", "branch": WATCH_BRANCH,
             "content": base64.b64encode(json.dumps(state, indent=1).encode()).decode()}
@@ -911,15 +937,23 @@ STRICT_SYSTEM = """당신은 Hyperliquid 한국 커뮤니티 텔레그램 공지
 애매하면 거르는 쪽(keep=no)으로 합니다. items에 하나만 넣습니다."""
 
 
-def worth_announcing(name, text, images=()):
+DUP_RULE = """
+아래 '최근 보낸 소식' 중 같은 사건·발표를 다룬 글이면 keep=no입니다 (다른 계정이 같은 소식을 다시 올린 경우, 리마인더·재공유·요약·번역 포함).
+같은 주제라도 새로운 진전(실제 출시, 새 수치, 새 결정)이 있으면 keep=yes입니다."""
+
+
+def worth_announcing(name, text, images=(), recent=()):
     """추적 계정의 새 글이 공지할 가치가 있는지 AI가 판단한다. 판단에 실패하면 그냥 올린다."""
     import trends
 
     try:
         # 안내 문구가 이미지 안에만 있는 경우가 있어 첨부 이미지도 같이 보여준다
-        content = [{"type": "text", "text": f"@{name}의 새 글:\n\n{text}"}] + [
+        body = f"@{name}의 새 글:\n\n{text}"
+        if recent:
+            body += "\n\n최근 보낸 소식:\n" + "\n".join(f"- {r[2][:150]}" for r in recent[-60:] if r[2])
+        content = [{"type": "text", "text": body}] + [
             {"type": "image", "source": {"type": "url", "url": u}} for u in images]
-        system = STRICT_SYSTEM if name in WATCH_STRICT else WORTH_SYSTEM
+        system = (STRICT_SYSTEM if name in WATCH_STRICT else WORTH_SYSTEM) + DUP_RULE
         items = trends.ask_claude(system, content, ["keep", "reason"])
         verdict = (items[0]["keep"] if items else "yes").strip().lower()
         if not verdict.startswith("y"):
@@ -945,6 +979,8 @@ def watch_accounts():
         print(f"  ! 계정 추적 상태 읽기 실패: {e}")
         return
     changed = False
+    recent = recent_proposals(state)
+    seen_ids = {r[0] for r in recent if r[0]} | {r[1] for r in recent if r[1]}
     for name in WATCH_ACCOUNTS:
         try:
             uid = state.get(f"{name}:uid")
@@ -973,11 +1009,17 @@ def watch_accounts():
                 if name in WATCH_HYPE_ONLY and not HYPE_RE.search(full):
                     print(f"[계정 추적] @{name} {t['id']} — Hyperliquid 무관, 건너뜀")
                     continue
+                if t["id"] in seen_ids:
+                    print(f"[계정 추적] @{name} {t['id']} — 이미 보낸 글, 건너뜀")
+                    continue
                 images = [media[k] for k in t.get("attachments", {}).get("media_keys", []) if media.get(k)]
-                if not worth_announcing(name, full, images[:2]):
+                if not worth_announcing(name, full, images[:2], recent):
                     print(f"[계정 추적] @{name} {t['id']} — 공지할 내용 아님, 건너뜀")
                     continue
                 print(f"[계정 추적] @{name} 새 글 {t['id']}")
+                remember_sent(state, t["id"], f"@{name}: {full}")
+                recent.append((t["id"], None, f"@{name}: {full[:300]}"))
+                seen_ids.add(t["id"])
                 try:
                     writer.handle({}, f"https://x.com/{name}/status/{t['id']}", "",
                                   label=f"📡 @{name} 새 글 — 공지 초안을 쓰는 중입니다...")
@@ -1008,6 +1050,7 @@ def watch_accounts():
                 if pid <= last:
                     continue
                 print(f"[채널 추적] @{name} 새 글 {pid}")
+                remember_sent(state, f"tg:{name}:{pid}", f"@{name} 공식 공지: {text}")
                 try:
                     writer.handle_text(text, f"https://t.me/{name}/{pid}",
                                        label=f"📡 텔레그램 @{name} 새 글 — 공지 초안을 쓰는 중입니다...",
