@@ -475,7 +475,7 @@
   "12-26 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-26T17:13:02Z",
+  "at": "2026-12-26T17:23:50Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-26T17:02:22Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2136784468719636926",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2136867744637190199",
+ "HyperliquidNews": "2136873840986747362",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1153,6 +1153,21 @@
    "id": "2136866974055428253",
    "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $KRAK ticker has been purchased for 602.98 HYPE ($42,134) by @entropyIO https://t.co/C4XW954R9E",
    "ts": 1798304276.646347
+  },
+  {
+   "id": "2136873806350180771",
+   "summary": "@HyperliquidNews: $KLSH is now available on Hyperliquid with 6x leverage with @entropyIO as the deployer. https://t.co/GVoffCb09R",
+   "ts": 1798305794.7557144
+  },
+  {
+   "id": "2136873823471300925",
+   "summary": "@HyperliquidNews: $KRAK is now available on Hyperliquid with 6x leverage with @entropyIO as the deployer. https://t.co/Zcmox7xI4R",
+   "ts": 1798305806.1308773
+  },
+  {
+   "id": "2136873840986747362",
+   "summary": "@HyperliquidNews: $POLY is now available on Hyperliquid with 6x leverage with @entropyIO as the deployer. https://t.co/NmnngouH04",
+   "ts": 1798305822.0289035
   }
  ]
 }
