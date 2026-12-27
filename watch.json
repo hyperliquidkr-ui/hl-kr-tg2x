@@ -475,17 +475,17 @@
   "12-27 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-27T17:52:22Z",
+  "at": "2026-12-27T17:57:13Z",
   "offset": null,
   "updates_seen": 0,
-  "since": "2026-12-27T17:01:29Z"
+  "since": "2026-12-27T17:56:54Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137185277672407498",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137227782413267046",
+ "HyperliquidNews": "2137245254377967643",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1183,6 +1183,11 @@
    "id": "2137207663020703904",
    "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID PRIORITY FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 4 DAYS LEFT.\n\n$17.5M in Q4 2026 so far, up 82% from the previous record in Q3 2026.\n\nAll of it is burned in $HYPE. https://t.co/8tjXHHGPYg",
    "ts": 1798385469.5785122
+  },
+  {
+   "id": "2137245254377967643",
+   "summary": "@HyperliquidNews: \ud83d\udea8 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
+   "ts": 1798394221.0845602
   }
  ],
  "tg:hyperliquid_announcements:warned": true
