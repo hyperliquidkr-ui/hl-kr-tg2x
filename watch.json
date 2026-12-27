@@ -475,7 +475,7 @@
   "12-27 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-27T14:25:41Z",
+  "at": "2026-12-27T14:35:59Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-27T14:15:30Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137185277672407498",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137186996577517941",
+ "HyperliquidNews": "2137195069551571251",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1168,6 +1168,11 @@
    "id": "2136873840986747362",
    "summary": "@HyperliquidNews: $POLY is now available on Hyperliquid with 6x leverage with @entropyIO as the deployer. https://t.co/NmnngouH04",
    "ts": 1798305822.0289035
+  },
+  {
+   "id": "2137195069551571251",
+   "summary": "@HyperliquidNews: \ud83d\udea8 MORE THAN 230,000 PEOPLE HAVE TRADED ON HYPERLIQUID THROUGH @phantom, WITHOUT THE US.\n\nPhantom has now opened its waitlist for perps in the US. Regulators still have to approve the launch.\n\nhttps://t.co/Mr0J1YSjbG https://t.co/gtDrONZQ0G",
+   "ts": 1798382151.9127905
   }
  ],
  "tg:hyperliquid_announcements:warned": true
