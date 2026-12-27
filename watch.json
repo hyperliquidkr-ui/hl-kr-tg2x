@@ -475,7 +475,7 @@
   "12-27 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-27T18:17:37Z",
+  "at": "2026-12-27T18:28:02Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-27T17:56:54Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137185277672407498",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137245254377967643",
+ "HyperliquidNews": "2137252980365643840",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1188,6 +1188,11 @@
    "id": "2137245254377967643",
    "summary": "@HyperliquidNews: \ud83d\udea8 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
    "ts": 1798394221.0845602
+  },
+  {
+   "id": "2137252980365643840",
+   "summary": "@HyperliquidNews: \ud83d\udea8 Builder fees on Hyperliquid have already beaten the best quarter ever.\n\n$43.5M in Q4 2026 so far, against $25.0M in Q3 2026. https://t.co/HyWJvRIkvP",
+   "ts": 1798396069.7711055
   }
  ],
  "tg:hyperliquid_announcements:warned": true
