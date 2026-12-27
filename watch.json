@@ -475,7 +475,7 @@
   "12-27 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-27T15:20:59Z",
+  "at": "2026-12-27T15:31:19Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-27T15:10:48Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137185277672407498",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137199396664303983",
+ "HyperliquidNews": "2137207663020703904",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1178,6 +1178,11 @@
    "id": "2137199396664303983",
    "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 volume has already beaten the best quarter ever.\n\n$271.6B in Q4 2026 so far, against $262.0B in Q3 2026. https://t.co/Lpj2qsdw7Y",
    "ts": 1798383409.9489326
+  },
+  {
+   "id": "2137207663020703904",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID PRIORITY FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 4 DAYS LEFT.\n\n$17.5M in Q4 2026 so far, up 82% from the previous record in Q3 2026.\n\nAll of it is burned in $HYPE. https://t.co/8tjXHHGPYg",
+   "ts": 1798385469.5785122
   }
  ],
  "tg:hyperliquid_announcements:warned": true
