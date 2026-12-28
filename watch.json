@@ -475,7 +475,7 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T02:35:54Z",
+  "at": "2026-12-28T02:46:19Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-28T02:15:14Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137345580947091620",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137373766652989576",
+ "HyperliquidNews": "2137378557856768495",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1146,6 +1146,26 @@
   "xyz:KRAKEN": {
    "off": false,
    "lev": 5
+  },
+  "xyz:PERP": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:COGNITION": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:THINK": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:SSI": {
+   "off": true,
+   "lev": 5
+  },
+  "xyz:REVOLUT": {
+   "off": true,
+   "lev": 5
   }
  },
  "sent": [
@@ -1198,6 +1218,11 @@
    "id": "2137373766652989576",
    "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $UVXY ticker has been purchased for 559.97 HYPE ($38,621) by @entropyIO https://t.co/mjtrmknLMl",
    "ts": 1798424731.9950762
+  },
+  {
+   "id": "2137378557856768495",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $PERP ticker has been purchased for 559.97 HYPE ($38,722) by @tradexyz https://t.co/UFg7pyStPo",
+   "ts": 1798425967.2835763
   }
  ],
  "tg:hyperliquid_announcements:warned": true
