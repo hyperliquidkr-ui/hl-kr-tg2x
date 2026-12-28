@@ -475,7 +475,7 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T02:15:19Z",
+  "at": "2026-12-28T02:25:45Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-28T02:15:14Z"
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137345580947091620",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137334751815974971",
+ "HyperliquidNews": "2137373766652989576",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1193,6 +1193,11 @@
    "id": "2137252980365643840",
    "summary": "@HyperliquidNews: \ud83d\udea8 Builder fees on Hyperliquid have already beaten the best quarter ever.\n\n$43.5M in Q4 2026 so far, against $25.0M in Q3 2026. https://t.co/HyWJvRIkvP",
    "ts": 1798396069.7711055
+  },
+  {
+   "id": "2137373766652989576",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $UVXY ticker has been purchased for 559.97 HYPE ($38,621) by @entropyIO https://t.co/mjtrmknLMl",
+   "ts": 1798424731.9950762
   }
  ],
  "tg:hyperliquid_announcements:warned": true
