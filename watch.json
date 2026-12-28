@@ -475,17 +475,17 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T15:06:40Z",
-  "offset": 638468161,
-  "updates_seen": 1,
-  "since": "2026-12-28T14:15:28Z"
+  "at": "2026-12-28T15:11:05Z",
+  "offset": null,
+  "updates_seen": 0,
+  "since": "2026-12-28T15:10:50Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137565637958603217",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137554685636530278",
+ "HyperliquidNews": "2137566272254587107",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1252,6 +1252,11 @@
    "id": "2137526298906116130",
    "summary": "@WuBlockchain: BitMart Liquidators Report Unauthorized Asset Transfers as Founder Withholds Wallet Keys  \n\nBitMart\u2019s court-appointed provisional liquidators reported substantial unauthorized transfers from exchange-linked wallets after taking control of its parent company on December 8. They said fo",
    "ts": 1798461282.9865983
+  },
+  {
+   "id": "2137566272254587107",
+   "summary": "@HyperliquidNews: $UVXY is now available on Hyperliquid with 3x leverage with @entropyIO as the deployer. https://t.co/eE6wDmgwNg",
+   "ts": 1798470656.6163082
   }
  ],
  "tg:hyperliquid_announcements:warned": true
