@@ -476,7 +476,7 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T18:17:56Z",
+  "at": "2026-12-28T18:28:27Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-28T17:57:03Z"
@@ -486,7 +486,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137607308398252321",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137606566899556583",
+ "HyperliquidNews": "2137615153872900192",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1258,6 +1258,11 @@
    "id": "2137566272254587107",
    "summary": "@HyperliquidNews: $UVXY is now available on Hyperliquid with 3x leverage with @entropyIO as the deployer. https://t.co/eE6wDmgwNg",
    "ts": 1798470656.6163082
+  },
+  {
+   "id": "2137615153872900192",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 3 DAYS LEFT.\n\n$29.7M in Q4 2026 so far, up 14% from the previous record in Q3 2026.\n\nAbout half of it goes to the Assistance Fund, which buys $HYPE. https://t.co/4ZEMdx4azp",
+   "ts": 1798482496.4052346
   }
  ],
  "tg:hyperliquid_announcements:warned": true
