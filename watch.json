@@ -475,9 +475,9 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T02:46:19Z",
-  "offset": null,
-  "updates_seen": 0,
+  "at": "2026-12-28T02:57:47Z",
+  "offset": 638468147,
+  "updates_seen": 2,
   "since": "2026-12-28T02:15:14Z"
  },
  "unitxyz:uid": "1863957527529955328",
@@ -485,7 +485,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137345580947091620",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137378557856768495",
+ "HyperliquidNews": "2137379907671912475",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1166,6 +1166,10 @@
   "xyz:REVOLUT": {
    "off": true,
    "lev": 5
+  },
+  "xyz:CRUSOE": {
+   "off": true,
+   "lev": 5
   }
  },
  "sent": [
@@ -1223,6 +1227,26 @@
    "id": "2137378557856768495",
    "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $PERP ticker has been purchased for 559.97 HYPE ($38,722) by @tradexyz https://t.co/UFg7pyStPo",
    "ts": 1798425967.2835763
+  },
+  {
+   "id": "2137379657280315453",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $COGNITION ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/tLhOjLeBFN",
+   "ts": 1798426608.334659
+  },
+  {
+   "id": "2137379668672061891",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $REVOLUT ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/r4MCevtxEn",
+   "ts": 1798426621.7396247
+  },
+  {
+   "id": "2137379676603425262",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $SSI ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/wWZOZVYVPk",
+   "ts": 1798426636.2624786
+  },
+  {
+   "id": "2137379907671912475",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $CRUSOE ticker has been purchased for 559.97 HYPE ($38,619) by @tradexyz https://t.co/4JhIl6KD7U",
+   "ts": 1798426656.2379177
   }
  ],
  "tg:hyperliquid_announcements:warned": true
