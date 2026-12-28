@@ -475,7 +475,7 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-28T12:24:29Z",
+  "at": "2026-12-28T12:34:56Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-28T12:24:24Z"
@@ -483,7 +483,7 @@
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
- "WuBlockchain": "2137518986267144407",
+ "WuBlockchain": "2137526369567564108",
  "HyperliquidNews:uid": "1727804463761477632",
  "HyperliquidNews": "2137517962516988100",
  "dex:xyz": {
@@ -1247,6 +1247,11 @@
    "id": "2137379907671912475",
    "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $CRUSOE ticker has been purchased for 559.97 HYPE ($38,619) by @tradexyz https://t.co/4JhIl6KD7U",
    "ts": 1798426656.2379177
+  },
+  {
+   "id": "2137526298906116130",
+   "summary": "@WuBlockchain: BitMart Liquidators Report Unauthorized Asset Transfers as Founder Withholds Wallet Keys  \n\nBitMart\u2019s court-appointed provisional liquidators reported substantial unauthorized transfers from exchange-linked wallets after taking control of its parent company on December 8. They said fo",
+   "ts": 1798461282.9865983
   }
  ],
  "tg:hyperliquid_announcements:warned": true
