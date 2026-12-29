@@ -474,13 +474,13 @@
   "zzzz"
  ],
  "errors": [
-  "12-29 01:10 getUpdates: Telegram getUpdates 실패: Bad Gateway"
+  "12-29 01:10 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-29T05:44:25Z",
+  "at": "2026-12-29T05:48:34Z",
   "offset": null,
   "updates_seen": 0,
-  "since": "2026-12-29T05:44:21Z"
+  "since": "2026-12-29T05:48:27Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
@@ -1150,34 +1150,34 @@
    "lev": 5
   },
   "xyz:PERP": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:COGNITION": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:THINK": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:SSI": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:REVOLUT": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:CRUSOE": {
-   "off": true,
+   "off": false,
    "lev": 5
   }
  },
  "sent": [
   {
    "id": "2136866974055428253",
-   "summary": "@HyperliquidNews: 🆕 NEW HIP-3 TICKER\n\nThe $KRAK ticker has been purchased for 602.98 HYPE ($42,134) by @entropyIO https://t.co/C4XW954R9E",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $KRAK ticker has been purchased for 602.98 HYPE ($42,134) by @entropyIO https://t.co/C4XW954R9E",
    "ts": 1798304276.646347
   },
   {
@@ -1197,62 +1197,62 @@
   },
   {
    "id": "2137195069551571251",
-   "summary": "@HyperliquidNews: 🚨 MORE THAN 230,000 PEOPLE HAVE TRADED ON HYPERLIQUID THROUGH @phantom, WITHOUT THE US.\n\nPhantom has now opened its waitlist for perps in the US. Regulators still have to approve the launch.\n\nhttps://t.co/Mr0J1YSjbG https://t.co/gtDrONZQ0G",
+   "summary": "@HyperliquidNews: \ud83d\udea8 MORE THAN 230,000 PEOPLE HAVE TRADED ON HYPERLIQUID THROUGH @phantom, WITHOUT THE US.\n\nPhantom has now opened its waitlist for perps in the US. Regulators still have to approve the launch.\n\nhttps://t.co/Mr0J1YSjbG https://t.co/gtDrONZQ0G",
    "ts": 1798382151.9127905
   },
   {
    "id": "2137199396664303983",
-   "summary": "@HyperliquidNews: 🚨 HIP-3 volume has already beaten the best quarter ever.\n\n$271.6B in Q4 2026 so far, against $262.0B in Q3 2026. https://t.co/Lpj2qsdw7Y",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 volume has already beaten the best quarter ever.\n\n$271.6B in Q4 2026 so far, against $262.0B in Q3 2026. https://t.co/Lpj2qsdw7Y",
    "ts": 1798383409.9489326
   },
   {
    "id": "2137207663020703904",
-   "summary": "@HyperliquidNews: 🚨 HYPERLIQUID PRIORITY FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 4 DAYS LEFT.\n\n$17.5M in Q4 2026 so far, up 82% from the previous record in Q3 2026.\n\nAll of it is burned in $HYPE. https://t.co/8tjXHHGPYg",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID PRIORITY FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 4 DAYS LEFT.\n\n$17.5M in Q4 2026 so far, up 82% from the previous record in Q3 2026.\n\nAll of it is burned in $HYPE. https://t.co/8tjXHHGPYg",
    "ts": 1798385469.5785122
   },
   {
    "id": "2137245254377967643",
-   "summary": "@HyperliquidNews: 🚨 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
+   "summary": "@HyperliquidNews: \ud83d\udea8 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
    "ts": 1798394221.0845602
   },
   {
    "id": "2137252980365643840",
-   "summary": "@HyperliquidNews: 🚨 Builder fees on Hyperliquid have already beaten the best quarter ever.\n\n$43.5M in Q4 2026 so far, against $25.0M in Q3 2026. https://t.co/HyWJvRIkvP",
+   "summary": "@HyperliquidNews: \ud83d\udea8 Builder fees on Hyperliquid have already beaten the best quarter ever.\n\n$43.5M in Q4 2026 so far, against $25.0M in Q3 2026. https://t.co/HyWJvRIkvP",
    "ts": 1798396069.7711055
   },
   {
    "id": "2137373766652989576",
-   "summary": "@HyperliquidNews: 🆕 New HIP-3 ticker\n\nThe $UVXY ticker has been purchased for 559.97 HYPE ($38,621) by @entropyIO https://t.co/mjtrmknLMl",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $UVXY ticker has been purchased for 559.97 HYPE ($38,621) by @entropyIO https://t.co/mjtrmknLMl",
    "ts": 1798424731.9950762
   },
   {
    "id": "2137378557856768495",
-   "summary": "@HyperliquidNews: 🆕 NEW HIP-3 TICKER\n\nThe $PERP ticker has been purchased for 559.97 HYPE ($38,722) by @tradexyz https://t.co/UFg7pyStPo",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $PERP ticker has been purchased for 559.97 HYPE ($38,722) by @tradexyz https://t.co/UFg7pyStPo",
    "ts": 1798425967.2835763
   },
   {
    "id": "2137379657280315453",
-   "summary": "@HyperliquidNews: 🆕 New HIP-3 ticker\n\nThe $COGNITION ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/tLhOjLeBFN",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $COGNITION ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/tLhOjLeBFN",
    "ts": 1798426608.334659
   },
   {
    "id": "2137379668672061891",
-   "summary": "@HyperliquidNews: 🆕 NEW HIP-3 TICKER\n\nThe $REVOLUT ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/r4MCevtxEn",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $REVOLUT ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/r4MCevtxEn",
    "ts": 1798426621.7396247
   },
   {
    "id": "2137379676603425262",
-   "summary": "@HyperliquidNews: 🆕 New HIP-3 ticker\n\nThe $SSI ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/wWZOZVYVPk",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $SSI ticker has been purchased for 559.97 HYPE ($38,639) by @tradexyz https://t.co/wWZOZVYVPk",
    "ts": 1798426636.2624786
   },
   {
    "id": "2137379907671912475",
-   "summary": "@HyperliquidNews: 🆕 New HIP-3 ticker\n\nThe $CRUSOE ticker has been purchased for 559.97 HYPE ($38,619) by @tradexyz https://t.co/4JhIl6KD7U",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $CRUSOE ticker has been purchased for 559.97 HYPE ($38,619) by @tradexyz https://t.co/4JhIl6KD7U",
    "ts": 1798426656.2379177
   },
   {
    "id": "2137526298906116130",
-   "summary": "@WuBlockchain: BitMart Liquidators Report Unauthorized Asset Transfers as Founder Withholds Wallet Keys  \n\nBitMart’s court-appointed provisional liquidators reported substantial unauthorized transfers from exchange-linked wallets after taking control of its parent company on December 8. They said fo",
+   "summary": "@WuBlockchain: BitMart Liquidators Report Unauthorized Asset Transfers as Founder Withholds Wallet Keys  \n\nBitMart\u2019s court-appointed provisional liquidators reported substantial unauthorized transfers from exchange-linked wallets after taking control of its parent company on December 8. They said fo",
    "ts": 1798461282.9865983
   },
   {
@@ -1262,7 +1262,7 @@
   },
   {
    "id": "2137615153872900192",
-   "summary": "@HyperliquidNews: 🚨 HIP-3 FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 3 DAYS LEFT.\n\n$29.7M in Q4 2026 so far, up 14% from the previous record in Q3 2026.\n\nAbout half of it goes to the Assistance Fund, which buys $HYPE. https://t.co/4ZEMdx4azp",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 3 DAYS LEFT.\n\n$29.7M in Q4 2026 so far, up 14% from the previous record in Q3 2026.\n\nAbout half of it goes to the Assistance Fund, which buys $HYPE. https://t.co/4ZEMdx4azp",
    "ts": 1798482496.4052346
   },
   {
