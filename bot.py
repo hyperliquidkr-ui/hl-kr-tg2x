@@ -829,24 +829,18 @@ DEX_LABEL = {"xyz": "trade[XYZ]"}
 
 
 def send_cards(tickers):
-    """거래 지원이 시작된 티커마다 trade[TICKER] 카드를 만들어 DM으로 보낸다 (10장씩 묶음)."""
+    """거래 지원이 시작된 티커들을 trade[TICKER] 카드 한 장에 모아 DM으로 보낸다 (12개씩)."""
     try:
         import card
     except Exception as e:
         print(f"  ! 카드 모듈 오류: {e}")
         return
-    for i in range(0, len(tickers), 10):
-        chunk = tickers[i:i + 10]
+    for i in range(0, len(tickers), 12):
+        chunk = tickers[i:i + 12]
         try:
-            files = {f"c{j}": (f"{t}.png", card.ticker_card(t), "image/png") for j, t in enumerate(chunk)}
-            if len(chunk) == 1:
-                r = requests.post(f"{TG_API}/sendPhoto", data={"chat_id": TG_ADMIN_ID},
-                                  files={"photo": files["c0"]}, timeout=(6, 60))
-            else:
-                media = [{"type": "photo", "media": f"attach://c{j}"} for j in range(len(chunk))]
-                r = requests.post(f"{TG_API}/sendMediaGroup",
-                                  data={"chat_id": TG_ADMIN_ID, "media": json.dumps(media)},
-                                  files=files, timeout=(6, 60))
+            png = card.tickers_card(chunk)
+            r = requests.post(f"{TG_API}/sendPhoto", data={"chat_id": TG_ADMIN_ID},
+                              files={"photo": ("tickers.png", png, "image/png")}, timeout=(6, 60))
             if not r.json().get("ok"):
                 raise RuntimeError(r.json().get("description"))
         except Exception as e:
@@ -894,7 +888,7 @@ def watch_dexs(state):
                 tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, disable_web_page_preview=True,
                          text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(parts))
                 if dex == "xyz" and live_ticks:
-                    send_cards(live_ticks[:20])
+                    send_cards(live_ticks[:24])
         if now != old:
             state[key] = now
             changed = True
