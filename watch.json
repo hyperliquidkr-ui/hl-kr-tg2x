@@ -476,9 +476,9 @@
   "12-28 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-29T00:10:03Z",
-  "offset": null,
-  "updates_seen": 0,
+  "at": "2026-12-29T00:20:04Z",
+  "offset": 638468166,
+  "updates_seen": 2,
   "since": "2026-12-28T23:29:25Z"
  },
  "unitxyz:uid": "1863957527529955328",
