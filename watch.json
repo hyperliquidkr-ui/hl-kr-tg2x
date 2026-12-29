@@ -10,7 +10,7 @@
  "HyperliquidX:uid": "1527020295059648513",
  "HyperliquidX": "2128757622732197970",
  "tg:hyperliquid_api:warned": true,
- "tg:hyperliquid_announcements": 612,
+ "tg:hyperliquid_announcements": 613,
  "testnet:perps": [
   "0G",
   "2Z",
@@ -477,10 +477,10 @@
   "12-29 01:10 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-29T07:37:50Z",
+  "at": "2026-12-29T07:42:44Z",
   "offset": null,
   "updates_seen": 0,
-  "since": "2026-12-29T06:47:09Z"
+  "since": "2026-12-29T07:42:29Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
@@ -1294,7 +1294,11 @@
    "id": "2137778231834997200",
    "summary": "@HyperliquidNews: $THINK is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/E6QKMfZqWz",
    "ts": 1798521203.5713358
+  },
+  {
+   "id": "tg:hyperliquid_announcements:613",
+   "summary": "@hyperliquid_announcements \uacf5\uc2dd \uacf5\uc9c0: Weekly Update\n\nTech\n+ See the API announcements channel for information on SLH-DSA-SHA2-128s signatures live on HyperCore testnet for user and builder feedback\n\nTrading\n+ APEX perp was delisted\n\nNew Teams / Launches on Hyperliquid\n+ Hyperdash launched a trading API ",
+   "ts": 1798530152.2580998
   }
- ],
- "tg:hyperliquid_announcements:warned": true
+ ]
 }
