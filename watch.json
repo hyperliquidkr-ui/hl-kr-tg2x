@@ -477,7 +477,7 @@
   "12-29 01:10 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-29T08:23:20Z",
+  "at": "2026-12-29T08:33:44Z",
   "offset": 638468183,
   "updates_seen": 3,
   "since": "2026-12-29T07:42:29Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2137805237306163364",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137778231834997200",
+ "HyperliquidNews": "2137828669045227916",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1299,6 +1299,11 @@
    "id": "tg:hyperliquid_announcements:613",
    "summary": "@hyperliquid_announcements \uacf5\uc2dd \uacf5\uc9c0: Weekly Update\n\nTech\n+ See the API announcements channel for information on SLH-DSA-SHA2-128s signatures live on HyperCore testnet for user and builder feedback\n\nTrading\n+ APEX perp was delisted\n\nNew Teams / Launches on Hyperliquid\n+ Hyperdash launched a trading API ",
    "ts": 1798530152.2580998
+  },
+  {
+   "id": "2137828669045227916",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $DEEPSEEK ticker has been purchased for 569.98 HYPE ($39,042) by @entropyIO https://t.co/lGxR6R1pR1",
+   "ts": 1798533212.1821048
   }
  ]
 }
