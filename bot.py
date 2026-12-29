@@ -844,23 +844,27 @@ def watch_dexs(state):
         old = state.get(key)
         if old is not None:  # 처음에는 기준점만 잡는다
             label = DEX_LABEL.get(dex, dex)
-            lines = []
+            bought, live, gone = [], [], []  # 티커 구매 / 거래 지원 시작 / 상장폐지
             for name, a in now.items():
                 tick = name.split(":", 1)[-1]
                 link = f"https://app.hyperliquid.xyz/trade/{name}"
-                if name not in old:
-                    if a["off"]:
-                        lines.append(f"🎟 새 티커 등록: ${tick} (아직 거래 전)")
-                    else:
-                        lines.append(f"🆕 새 마켓 상장: ${tick} (최대 {a['lev']}배)\n{link}")
-                elif old[name]["off"] and not a["off"]:
-                    lines.append(f"🆕 거래 시작: ${tick} (최대 {a['lev']}배)\n{link}")
-                elif not old[name]["off"] and a["off"]:
-                    lines.append(f"⛔ 상장폐지: ${tick}")
-            if lines:
-                print(f"[{dex}] {len(lines)}건")
+                if name not in old and a["off"]:
+                    bought.append(f"+ ${tick}")
+                elif (name not in old or old[name]["off"]) and not a["off"]:
+                    live.append(f"+ ${tick} (최대 {a['lev']}배)\n{link}")
+                elif name in old and not old[name]["off"] and a["off"]:
+                    gone.append(f"+ ${tick}")
+            parts = []
+            if bought:
+                parts.append("🎟 티커 구매 (아직 거래 전)\n" + "\n".join(bought[:20]))
+            if live:
+                parts.append("🟢 거래 지원 시작\n" + "\n\n".join(live[:20]))
+            if gone:
+                parts.append("⛔ 상장폐지\n" + "\n".join(gone[:20]))
+            if parts:
+                print(f"[{dex}] 티커 {len(bought)} / 거래 {len(live)} / 폐지 {len(gone)}")
                 tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, disable_web_page_preview=True,
-                         text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(lines[:20]))
+                         text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(parts))
         if now != old:
             state[key] = now
             changed = True
