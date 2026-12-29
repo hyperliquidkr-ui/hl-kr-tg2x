@@ -460,7 +460,10 @@ def compose(draft, footer, quote=True):
     ftext, fents = footer
     shift = u16(head)
     ents = title_entity(draft) + (body_quote_entity(draft) if quote else [])
-    return head + ftext, ents + [dict(e, offset=e["offset"] + shift) for e in fents]
+    # 푸터는 통째로 굵게 (고정한 푸터의 링크 등 서식은 그대로 유지)
+    fents = [e for e in fents if not (e["type"] == "bold" and e["offset"] == 0 and e["length"] >= u16(ftext))]
+    bold = [{"type": "bold", "offset": shift, "length": u16(ftext)}] if ftext else []
+    return head + ftext, ents + bold + [dict(e, offset=e["offset"] + shift) for e in fents]
 
 
 def send_media(p, caption=None):
