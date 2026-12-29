@@ -477,17 +477,17 @@
   "12-29 01:10 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-29T05:01:38Z",
-  "offset": null,
-  "updates_seen": 0,
+  "at": "2026-12-29T05:13:32Z",
+  "offset": 638468176,
+  "updates_seen": 2,
   "since": "2026-12-29T05:01:34Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
- "WuBlockchain": "2137760526818062723",
+ "WuBlockchain": "2137777478752162058",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2137714035512525090",
+ "HyperliquidNews": "2137778231834997200",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1150,27 +1150,27 @@
    "lev": 5
   },
   "xyz:PERP": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:COGNITION": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:THINK": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:SSI": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:REVOLUT": {
-   "off": true,
+   "off": false,
    "lev": 5
   },
   "xyz:CRUSOE": {
-   "off": true,
+   "off": false,
    "lev": 5
   }
  },
@@ -1264,6 +1264,36 @@
    "id": "2137615153872900192",
    "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 3 DAYS LEFT.\n\n$29.7M in Q4 2026 so far, up 14% from the previous record in Q3 2026.\n\nAbout half of it goes to the Assistance Fund, which buys $HYPE. https://t.co/4ZEMdx4azp",
    "ts": 1798482496.4052346
+  },
+  {
+   "id": "2137778207831060712",
+   "summary": "@HyperliquidNews: $REVOLUT is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/qihcffzvuC",
+   "ts": 1798521144.5074563
+  },
+  {
+   "id": "2137778212541202446",
+   "summary": "@HyperliquidNews: $COGNITION is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/xprw6ktBgq",
+   "ts": 1798521154.851053
+  },
+  {
+   "id": "2137778216861327362",
+   "summary": "@HyperliquidNews: $CRUSOE is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/l1jfHwzOj2",
+   "ts": 1798521167.8357818
+  },
+  {
+   "id": "2137778221403742317",
+   "summary": "@HyperliquidNews: $PERP is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/q18SGVzYQ9",
+   "ts": 1798521177.8910968
+  },
+  {
+   "id": "2137778226990600692",
+   "summary": "@HyperliquidNews: $SSI is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/lc15w0Qk7X",
+   "ts": 1798521192.925457
+  },
+  {
+   "id": "2137778231834997200",
+   "summary": "@HyperliquidNews: $THINK is now available on Hyperliquid with 5x leverage with @tradexyz as the deployer. https://t.co/E6QKMfZqWz",
+   "ts": 1798521203.5713358
   }
  ],
  "tg:hyperliquid_announcements:warned": true
