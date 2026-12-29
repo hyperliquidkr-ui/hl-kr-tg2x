@@ -876,18 +876,14 @@ def watch_dexs(state):
                     live_ticks.append(tick)
                 elif name in old and not old[name]["off"] and a["off"]:
                     gone.append(f"+ ${tick}")
-            parts = []
-            if bought:
-                parts.append("🎟 티커 구매 (아직 거래 전)\n" + "\n".join(bought[:20]))
-            if live:
-                parts.append("🟢 거래 지원 시작\n" + "\n\n".join(live[:20]))
-            if gone:
-                parts.append("⛔ 상장폐지\n" + "\n".join(gone[:20]))
-            if parts:
-                print(f"[{dex}] 티커 {len(bought)} / 거래 {len(live)} / 폐지 {len(gone)}")
+            # 종류별로 따로 보낸다. 거래 개시만 티커 카드 이미지를 붙인다.
+            for kind, items, sep in (("티커 구매", bought, "\n"), ("거래 개시", live, "\n\n"), ("상장폐지", gone, "\n")):
+                if not items:
+                    continue
+                print(f"[{dex}] {kind} {len(items)}건")
                 tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, disable_web_page_preview=True,
-                         text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(parts))
-                if dex == "xyz" and live_ticks:
+                         text=f"{label} 마켓 변화 - {kind}\n\n" + sep.join(items[:20]))
+                if kind == "거래 개시" and dex == "xyz":
                     send_cards(live_ticks[:24])
         if now != old:
             state[key] = now

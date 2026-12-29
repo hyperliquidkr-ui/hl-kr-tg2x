@@ -47,38 +47,38 @@ def ticker_card(ticker):
 
 
 def tickers_card(tickers):
-    """여러 티커를 한 장에 넣는다. 6개까지 한 줄씩, 7~12개는 두 칸으로. PNG 바이트."""
+    """여러 티커를 한 장에: 왼쪽에 큰 'trade' 한 번, 오른쪽에 [TICKER]를 세로로 (6개 넘으면 두 칸). PNG 바이트."""
     if len(tickers) == 1:
         return ticker_card(tickers[0])
     tickers = tickers[:12]
     cols = 1 if len(tickers) <= 6 else 2
     rows = -(-len(tickers) // cols)
-    col_w = (W - 160) / cols - (40 if cols > 1 else 0)
-    row_h = (H - 120) / rows
+    big = _font(int(SIZE * 1.45))
+    wl = big.getlength("trade")
+    margin, gap_lr, col_gap = 90, 36, 50
+    avail_w = W - 2 * margin - wl - gap_lr - col_gap * (cols - 1)
+    row_h = (H - 140) / rows
     size = min(SIZE, int(row_h * 0.62))
     while True:
         f = _font(size)
-        widest = max(f.getlength("trade") + f.getlength(f"[{t}]") for t in tickers)
-        if widest <= col_w or size <= 24:
+        col_ws = [max(f.getlength(f"[{t}]") for t in tickers[c * rows:(c + 1) * rows]) for c in range(cols)]
+        if sum(col_ws) <= avail_w or size <= 24:
             break
         size -= 2
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
+    # 전체 묶음(trade + 티커 목록)을 가로 가운데에
+    total = wl + gap_lr + sum(col_ws) + col_gap * (cols - 1)
+    x0 = (W - total) / 2
+    bt, bb = big.getbbox("H")[1], big.getbbox("H")[3]
+    d.text((x0, H / 2 - (bt + bb) / 2), "trade", font=big, fill=WHITE)
     top, bottom = f.getbbox("H")[1], f.getbbox("H")[3]
-    cap = bottom - top
-    gap = min(row_h, cap * 1.9)
-    y0 = H / 2 - gap * (rows - 1) / 2 - (top + bottom) / 2 + 4
-    # 칸마다 "trade"를 세로로 맞추고, 전체 묶음을 화면 가운데에 둔다
-    wl = f.getlength("trade")
-    col_ws = [max(wl + f.getlength(f"[{t}]") for t in tickers[c * rows:(c + 1) * rows]) for c in range(cols)]
-    spacing = 70
-    x0 = (W - (sum(col_ws) + spacing * (cols - 1))) / 2
+    gap = min(row_h, (bottom - top) * 1.9)
+    y0 = H / 2 - gap * (rows - 1) / 2 - (top + bottom) / 2
     for i, t in enumerate(tickers):
         c, r = divmod(i, rows)
-        x = x0 + sum(col_ws[:c]) + spacing * c
-        y = y0 + r * gap
-        d.text((x, y), "trade", font=f, fill=WHITE)
-        d.text((x + wl, y), f"[{t}]", font=f, fill=YELLOW)
+        x = x0 + wl + gap_lr + sum(col_ws[:c]) + col_gap * c
+        d.text((x, y0 + r * gap), f"[{t}]", font=f, fill=YELLOW)
     buf = io.BytesIO()
     im.save(buf, "PNG")
     return buf.getvalue()
