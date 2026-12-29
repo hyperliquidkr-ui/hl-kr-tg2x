@@ -828,6 +828,32 @@ WATCH_DEXS = [d.strip() for d in os.environ.get("WATCH_DEXS", "").split(",") if 
 DEX_LABEL = {"xyz": "trade[XYZ]"}
 
 
+def send_cards(tickers):
+    """거래 지원이 시작된 티커마다 trade[TICKER] 카드를 만들어 DM으로 보낸다 (10장씩 묶음)."""
+    try:
+        import card
+    except Exception as e:
+        print(f"  ! 카드 모듈 오류: {e}")
+        return
+    for i in range(0, len(tickers), 10):
+        chunk = tickers[i:i + 10]
+        try:
+            files = {f"c{j}": (f"{t}.png", card.ticker_card(t), "image/png") for j, t in enumerate(chunk)}
+            if len(chunk) == 1:
+                r = requests.post(f"{TG_API}/sendPhoto", data={"chat_id": TG_ADMIN_ID},
+                                  files={"photo": files["c0"]}, timeout=(6, 60))
+            else:
+                media = [{"type": "photo", "media": f"attach://c{j}"} for j in range(len(chunk))]
+                r = requests.post(f"{TG_API}/sendMediaGroup",
+                                  data={"chat_id": TG_ADMIN_ID, "media": json.dumps(media)},
+                                  files=files, timeout=(6, 60))
+            if not r.json().get("ok"):
+                raise RuntimeError(r.json().get("description"))
+        except Exception as e:
+            print(f"  ! 티커 카드 전송 실패: {e}")
+            note_error("sendCards", e)
+
+
 def watch_dexs(state):
     """새 티커·상장·상장폐지가 있으면 DM으로 알리고, 상태가 바뀌었는지 돌려준다."""
     changed = False
@@ -845,6 +871,7 @@ def watch_dexs(state):
         if old is not None:  # 처음에는 기준점만 잡는다
             label = DEX_LABEL.get(dex, dex)
             bought, live, gone = [], [], []  # 티커 구매 / 거래 지원 시작 / 상장폐지
+            live_ticks = []
             for name, a in now.items():
                 tick = name.split(":", 1)[-1]
                 link = f"https://app.hyperliquid.xyz/trade/{name}"
@@ -852,6 +879,7 @@ def watch_dexs(state):
                     bought.append(f"+ ${tick}")
                 elif (name not in old or old[name]["off"]) and not a["off"]:
                     live.append(f"+ ${tick} (최대 {a['lev']}배)\n{link}")
+                    live_ticks.append(tick)
                 elif name in old and not old[name]["off"] and a["off"]:
                     gone.append(f"+ ${tick}")
             parts = []
@@ -865,6 +893,8 @@ def watch_dexs(state):
                 print(f"[{dex}] 티커 {len(bought)} / 거래 {len(live)} / 폐지 {len(gone)}")
                 tg_quiet("sendMessage", chat_id=TG_ADMIN_ID, disable_web_page_preview=True,
                          text=f"📈 {label} 마켓 변화\n\n" + "\n\n".join(parts))
+                if dex == "xyz" and live_ticks:
+                    send_cards(live_ticks[:20])
         if now != old:
             state[key] = now
             changed = True
