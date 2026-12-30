@@ -477,7 +477,7 @@
   "12-30 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-30T16:02:01Z",
+  "at": "2026-12-30T16:12:25Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-30T16:01:57Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2138267992966475797",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138291823705555416",
+ "HyperliquidNews": "2138306053481607576",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1172,24 +1172,13 @@
   "xyz:CRUSOE": {
    "off": false,
    "lev": 5
+  },
+  "xyz:ETCHED": {
+   "off": true,
+   "lev": 5
   }
  },
  "sent": [
-  {
-   "id": "2137195069551571251",
-   "summary": "@HyperliquidNews: \ud83d\udea8 MORE THAN 230,000 PEOPLE HAVE TRADED ON HYPERLIQUID THROUGH @phantom, WITHOUT THE US.\n\nPhantom has now opened its waitlist for perps in the US. Regulators still have to approve the launch.\n\nhttps://t.co/Mr0J1YSjbG https://t.co/gtDrONZQ0G",
-   "ts": 1798382151.9127905
-  },
-  {
-   "id": "2137199396664303983",
-   "summary": "@HyperliquidNews: \ud83d\udea8 HIP-3 volume has already beaten the best quarter ever.\n\n$271.6B in Q4 2026 so far, against $262.0B in Q3 2026. https://t.co/Lpj2qsdw7Y",
-   "ts": 1798383409.9489326
-  },
-  {
-   "id": "2137207663020703904",
-   "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID PRIORITY FEES HAVE ALREADY SET A NEW QUARTERLY RECORD, WITH 4 DAYS LEFT.\n\n$17.5M in Q4 2026 so far, up 82% from the previous record in Q3 2026.\n\nAll of it is burned in $HYPE. https://t.co/8tjXHHGPYg",
-   "ts": 1798385469.5785122
-  },
   {
    "id": "2137245254377967643",
    "summary": "@HyperliquidNews: \ud83d\udea8 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
@@ -1299,6 +1288,11 @@
    "id": "2138029384183275745",
    "summary": "@HyperliquidNews: \ud83d\udea8 THE CFTC WILL APPEAL THE RULING THAT BLOCKED STOCK PERPS IN THE US.\n\nChairman Michael Selig says the judge misunderstood how perps work. https://t.co/OD2vh8shUy",
    "ts": 1798581248.9980273
+  },
+  {
+   "id": "2138306053481607576",
+   "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $ETCHED ticker has been purchased for 559.40 HYPE ($36,513) by @tradexyz https://t.co/2jKgAXrCsP",
+   "ts": 1798647134.027966
   }
  ]
 }
