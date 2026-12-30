@@ -477,7 +477,7 @@
   "12-30 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-30T21:09:06Z",
+  "at": "2026-12-30T21:19:27Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-30T20:38:36Z"
@@ -485,9 +485,9 @@
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
  "WuBlockchain:uid": "111533746",
- "WuBlockchain": "2138310190181261700",
+ "WuBlockchain": "2138384197937156533",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138379914172572074",
+ "HyperliquidNews": "2138383289912017091",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1180,16 +1180,6 @@
  },
  "sent": [
   {
-   "id": "2137245254377967643",
-   "summary": "@HyperliquidNews: \ud83d\udea8 $XYZ100 OPEN INTEREST ON HYPERLIQUID IS AT AN ALL-TIME HIGH: $736M, UP 103% IN 30 DAYS. https://t.co/V9w6XDxZre",
-   "ts": 1798394221.0845602
-  },
-  {
-   "id": "2137252980365643840",
-   "summary": "@HyperliquidNews: \ud83d\udea8 Builder fees on Hyperliquid have already beaten the best quarter ever.\n\n$43.5M in Q4 2026 so far, against $25.0M in Q3 2026. https://t.co/HyWJvRIkvP",
-   "ts": 1798396069.7711055
-  },
-  {
    "id": "2137373766652989576",
    "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $UVXY ticker has been purchased for 559.97 HYPE ($38,621) by @entropyIO https://t.co/mjtrmknLMl",
    "ts": 1798424731.9950762
@@ -1293,6 +1283,11 @@
    "id": "2138306053481607576",
    "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $ETCHED ticker has been purchased for 559.40 HYPE ($36,513) by @tradexyz https://t.co/2jKgAXrCsP",
    "ts": 1798647134.027966
+  },
+  {
+   "id": "2138383289912017091",
+   "summary": "@HyperliquidNews: \ud83d\udea8 PRESIDENT TRUMP HAS JUST SIGNED A BAN ON PREDICTION MARKET BETS ON WAR, TERRORISM AND DEATHS.\n\nThe law applies to CFTC-registered platforms like @Kalshi and @Polymarket, and covers assassinations.\n\nYou can trade $KALSHI and POLY on Hyperliquid.",
+   "ts": 1798665558.86011
   }
  ]
 }
