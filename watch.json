@@ -477,7 +477,7 @@
   "12-31 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2026-12-31T23:09:34Z",
+  "at": "2026-12-31T23:19:58Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2026-12-31T22:28:53Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2138696704987955342",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138764443676766671",
+ "HyperliquidNews": "2138775409655238817",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1176,6 +1176,10 @@
   "xyz:ETCHED": {
    "off": true,
    "lev": 5
+  },
+  "xyz:US10Y": {
+   "off": true,
+   "lev": 25
   }
  },
  "sent": [
@@ -1248,6 +1252,11 @@
    "id": "2138746041914503194",
    "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID STRATEGIES IS ISSUING 3,000,000 NEW $PURR SHARES TO END ITS DEAL WITH ITS ADVISOR.\n\nThat deal gave the advisor free shares each time the company raised money by selling stock: 5% extra in shares, plus warrants for 15%. https://t.co/fp45SAOS8v",
    "ts": 1798751960.2033114
+  },
+  {
+   "id": "2138775409655238817",
+   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $US10Y ticker has been purchased for 555.80 HYPE ($38,831) by @tradexyz https://t.co/jR7TV3A0gr",
+   "ts": 1798759187.274904
   }
  ]
 }
