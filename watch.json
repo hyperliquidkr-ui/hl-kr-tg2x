@@ -6,7 +6,7 @@
  "HyperliquidPC:uid": "2017426849677062144",
  "HyperliquidPC": "2132461697872884051",
  "_stevenhl:uid": "780884633252683780",
- "_stevenhl": "2132482444884594876",
+ "_stevenhl": "2139053725746614728",
  "HyperliquidX:uid": "1527020295059648513",
  "HyperliquidX": "2138862718635647271",
  "tg:hyperliquid_api:warned": true,
@@ -477,7 +477,7 @@
   "01-01 02:13 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T17:35:17Z",
+  "at": "2027-01-01T17:45:45Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T16:54:30Z"
@@ -1242,6 +1242,11 @@
    "id": "2138967126631239815",
    "summary": "@HyperliquidNews: \ud83d\udea8 @LIQUIDTRADING HAS JUST HAD ITS BEST MONTH OF REVENUE EVER ON HYPERLIQUID.\n\n$539K IN BUILDER FEES (DECEMBER 2026). https://t.co/sUlzfnXoS9",
    "ts": 1798805017.8380666
+  },
+  {
+   "id": "2139053725746614728",
+   "summary": "@_stevenhl: Happy New Year and happy HYPE/BTC ATHs for those that celebrate!\n\n2026 was the year Hyperliquid finally crossed the chasm into the mainstream with institutional interest.\n\n2027 will be an even greater step forward with the beginning of US participation. Job's not finished. https://t.co/6",
+   "ts": 1798825530.1729052
   }
  ]
 }
