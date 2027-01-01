@@ -477,10 +477,10 @@
   "01-01 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T02:06:08Z",
-  "offset": 638468257,
-  "updates_seen": 15,
-  "since": "2027-01-01T01:14:45Z"
+  "at": "2027-01-01T02:10:06Z",
+  "offset": null,
+  "updates_seen": 0,
+  "since": "2027-01-01T02:10:01Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
