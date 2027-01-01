@@ -8,7 +8,7 @@
  "_stevenhl:uid": "780884633252683780",
  "_stevenhl": "2132482444884594876",
  "HyperliquidX:uid": "1527020295059648513",
- "HyperliquidX": "2128757622732197970",
+ "HyperliquidX": "2138862718635647271",
  "tg:hyperliquid_api:warned": true,
  "tg:hyperliquid_announcements": 613,
  "testnet:perps": [
@@ -477,7 +477,7 @@
   "01-01 02:13 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T04:55:59Z",
+  "at": "2027-01-01T05:06:28Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T04:55:54Z"
@@ -1267,6 +1267,11 @@
    "id": "2138804380451139808",
    "summary": "@HyperliquidNews: \ud83d\udea8 BORSA HAS JUST HAD ITS BEST MONTH EVER ON HYPERLIQUID.\n\n$7.8B traded through Borsa in December, above the previous record of $2.7B in November 2026. https://t.co/7wrLwYQLfo",
    "ts": 1798765837.764249
+  },
+  {
+   "id": "2138862718635647271",
+   "summary": "@HyperliquidX: A year ago, nearly everything traded on Hyperliquid was crypto. Now, oil, metals, indices, and other real world assets trade onchain 24/7. Builders, exchanges, and institutions use Hyperliquid as their infrastructure layer.\n\nThis year\u2019s art piece builds upon last year\u2019s: see if you ca",
+   "ts": 1798779969.2684598
   }
  ]
 }
