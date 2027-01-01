@@ -6,7 +6,7 @@
  "HyperliquidPC:uid": "2017426849677062144",
  "HyperliquidPC": "2132461697872884051",
  "_stevenhl:uid": "780884633252683780",
- "_stevenhl": "2139053725746614728",
+ "_stevenhl": "2139142488917184653",
  "HyperliquidX:uid": "1527020295059648513",
  "HyperliquidX": "2138862718635647271",
  "tg:hyperliquid_api:warned": true,
@@ -477,7 +477,7 @@
   "01-01 02:13 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T23:21:49Z",
+  "at": "2027-01-01T23:32:01Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T23:21:45Z"
