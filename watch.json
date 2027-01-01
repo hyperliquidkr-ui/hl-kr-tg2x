@@ -477,7 +477,7 @@
   "12-31 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T00:39:54Z",
+  "at": "2027-01-01T00:50:15Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T00:19:27Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2138696704987955342",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138794227261727017",
+ "HyperliquidNews": "2138799367725158661",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1257,6 +1257,11 @@
    "id": "2138775409655238817",
    "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $US10Y ticker has been purchased for 555.80 HYPE ($38,831) by @tradexyz https://t.co/jR7TV3A0gr",
    "ts": 1798759187.274904
+  },
+  {
+   "id": "2138799367725158661",
+   "summary": "@HyperliquidNews: \ud83d\udea8 FOMO HAS JUST HAD ITS BEST MONTH EVER ON HYPERLIQUID.\n\n$7.2B traded through fomo in December, above the previous record of $6.1B in November 2026. https://t.co/TT2SmM5GES",
+   "ts": 1798764605.553857
   }
  ]
 }
