@@ -477,7 +477,7 @@
   "01-01 02:13 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T10:27:36Z",
+  "at": "2027-01-01T10:38:02Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T10:27:32Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2138941363349827617",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138942526790754635",
+ "HyperliquidNews": "2138947618633822698",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1237,6 +1237,11 @@
    "id": "2138942526790754635",
    "summary": "@HyperliquidNews: \ud83d\udea8 THE CFTC HAS NOW FILED ITS APPEAL AGAINST THE FREEZE ON US STOCK PERPS.\n\nThe filing does not pause the January 5 deadline to comply with the court order.\n\nStock perps are still open on Hyperliquid, outside the US. https://t.co/yjSfYrQ8Bs",
    "ts": 1798799001.206272
+  },
+  {
+   "id": "2138947618633822698",
+   "summary": "@HyperliquidNews: \ud83d\udea8 @KINETIQ_XYZ IS UNSTAKING 413,758 $HYPE ($29.0M).\n\nThis HYPE comes from kmHYPE, the token that backed its HIP-3 exchange. All the markets of that exchange are now closed.\n\nThe tokens unlock on Jan 8. kHYPE, its main staking token, is separate. https://t.co/o3UnWJuSad",
+   "ts": 1798799871.8591874
   }
  ]
 }
