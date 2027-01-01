@@ -477,7 +477,7 @@
   "01-01 02:13 getUpdates: Telegram getUpdates \uc2e4\ud328: Bad Gateway"
  ],
  "heartbeat": {
-  "at": "2027-01-01T11:53:23Z",
+  "at": "2027-01-01T12:03:50Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-01T11:22:48Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2138964188315979781",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2138955093881806949",
+ "HyperliquidNews": "2138967126631239815",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1184,11 +1184,6 @@
  },
  "sent": [
   {
-   "id": "2137876419430490337",
-   "summary": "@HyperliquidNews: \ud83c\udd95 New HIP-3 ticker\n\nThe $BYTEDANCE ticker has been purchased for 569.98 HYPE ($38,522) by @entropyIO https://t.co/iQym8Ra6ru",
-   "ts": 1798544688.8135867
-  },
-  {
    "id": "2137996637586829699",
    "summary": "@HyperliquidNews: \ud83d\udea8 A US JUDGE HAS JUST BLOCKED THE APPROVAL OF STOCK PERPS ON @COINBASE, @KALSHI AND BITNOMIAL.\n\nThe ruling does not mention Hyperliquid, and its stock perps are still open outside the US.\n\n$HYPE is down 6.3% in the last 24 hours.",
    "ts": 1798573379.38393
@@ -1242,6 +1237,11 @@
    "id": "2138947618633822698",
    "summary": "@HyperliquidNews: \ud83d\udea8 @KINETIQ_XYZ IS UNSTAKING 413,758 $HYPE ($29.0M).\n\nThis HYPE comes from kmHYPE, the token that backed its HIP-3 exchange. All the markets of that exchange are now closed.\n\nThe tokens unlock on Jan 8. kHYPE, its main staking token, is separate. https://t.co/o3UnWJuSad",
    "ts": 1798799871.8591874
+  },
+  {
+   "id": "2138967126631239815",
+   "summary": "@HyperliquidNews: \ud83d\udea8 @LIQUIDTRADING HAS JUST HAD ITS BEST MONTH OF REVENUE EVER ON HYPERLIQUID.\n\n$539K IN BUILDER FEES (DECEMBER 2026). https://t.co/sUlzfnXoS9",
+   "ts": 1798805017.8380666
   }
  ]
 }
