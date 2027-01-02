@@ -477,10 +477,10 @@
   "01-02 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Too Many Requests: retry after 5"
  ],
  "heartbeat": {
-  "at": "2027-01-02T16:50:07Z",
-  "offset": 638468285,
-  "updates_seen": 3,
-  "since": "2027-01-02T15:59:09Z"
+  "at": "2027-01-02T16:54:33Z",
+  "offset": null,
+  "updates_seen": 0,
+  "since": "2027-01-02T16:54:28Z"
  },
  "unitxyz:uid": "1863957527529955328",
  "unitxyz": "2133936902894239900",
