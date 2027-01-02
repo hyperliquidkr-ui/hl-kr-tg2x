@@ -477,7 +477,7 @@
   "01-02 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Too Many Requests: retry after 5"
  ],
  "heartbeat": {
-  "at": "2027-01-02T16:29:46Z",
+  "at": "2027-01-02T16:39:58Z",
   "offset": 638468285,
   "updates_seen": 3,
   "since": "2027-01-02T15:59:09Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2139333783816216839",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2139392929009373241",
+ "HyperliquidNews": "2139398942529819085",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
