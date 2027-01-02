@@ -1,0 +1,138 @@
+[
+ {
+  "id": "2138233842972463172",
+  "quoted_id": "2137517962516988100",
+  "url": "https://x.com/HyperliquidNews/status/2138233842972463172",
+  "summary": "12월 들어 HIP-3 티커 34개가 총 129만 달러어치 HYPE로 구매되어, 1월 이후 월간 최대 티커 구매 규모를 기록했습니다(trade.xyz 21개, Entropy 13개). 사상 최고치가 아닌 '1월 이후 최대'이며, 제3자 뉴스 계정(HyperliquidNews)의 집계라 원 데이터 확인이 필요합니다.",
+  "ts": 1798632092.362901,
+  "result": "sent"
+ },
+ {
+  "id": "2138252008926654615",
+  "quoted_id": "2136874698336342296",
+  "url": "https://x.com/cryptoyatko/status/2138252008926654615",
+  "summary": "Entropy(@entropyIO)가 하이퍼리퀴드 HIP-3로 Kraken 등의 프리IPO 퍼프 마켓을 새로 상장했다는 소식입니다. 최대 6배 레버리지와 USDC 담보를 지원하고 초기 거래량은 400만 달러를 넘었다고 합니다. 다만 팔로워 약 950명인 제3자 계정의 글이고 상장 종목 설명도 모호해, Entropy 원문 확인이 필요합니다.",
+  "ts": 1798653692.060234,
+  "result": "sent"
+ },
+ {
+  "id": "2138307565544980918",
+  "quoted_id": null,
+  "url": "https://x.com/getleash_app/status/2138307565544980918",
+  "summary": "Leash는 URL 하나를 Claude·Cursor 같은 MCP 앱에 붙여 넣으면 AI 에이전트가 온체인 조회, 스왑, 브리지, 퍼프 거래를 할 수 있게 해주는 도구로, 하이퍼리퀴드(HyperEVM·HyperCore)를 포함한 9개 체인을 지원한다고 소개했습니다. 서명은 사용자가 직접 하는 비수탁형이며, 팔로워 약 970명인 소규모 팀 계정의 소개글이라 새로 나온 기능인지 확인이 필요합니다.",
+  "ts": 1798653692.060234,
+  "result": "sent"
+ },
+ {
+  "id": "2138334312151892204",
+  "quoted_id": null,
+  "url": "https://x.com/RamsesExchange/status/2138334312151892204",
+  "summary": "HyperEVM DEX Ramses가 설정에 'Big Blocks Auto-Switch' 기능을 추가했습니다. 켜 두면 가스 추정치가 300만을 넘는 큰 트랜잭션을 실행 전에 자동으로 Big Blocks로 전환해 줍니다.",
+  "ts": 1798673183.388352,
+  "result": "sent"
+ },
+ {
+  "id": "2138379914172572074",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2138379914172572074",
+  "summary": "HIP-3 전체 DEX의 누적 거래량이 9,000억 달러를 넘어 현재 약 9,001.7억 달러입니다. 제3자 뉴스 계정(HyperliquidNews)의 집계라 원 데이터 확인이 필요합니다.",
+  "ts": 1798673183.388352,
+  "result": "sent"
+ },
+ {
+  "id": "2138350946337837258",
+  "quoted_id": "2138345965966721164",
+  "url": "https://x.com/HyperliquidNews/status/2138350946337837258",
+  "summary": "AQAv2에서 나온 1,370만 달러가 HyperCore에 도착했습니다. 한 번만 더 전송하면 HYPE 바이백에 쓰이는 Assistance Fund로 들어가며, 1월 2일까지 도착할 예정입니다. 제3자 뉴스 계정(HyperliquidNews)의 온체인 추적 글입니다.",
+  "ts": 1798673183.388352,
+  "result": "sent"
+ },
+ {
+  "id": "2138354927558934628",
+  "quoted_id": "2138344845290709004",
+  "url": "https://x.com/DustinZinger/status/2138354927558934628",
+  "summary": "하이퍼리퀴드 기반 Hypercall이 2년간 마켓메이커 보상 한도를 5,600만 SYN에서 3,000만 SYN으로 줄이고, 체결 실적(trades won)에 따라 지급하는 공개 프로그램으로 바꾸자고 제안했습니다. 팔로워 약 740명인 제3자 계정의 글이라 Hypercall 원문 확인이 필요합니다.",
+  "ts": 1798675271.413411,
+  "result": "sent"
+ },
+ {
+  "id": "2138623041319956845",
+  "quoted_id": null,
+  "url": "https://x.com/intelinsightsx/status/2138623041319956845",
+  "summary": "2026년 하이퍼리퀴드의 BTC 퍼프 누적 거래량이 1조 달러를 넘어, 2년 연속 연간 1조 달러를 돌파했습니다. 7월에는 HIP-3 마켓이 전체의 절반 이상을 차지하며 BTC 비중이 25%까지 떨어졌다가 12월에 연중 최고인 45%로 회복했습니다. 팔로워 약 870명인 제3자 계정의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798740053.977221,
+  "result": "sent"
+ },
+ {
+  "id": "2138675317808271559",
+  "quoted_id": null,
+  "url": "https://x.com/EarnWithChamo/status/2138675317808271559",
+  "summary": "하이퍼리퀴드에서 일 거래량 100만 달러 이상인 마켓 수가 외부 빌더(HIP-3) 상장 82개로, 하이퍼리퀴드 팀이 직접 상장한 59개를 처음으로 넘어섰다는 집계입니다. 제3자 계정의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798740053.977221,
+  "result": "sent"
+ },
+ {
+  "id": "2138764443676766671",
+  "quoted_id": "2138742107774849408",
+  "url": "https://x.com/HyperliquidNews/status/2138764443676766671",
+  "summary": "HIP-3 배포자 trade.xyz가 HIP-3 티커 구매용 지갑으로 HYPE 매수를 시작했다는 온체인 추적 소식입니다. 오늘 밤 899 HYPE(약 6.4만 달러)를 샀고 지갑에는 아직 156만 달러가 남아 있으며, 이 지갑의 최대 단일 매수는 28.5만 달러였습니다. 제3자 뉴스 계정(HyperliquidNews)의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798759121.309889,
+  "result": "sent"
+ },
+ {
+  "id": "2138728813702136008",
+  "quoted_id": "2138722875528126732",
+  "url": "https://x.com/MicNguyenn105/status/2138728813702136008",
+  "summary": "온체인 데이터에 따르면 Hyperunit이 2,786.1 HYPE(약 19.5만 달러)를 들여 하이퍼리퀴드 HIP-3 퍼프 티커 5개를 새로 확보했습니다. deployGasAuction 트랜잭션 5건에서 각각 557.22 HYPE가 소각됐으며, 제3자 베트남어 계정의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798761671.885999,
+  "result": "sent"
+ },
+ {
+  "id": "2138869240832938075",
+  "quoted_id": null,
+  "url": "https://x.com/alex_hunter20/status/2138869240832938075",
+  "summary": "하이퍼리퀴드가 2026년 월간 수익 8,640만 달러로 신기록을 세우며 한 해를 마감했고, 2026년 한 해 동안 소각된 HYPE는 7.39억 달러어치라는 소식입니다. 팔로워 약 1.2만 명인 제3자 계정의 글이고, '연중 최고'인지 '사상 최고'인지 표현이 모호해 원 데이터 확인이 필요합니다.",
+  "ts": 1798783234.932602,
+  "result": "sent"
+ },
+ {
+  "id": "2139022064539324720",
+  "quoted_id": null,
+  "url": "https://x.com/MavenHL/status/2139022064539324720",
+  "summary": "Hyperliquid Strategies(@HypeStrat)가 12월에 언스테이킹한 HYPE 물량 전체를 다시 스테이킹하고 있다는 소식입니다. 제3자 계정(MavenHL)의 글이라 원 데이터 확인이 필요합니다.",
+  "ts": 1798826496.817864,
+  "result": "sent"
+ },
+ {
+  "id": "2138979803957178704",
+  "quoted_id": "2138636305487843574",
+  "url": "https://x.com/Hyperliquid_Hub/status/2138979803957178704",
+  "summary": "2026년 하이퍼리퀴드 빌더들이 벌어들인 수익이 총 1억 500만 달러로 전년의 두 배를 기록했습니다. 연간 수익 1위는 Phantom(1,860만 달러), 4분기 수익 1위는 Trust Wallet(820만 달러)이며, HyperTracker 데이터를 인용한 제3자 계정의 글입니다.",
+  "ts": 1798826496.817864,
+  "result": "sent"
+ },
+ {
+  "id": "2139145085409202523",
+  "quoted_id": null,
+  "url": "https://x.com/Audiclassics/status/2139145085409202523",
+  "summary": "Polymarket이 외부 제공업체 문제로 1월 1일 Solana·Tron·HyperEVM에서의 입금이 중단됐다고 밝혔습니다. 이미 자금을 보낸 사용자는 같은 거래를 다시 보내지 말라고 당부했으며, 재개 시점은 공지되지 않았습니다. 제3자 계정의 글이라 Polymarket 원문 확인이 필요합니다.",
+  "ts": 1798848085.367692,
+  "result": "sent"
+ },
+ {
+  "id": "2139314005898309820",
+  "quoted_id": null,
+  "url": "https://x.com/HyperliquidNews/status/2139314005898309820",
+  "summary": "Entropy(@entropyIO)가 HIP-3 티커 $SPCX를 500 HYPE(약 3.38만 달러)에 구매했습니다. 제3자 뉴스 계정(HyperliquidNews)의 온체인 추적 글입니다.",
+  "ts": 1798891258.52918,
+  "result": "sent"
+ },
+ {
+  "id": "2139286616883536306",
+  "quoted_id": null,
+  "url": "https://x.com/slipnib/status/2139286616883536306",
+  "summary": "Elysium 기반 트레이딩 터미널 Slipnib이 업데이트를 발표했습니다. 컨트랙트 주소 붙여넣기 빠른 매수, Elysium·HyperEVM·HyperCore 통합 포트폴리오, 마켓 리플레이, 페이퍼 트레이딩 기능을 추가했으며, Season Zero가 진행 중입니다. 팔로워 35명의 소규모 팀 계정이라 비중은 작습니다.",
+  "ts": 1798891258.52918,
+  "result": "sent"
+ }
+]
