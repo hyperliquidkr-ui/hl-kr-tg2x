@@ -477,7 +477,7 @@
   "01-02 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Too Many Requests: retry after 5"
  ],
  "heartbeat": {
-  "at": "2027-01-02T15:14:41Z",
+  "at": "2027-01-02T15:25:08Z",
   "offset": 638468282,
   "updates_seen": 2,
   "since": "2027-01-02T15:03:54Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2139333783816216839",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2139375780698177683",
+ "HyperliquidNews": "2139381911998829043",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1247,6 +1247,11 @@
    "id": "2139359075150209506",
    "summary": "@HyperliquidNews: \ud83d\udea8 $2 BILLION IS NOW DEPOSITED IN HYPERLIQUID'S NATIVE LENDING.\n\nMore than half of it is $HYPE. https://t.co/a8v7bStb1I",
    "ts": 1798898017.9959662
+  },
+  {
+   "id": "2139381911998829043",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HIP-4 HAS GONE FROM 0.3% OF @POLYMARKET'S VOLUME IN AUGUST TO 4.3% IN DECEMBER.\n\nDecember was also the best month ever for HIP-4. https://t.co/5ZesN0TAjf",
+   "ts": 1798903497.5479012
   }
  ]
 }
