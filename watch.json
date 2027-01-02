@@ -477,7 +477,7 @@
   "01-02 01:11 getUpdates: Telegram getUpdates \uc2e4\ud328: Too Many Requests: retry after 5"
  ],
  "heartbeat": {
-  "at": "2027-01-02T11:07:35Z",
+  "at": "2027-01-02T11:17:59Z",
   "offset": null,
   "updates_seen": 0,
   "since": "2027-01-02T10:26:46Z"
@@ -487,7 +487,7 @@
  "WuBlockchain:uid": "111533746",
  "WuBlockchain": "2139280835278954805",
  "HyperliquidNews:uid": "1727804463761477632",
- "HyperliquidNews": "2139314005898309820",
+ "HyperliquidNews": "2139317688694378872",
  "dex:xyz": {
   "xyz:XYZ100": {
    "off": false,
@@ -1184,16 +1184,6 @@
  },
  "sent": [
   {
-   "id": "2137996637586829699",
-   "summary": "@HyperliquidNews: \ud83d\udea8 A US JUDGE HAS JUST BLOCKED THE APPROVAL OF STOCK PERPS ON @COINBASE, @KALSHI AND BITNOMIAL.\n\nThe ruling does not mention Hyperliquid, and its stock perps are still open outside the US.\n\n$HYPE is down 6.3% in the last 24 hours.",
-   "ts": 1798573379.38393
-  },
-  {
-   "id": "2138029384183275745",
-   "summary": "@HyperliquidNews: \ud83d\udea8 THE CFTC WILL APPEAL THE RULING THAT BLOCKED STOCK PERPS IN THE US.\n\nChairman Michael Selig says the judge misunderstood how perps work. https://t.co/OD2vh8shUy",
-   "ts": 1798581248.9980273
-  },
-  {
    "id": "2138306053481607576",
    "summary": "@HyperliquidNews: \ud83c\udd95 NEW HIP-3 TICKER\n\nThe $ETCHED ticker has been purchased for 559.40 HYPE ($36,513) by @tradexyz https://t.co/2jKgAXrCsP",
    "ts": 1798647134.027966
@@ -1247,6 +1237,11 @@
    "id": "2139053725746614728",
    "summary": "@_stevenhl: Happy New Year and happy HYPE/BTC ATHs for those that celebrate!\n\n2026 was the year Hyperliquid finally crossed the chasm into the mainstream with institutional interest.\n\n2027 will be an even greater step forward with the beginning of US participation. Job's not finished. https://t.co/6",
    "ts": 1798825530.1729052
+  },
+  {
+   "id": "2139317688694378872",
+   "summary": "@HyperliquidNews: \ud83d\udea8 HYPERLIQUID HAS GAINED 2.3 MILLION USERS IN 2026.\n\nThat is more than in 2023, 2024 and 2025 combined. https://t.co/vxz6QWhGc6",
+   "ts": 1798888668.9633815
   }
  ]
 }
